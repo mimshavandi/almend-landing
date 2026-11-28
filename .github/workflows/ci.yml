@@ -25,3 +25,7 @@ jobs:
           node-version: 22
       - name: HTML, internal links, no third-party resources
         run: node scripts/check-site.mjs
+      - name: Contact form handler (header injection, lengths, honeypot, rate limit)
+        run: |
+          php -l scripts/hostinger/contact.php
+          php scripts/hostinger/tests/contact_test.php
