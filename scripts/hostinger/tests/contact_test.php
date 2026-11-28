@@ -81,5 +81,37 @@ contact_rate_ok($dir, '192.0.2.1', $secret, $now);
 check(count(glob("$dir/*.json")) === 1, 'hash files older than 24 h are deleted');
 array_map('unlink', glob("$dir/*.json")); rmdir($dir);
 
+// SMTP (authenticated, against a fake local server; production uses ssl://smtp.hostinger.com:465)
+function smtp_run(array $mail, string $to, string $pass, bool $rejectAuth = false, string $user = 'hello@almend.ai'): array
+{
+    $port = random_int(20000, 40000);
+    $out = sys_get_temp_dir() . '/smtp-test-' . bin2hex(random_bytes(4)) . '.log';
+    $proc = proc_open(array_merge([PHP_BINARY, __DIR__ . '/fake_smtp.php', (string) $port, $out], $rejectAuth ? ['reject-auth'] : []), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    fgets($pipes[1]);                                   // "ready"
+    $ok = contact_smtp_send("tcp://127.0.0.1:$port", 'localhost', $user, $pass, 'hello@almend.ai', $to, $mail, 'almend.ai');
+    proc_close($proc);
+    $log = is_file($out) ? (string) file_get_contents($out) : '';
+    @unlink($out);
+    return [$ok, $log];
+}
+$data = ['name' => 'Ada', 'email' => 'ada@example.org', 'message' => "Line one\n.starts with a dot\n\n..two dots\nLast"];
+$mail = contact_build_mail($data, 'hello@almend.ai');
+[$ok, $log] = smtp_run($mail, 'owner@example.invalid', 'p@ss:wörd!');
+check($ok, 'SMTP: a message is accepted');
+check(str_contains($log, 'AUTH LOGIN') && str_contains($log, base64_encode('hello@almend.ai') . "\r\n") && str_contains($log, base64_encode('p@ss:wörd!') . "\r\n"), 'SMTP: AUTH LOGIN with the user and password (base64)');
+check(str_contains($log, "MAIL FROM:<hello@almend.ai>\r\n") && str_contains($log, "RCPT TO:<owner@example.invalid>\r\n"), 'SMTP: envelope sender and recipient');
+check(str_contains($log, "\r\n..starts with a dot\r\n") && str_contains($log, "\r\n...two dots\r\n"), 'SMTP: lines starting with a dot are dot-stuffed');
+check(str_contains($log, "Reply-To: ada@example.org\r\n") && str_contains($log, "\r\n\r\nName: Ada\r\n") && str_ends_with(rtrim($log, "\r\n"), 'QUIT'), 'SMTP: headers, blank line, body, QUIT');
+check(substr_count($log, "To: owner@example.invalid\r\n") === 1, 'SMTP: one To header');
+// header injection through the visitor's name stays one line in SMTP mode too
+$inj = contact_validate(['name' => "Ada\r\nBcc: v@example.org", 'email' => 'ada@example.org', 'message' => 'x', 'consent' => 'yes'], $now)['data'];
+[$ok, $log] = smtp_run(contact_build_mail($inj, 'hello@almend.ai'), 'owner@example.invalid', 'pw');
+check($ok && !preg_match('/^Bcc:/mi', $log), 'SMTP: an injected Bcc line does not become a header');
+[$ok] = smtp_run($mail, 'owner@example.invalid', 'pw', true);
+check(!$ok, 'SMTP: a rejected login fails');
+check(!contact_smtp_send('tcp://127.0.0.1:1', 'localhost', 'u', 'p', 'hello@almend.ai', 'owner@example.invalid', $mail, 'almend.ai'), 'SMTP: an unreachable server fails quietly');
+check(!contact_smtp_send('tcp://127.0.0.1:1', 'localhost', 'u', 'p', "hello@almend.ai\r\nRCPT TO:<x@example.org>", 'owner@example.invalid', $mail, 'almend.ai'), 'SMTP: a CRLF in the sender is refused before connecting');
+check(!contact_smtp_send('tcp://127.0.0.1:1', 'localhost', 'u', 'p', 'hello@almend.ai', "owner@example.invalid>\r\nDATA", $mail, 'almend.ai'), 'SMTP: a CRLF or ">" in the recipient is refused before connecting');
+
 echo $failures === 0 ? "\nAll contact tests passed.\n" : "\n$failures contact test(s) failed.\n";
 exit($failures === 0 ? 0 : 1);
