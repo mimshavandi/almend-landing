@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders the Get it page's download counter at build time (Pages workflow, build job).
-// Reads GitHub's public release statistics for mimshavandi/demios-desktop: all releases,
+// Reads GitHub's public release statistics for mimshavandi/almend-desktop: all releases,
 // pre-releases included, every page. Sums download_count per OS by file type, writes
 // site/data/downloads.json, and fills the block between the downloads markers in
 // site/download/index.html. Nothing is committed, and visitors' browsers make no request.
@@ -9,7 +9,7 @@
 //   node scripts/render-downloads.mjs --fixture file.json  a saved /releases response, for tests
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const REPO = "mimshavandi/demios-desktop";
+const REPO = "mimshavandi/almend-desktop";
 const PAGE = "site/download/index.html";
 const OUT = "site/data/downloads.json";
 
@@ -31,7 +31,7 @@ async function releases() {
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "demios-landing-build",
+        "User-Agent": "almend-landing-build",
         ...(process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
       },
     });

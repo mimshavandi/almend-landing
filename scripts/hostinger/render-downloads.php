@@ -19,7 +19,7 @@
 
 declare(strict_types=1);
 
-const REPO = 'mimshavandi/demios-desktop';
+const REPO = 'mimshavandi/almend-desktop';
 const PAGE = 'download/index.html';
 const OUT = 'data/downloads.json';
 const CADENCE = 'every hour'; // matches the cron schedule
@@ -59,7 +59,7 @@ function releases(?string $fixture): array
     $headers = [
         'Accept: application/vnd.github+json',
         'X-GitHub-Api-Version: 2022-11-28',
-        'User-Agent: demios-landing-cron',
+        'User-Agent: almend-landing-cron',
     ];
     $t = token();
     if ($t !== null) $headers[] = "Authorization: Bearer $t";

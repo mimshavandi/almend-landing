@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Reads demios-desktop's public release statistics and renders the counter into the page.
+      # Reads almend-desktop's public release statistics and renders the counter into the page.
       # Nothing is committed; the numbers exist only in this build's artifact.
       - name: Render download counts
         run: node scripts/render-downloads.mjs
