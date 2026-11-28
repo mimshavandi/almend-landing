@@ -3,6 +3,32 @@
 // It runs in the browser, reads only navigator, and sends nothing anywhere.
 // While the preview isn't out, files have no link yet; the box then says so instead of
 // offering a download.
+// Messages. English is built in; other languages supply their own as JSON in the data-strings
+// attribute of #for-you (written by scripts/build-locales.mjs). {name}, {os}, {title} and {size}
+// are filled in here.
+var STR = {
+  started: "Download started: {name}. When it finishes, check its SHA-256 (listed on this page) and follow the steps for your system.",
+  copied: "Link copied.",
+  copyFailed: "Couldn't copy. Type almend.ai/download on your computer.",
+  looks: "This looks like a {os} computer.",
+  coming: "The {os} installers are coming shortly.",
+  pickMac: "Pick the file for your Mac's chip.",
+  howOpen: "How to open it on {os}",
+  downloadFor: "Download for {title}{size}"
+};
+(function () {
+  var el = document.getElementById("for-you");
+  var raw = el && el.getAttribute("data-strings");
+  if (!raw) return;
+  try {
+    var o = JSON.parse(raw);
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(STR, k) && typeof o[k] === "string") STR[k] = o[k];
+  } catch (e) { /* keep English */ }
+})();
+function fill(t, v) {
+  return t.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(v, k) ? v[k] : m; });
+}
+
 // Everyone: tell the visitor a download has started, and let a phone visitor copy the link.
 (function () {
   "use strict";
@@ -12,7 +38,7 @@
     if (!a || !status) return;
     var name = decodeURIComponent(a.getAttribute("href").split("/").pop());
     if (/SHA256SUMS\.txt$/.test(name)) return;
-    status.textContent = "Download started: " + name + ". When it finishes, check its SHA-256 (listed on this page) and follow the steps for your system.";
+    status.textContent = fill(STR.started, { name: name });
     status.hidden = false;
   });
   var copy = document.querySelector("[data-copy]");
@@ -21,9 +47,9 @@
     copy.hidden = false;
     copy.addEventListener("click", function () {
       navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
-        if (note) note.textContent = "Link copied.";
+        if (note) note.textContent = STR.copied;
       }, function () {
-        if (note) note.textContent = "Couldn't copy. Type almend.ai/download on your computer.";
+        if (note) note.textContent = STR.copyFailed;
       });
     });
   }
@@ -73,8 +99,10 @@
       a.className = "button button-primary";
       a.href = link.href;
       var size = f.querySelector(".file-size");
-      a.textContent = "Download for " + f.querySelector(".file-title").firstChild.textContent.split(":")[0].trim() +
-        (size ? " (" + size.textContent + ")" : "");
+      a.textContent = fill(STR.downloadFor, {
+        title: f.querySelector(".file-title").firstChild.textContent.split(":")[0].trim(),
+        size: size ? " (" + size.textContent + ")" : ""
+      });
       var li = document.createElement("li");
       li.appendChild(a);
       list.appendChild(li);
@@ -82,13 +110,13 @@
     if (!linked) list.hidden = true;
 
     var p = document.getElementById("for-you-text");
-    var text = "This looks like a " + names[os] + " computer. ";
-    if (!linked) text += "The " + names[os] + " installers are coming shortly. ";
-    else if (os === "macos" && !arch) text += "Pick the file for your Mac's chip. ";
+    var text = fill(STR.looks, { os: names[os] }) + " ";
+    if (!linked) text += fill(STR.coming, { os: names[os] }) + " ";
+    else if (os === "macos" && !arch) text += STR.pickMac + " ";
     p.textContent = text;
     var more = document.createElement("a");
     more.href = "#" + os + "-open";
-    more.textContent = "How to open it on " + names[os];
+    more.textContent = fill(STR.howOpen, { os: names[os] });
     p.appendChild(more);
 
     document.getElementById("for-you").hidden = false;

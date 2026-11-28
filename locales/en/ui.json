@@ -1,0 +1,28 @@
+{
+  "skip": "Skip to content",
+  "navLabel": "Main",
+  "langLabel": "Language",
+  "footerLangLabel": "Languages",
+  "nav": { "features": "Features", "privacy": "Privacy", "contact": "Contact", "source": "Source code", "get": "Get it" },
+  "footer": { "privacy": "Privacy", "accessibility": "Accessibility", "legal": "Legal notice", "contact": "Contact", "source": "Source code" },
+  "legalNote": "",
+  "impressumNote": "",
+  "counter": {
+    "one": "{n} download",
+    "other": "{n} downloads",
+    "note": "All releases, from GitHub's public release statistics. Updated {cadence}; last on {date}.",
+    "cadenceHour": "every hour",
+    "cadence6": "every 6 hours",
+    "sep": ","
+  },
+  "download": {
+    "started": "Download started: {name}. When it finishes, check its SHA-256 (listed on this page) and follow the steps for your system.",
+    "copied": "Link copied.",
+    "copyFailed": "Couldn't copy. Type almend.ai/download on your computer.",
+    "looks": "This looks like a {os} computer.",
+    "coming": "The {os} installers are coming shortly.",
+    "pickMac": "Pick the file for your Mac's chip.",
+    "howOpen": "How to open it on {os}",
+    "downloadFor": "Download for {title}{size}"
+  }
+}

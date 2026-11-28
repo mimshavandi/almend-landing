@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop: chatta con i modelli di IA che scegli tu",
+    "description": "Almend Desktop è un'app desktop a sorgente disponibile per chattare con i modelli di IA che scegli: uno sul tuo computer o un provider raggiunto con la tua chiave API. Nessun account necessario.",
+    "source": "791c9085641e"
+  },
+  "download": {
+    "title": "Scarica Almend Desktop: installer della preview",
+    "description": "Scarica la preview di Almend Desktop per macOS, Windows e Linux. Gli installer non sono firmati: ecco come verificarli e aprirli.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "Informativa sulla privacy · Almend Desktop",
+    "description": "Come Almend Desktop e almend.ai trattano i tuoi dati: a noi non arriva nulla, i dati restano sul tuo computer e i servizi che scegli ricevono solo ciò che serve.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "Dichiarazione di accessibilità · Almend Desktop",
+    "description": "Cosa fanno oggi Almend Desktop e almend.ai per l'accessibilità, cosa verifichiamo e quali lacune conosciamo.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "Note legali (Impressum) · Almend",
+    "description": "Note legali (Impressum) di almend.ai e dell'app Almend Desktop: fornitore, contatti e risoluzione delle controversie con i consumatori.",
+    "source": "1101764ebea3"
+  }
+}

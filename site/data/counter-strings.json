@@ -1,0 +1,58 @@
+{
+  "en": {
+    "one": "{n} download",
+    "other": "{n} downloads",
+    "note": "All releases, from GitHub's public release statistics. Updated {cadence}; last on {date}.",
+    "cadenceHour": "every hour",
+    "cadence6": "every 6 hours",
+    "sep": ","
+  },
+  "fr": {
+    "one": "{n} téléchargement",
+    "other": "{n} téléchargements",
+    "note": "Toutes les versions, d'après les statistiques publiques des versions de GitHub. Mis à jour {cadence} ; dernière mise à jour le {date}.",
+    "cadenceHour": "toutes les heures",
+    "cadence6": "toutes les 6 heures",
+    "sep": " "
+  },
+  "de": {
+    "one": "{n} Download",
+    "other": "{n} Downloads",
+    "note": "Alle Releases, aus den öffentlichen Release-Statistiken von GitHub. Aktualisiert {cadence}; zuletzt am {date}.",
+    "cadenceHour": "jede Stunde",
+    "cadence6": "alle 6 Stunden",
+    "sep": "."
+  },
+  "it": {
+    "one": "{n} download",
+    "other": "{n} download",
+    "note": "Tutte le versioni, dalle statistiche pubbliche delle release di GitHub. Aggiornato {cadence}; ultimo aggiornamento il {date}.",
+    "cadenceHour": "ogni ora",
+    "cadence6": "ogni 6 ore",
+    "sep": "."
+  },
+  "es": {
+    "one": "{n} descarga",
+    "other": "{n} descargas",
+    "note": "Todas las versiones, según las estadísticas públicas de publicaciones de GitHub. Se actualiza {cadence}; la última vez el {date}.",
+    "cadenceHour": "cada hora",
+    "cadence6": "cada 6 horas",
+    "sep": "."
+  },
+  "ar": {
+    "one": "عدد التنزيلات: {n}",
+    "other": "عدد التنزيلات: {n}",
+    "note": "جميع الإصدارات، من إحصاءات الإصدارات العامة في GitHub. تُحدَّث {cadence}؛ آخر تحديث في {date}.",
+    "cadenceHour": "كل ساعة",
+    "cadence6": "كل 6 ساعات",
+    "sep": ","
+  },
+  "fa": {
+    "one": "{n} بارگیری",
+    "other": "{n} بارگیری",
+    "note": "همه نسخه‌ها، بر پایه آمار عمومی انتشار GitHub. به‌روزرسانی: {cadence}؛ آخرین بار در {date}.",
+    "cadenceHour": "هر ساعت",
+    "cadence6": "هر 6 ساعت",
+    "sep": ","
+  }
+}

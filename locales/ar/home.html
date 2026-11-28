@@ -1,0 +1,163 @@
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pill pill-preview">نسخة تجريبية مبكرة · v0.1.0</span> <span class="eyebrow-text">Almend Desktop لأنظمة macOS وWindows وLinux</span></p>
+        <h1 id="hero-title">مساحة عمل خاصة للذكاء الاصطناعي تعمل على حاسوبك</h1>
+        <p class="hero-text">تحدّث مع نماذج ذكاء اصطناعي تختارها: نموذج يعمل على حاسوبك، أو مزوّد تصل إليه بمفتاح API الخاص بك. لا حاجة إلى حساب، ولا يُرسَل شيء إلينا.</p>
+        <div class="actions">
+          <a class="button button-primary button-lg" href="/download/">نزّل النسخة التجريبية</a>
+          <a class="button button-secondary button-lg" href="https://github.com/mimshavandi/almend-desktop">اطّلع على الشيفرة في GitHub</a>
+        </div>
+        <p class="status-note">المثبّتات غير موقّعة، والتطبيق لا يحدّث نفسه بعد. يمكنك أيضًا <a href="https://github.com/mimshavandi/almend-desktop#install">بناءه من المصدر</a>.</p>
+      </div>
+      <figure class="shot shot-hero">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="Almend Desktop مع محادثة وشارة النموذج التي تبيّن أن النموذج يعمل على هذا الجهاز."><span>لقطة الشاشة قريبًا: محادثة مع نموذج على هذا الجهاز</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="routes">
+    <div class="wrap">
+      <h2 id="routes">إلى أين تذهب رسائلك</h2>
+      <p class="section-lead">تُظهر كل إجابة النموذج الذي كتبها، وهل عمل على هذا الجهاز. وأنت تختار ذلك لكل محادثة.</p>
+      <div class="compare">
+        <article class="compare-col" aria-labelledby="cmp-device">
+          <p><span class="pill pill-local">On this device</span></p>
+          <h3 id="cmp-device">نموذج على حاسوبك</h3>
+          <dl>
+            <dt>أين يعمل</dt><dd>على حاسوبك، باستخدام llama.cpp.</dd>
+            <dt>ما الذي يغادر حاسوبك</dt><dd>لا شيء.</dd>
+            <dt>ما الذي تحتاج إليه</dt><dd>نموذج من الفهرس، أو من Hugging Face، يناسب جهازك.</dd>
+          </dl>
+        </article>
+        <article class="compare-col" aria-labelledby="cmp-key">
+          <p><span class="pill pill-accent">مزوّدك</span></p>
+          <h3 id="cmp-key">مزوّد، بمفتاح API الخاص بك</h3>
+          <dl>
+            <dt>أين يعمل</dt><dd>لدى المزوّد الذي أضفت له مفتاحًا: Anthropic أو OpenAI أو Google Gemini.</dd>
+            <dt>ما الذي يغادر حاسوبك</dt><dd>تذهب رسائلك في تلك المحادثة إلى ذلك المزوّد، عبر حسابك الخاص لديه.</dd>
+            <dt>ما الذي تحتاج إليه</dt><dd>مفتاح API، محفوظ في سلسلة المفاتيح (keychain) في نظام التشغيل لديك.</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="compare-note"><span class="pill">Hugging Face</span> تصفّح النماذج وتنزيلها يتصل بـ Hugging Face. ولا تُرسَل محادثاتك إليه أبدًا.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">ما يفعله اليوم</h2>
+      <ul class="grid">
+        <li class="card">
+          <h3>نماذج على حاسوبك</h3>
+          <p>شغّل النماذج باستخدام llama.cpp: أحد 12 نموذجًا مفتوحًا من الفهرس المدمج، أو نماذج GGUF من Hugging Face. يبيّن كل نموذج هل يناسب جهازك، وترخيصه.</p>
+        </li>
+        <li class="card">
+          <h3>مفاتيحك تبقى لك</h3>
+          <p>استخدم مفتاح API الخاص بك لدى Anthropic أو OpenAI أو Google Gemini. تُحفَظ المفاتيح في سلسلة المفاتيح (keychain) في نظام التشغيل لديك، لا في ملف.</p>
+        </li>
+        <li class="card">
+          <h3>العناصر المُنشأة (Artifacts)</h3>
+          <p>المستندات والشيفرة والتطبيقات الصغيرة التي ينتجها النموذج تُفتح في لوحة جانبية، داخل بيئة معزولة (sandbox) بلا شبكة ما لم تسمح بها. كل تغيير هو نسخة جديدة يمكنك العودة إليها.</p>
+        </li>
+        <li class="card">
+          <h3>الأدوات تسأل أولًا</h3>
+          <p>أضف خوادم أدوات (MCP). تسأل الأدوات أولًا ما لم يحدّدها الخادم للقراءة فقط، وتعرض بطاقة في المحادثة المعاملات الدقيقة. وأنت تختار لكل أداة هل تسأل.</p>
+        </li>
+        <li class="card">
+          <h3>بياناتك على حاسوبك</h3>
+          <p>تبقى المحادثات والإعدادات في قاعدة بيانات على حاسوبك. لا يوجد حساب Almend ولا خادم ولا تحليلات ولا إبلاغ عن الأعطال. احذف كل شيء عبر <strong>Delete all local data</strong>.</p>
+        </li>
+        <li class="card">
+          <h3>أداة سطر الأوامر <code>dn</code></h3>
+          <p>شغّل نموذجًا، وتحقق هل يناسب جهازك، وتصفّح النماذج ونزّلها من Hugging Face.</p>
+        </li>
+      </ul>
+      <details class="more">
+        <summary>كل ما في النسخة التجريبية</summary>
+        <ul class="list">
+        <li>محادثة بإجابات متدفقة، مع Markdown وكتل شيفرة مميّزة. أوقف إجابة في منتصفها (<kbd>⌘.</kbd> أو <kbd>Ctrl+.</kbd>) وأعد المحاولة. تُفتح الروابط في الإجابات في متصفحك بعد أن تعرض نافذة من النظام العنوان الكامل.</li>
+        <li>احتفظ بالمحادثات على حاسوبك بين مرات التشغيل، واحذفها مع إمكانية التراجع (Undo).</li>
+        <li>شغّل النماذج على حاسوبك باستخدام llama.cpp: نزّل أحد 12 نموذجًا مفتوحًا من فهرس مدمج. يبيّن كل نموذج هل يناسب جهازك، وترخيصه. يمكن إيقاف التنزيلات مؤقتًا، وتُستأنف بعد الانقطاع، ويُتحقَّق منها مقابل SHA-256.</li>
+        <li>أضف نماذج من Hugging Face داخل التطبيق: ابحث عن نماذج GGUF، وانظر ملاءمة كل حجم وترخيص النموذج قبل التنزيل. يُتحقَّق من التنزيلات مقابل SHA-256 وتُستأنف بعد الانقطاع. النماذج المقيَّدة (gated) تستخدم رمز Hugging Face الخاص بك، المحفوظ في سلسلة المفاتيح لديك. تُستخدم النماذج الموجودة أصلًا في ذاكرة Hugging Face المؤقتة لديك في مكانها. يفتح الرابط <code>demios://models/add</code> الفحص نفسه في التطبيق؛ ولا يُنزَّل شيء حتى تختار ذلك.</li>
+        <li>استخدم مفتاح API الخاص بك لدى Anthropic أو OpenAI أو Google Gemini.</li>
+        <li>العناصر المُنشأة (Artifacts): المستندات والشيفرة والتطبيقات الصغيرة التي ينتجها النموذج تُفتح في لوحة جانبية. تعمل داخل بيئة معزولة بلا شبكة ما لم تسمح بها لتلك النسخة. كل تغيير هو نسخة جديدة يمكنك العودة إليها، وتحمل كل نسخة وسم "AI-generated · Made by" متبوعًا باسم النموذج الذي كتبها.</li>
+        <li>أضف خوادم الأدوات (MCP) في <strong>Settings → Models → Tool servers</strong>: برنامج على حاسوبك أو خادم بعيد عبر HTTPS، مع تسجيل الدخول للخوادم التي تحتاج إليه. اطّلع على أدوات كل خادم ودرجة خطورتها، واختر لكل أداة هل تسأل.</li>
+        <li>اطّلع على وجهة بياناتك في <strong>Settings → General</strong>، واحذف كل شيء عبر <strong>Delete all local data</strong>، بعد تأكيد يعرض ما سيُحذف.</li>
+        <li>إشعار عند أول تشغيل، وسطر تحت مربع الرسالة، يذكران أن الإجابات تأتي من النموذج الذي اخترته وقد تكون خاطئة.</li>
+        <li>مظهر فاتح وداكن يتبع نظامك، واختصارات لوحة مفاتيح للإجراءات الرئيسية.</li>
+        <li>أبلغ عن مشكلة، أو عن إجابة بعينها، عبر نموذج معبّأ مسبقًا على GitHub. ولا يُرسَل شيء من محادثاتك.</li>
+        <li>اقرأ ترخيص كل حزمة تُشحن مع التطبيق في <strong>Settings → General → About → Open-source licences</strong>.</li>
+        <li>الإجابة من مزوّد يتوقف عن الاستجابة تنتهي بخطأ يمكنك إعادة المحاولة بعده، بدل الانتظار إلى الأبد.</li>
+        <li>أداة سطر الأوامر <code>dn</code>: شغّل نموذجًا، وتحقق هل يناسب جهازك، وتصفّح النماذج ونزّلها من Hugging Face، وافتح روابط إضافة النماذج <code>demios://</code>.</li>
+      </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tools">
+    <div class="wrap feature">
+      <div class="feature-copy">
+        <h2 id="tools">الأدوات تسأل أولًا</h2>
+        <ul class="list">
+          <li>الأدوات التي يحدّدها الخادم للقراءة فقط تعمل دون أن تسأل.</li>
+          <li>كل أداة أخرى تسأل أولًا. تعرض بطاقة في المحادثة المعاملات الدقيقة.</li>
+          <li>خادم الأدوات على حاسوبك يحتاج إلى موافقتك قبل أن يبدأ.</li>
+        </ul>
+        <details class="more">
+          <summary>كيف تعمل الموافقة على الأدوات</summary>
+          <ul class="list">
+        <li>الأدوات التي يحدّدها الخادم للقراءة فقط تعمل دون أن تسأل.</li>
+        <li>كل أداة أخرى تسأل أولًا. تعرض بطاقة في المحادثة المعاملات الدقيقة، ولا تعمل الأداة إلا بعد أن تختار <strong>Allow once</strong>. الأدوات التي لا تغيّر إلا البيانات المحلية يمكن السماح بها للمحادثة كلها. وإذا لم تجب خلال 10 دقائق، لا تعمل الأداة.</li>
+        <li>لا يُوثَق بخادم بعيد في أن يصف أدواته بأنها غير ضارة، لذا تسأل أدواته أولًا ما لم تختر غير ذلك.</li>
+        <li>يمكنك تغيير ما إذا كانت كل أداة تسأل. السماح بالعمل دون سؤال لأداة تعمل خارج التطبيق، أو يمكنها الحذف أو الكتابة فوق البيانات، أو حساسة، يتطلب تأكيدًا أولًا. وإذا أضاف خادم أداة أو غيّرها، فإن تلك الأداة تسأل قبل كل استخدام إلى أن تحدّدها على أنها روجعت.</li>
+        <li>خادم الأدوات على حاسوبك يحتاج إلى موافقتك قبل أن يبدأ. تعرض نافذة من النظام الأمر الدقيق، وتسأل مجددًا إذا تغيّر الأمر. وهو يعمل بصلاحياتك، لذا أضف فقط البرامج التي تثق بها.</li>
+      </ul>
+        </details>
+        <p>مزيد من التفاصيل في <a href="/privacy/">سياسة الخصوصية</a>.</p>
+      </div>
+      <figure class="shot">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="بطاقة موافقة في المحادثة تعرض المعاملات الدقيقة لأداة، مع Allow once وDeny."><span>لقطة الشاشة قريبًا: بطاقة موافقة</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="artifacts">
+    <div class="wrap feature feature-flip">
+      <div class="feature-copy">
+        <h2 id="artifacts">العناصر المُنشأة (Artifacts)، في لوحة جانبية</h2>
+        <p>المستندات والشيفرة والتطبيقات الصغيرة التي ينتجها النموذج تُفتح بجوار المحادثة. تعمل داخل بيئة معزولة بلا شبكة ما لم تسمح بها لتلك النسخة.</p>
+        <p>كل تغيير هو نسخة جديدة يمكنك العودة إليها، وتحمل كل نسخة وسم "AI-generated · Made by" متبوعًا باسم النموذج الذي كتبها.</p>
+      </div>
+      <figure class="shot">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="لوحة العناصر المُنشأة مفتوحة بجوار المحادثة، مع مبدّل النسخ."><span>لقطة الشاشة قريبًا: لوحة العناصر المُنشأة</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next">
+    <div class="wrap split">
+      <div>
+        <h2 id="next">ما سيأتي لاحقًا</h2>
+        <p class="section-lead">غير موجود في التطبيق بعد:</p>
+        <ul class="list">
+          <li>ربط التطبيق بخادم متوافق مع OpenAI، مثل Ollama. أداة <code>dn</code> تستطيع ذلك بالفعل.</li>
+          <li>مثبّتات موقّعة لأنظمة macOS وWindows وLinux.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="source">متاح المصدر</h2>
+        <p>يُرخَّص Almend Desktop بموجب PolyForm Shield License 1.0.0: يمكنك قراءة الشيفرة وبناءها وتغييرها واستخدامها لأي غرض عدا منتج ينافس Almend. أما الإصدارات حتى 0.1.0-preview.8cd482c فقد نُشرت بموجب Apache-2.0 وتبقى بموجبه. الشيفرة و<a href="https://github.com/mimshavandi/almend-desktop/blob/main/CHANGELOG.md">سجل التغييرات</a> ومتتبّع المشكلات على <a href="https://github.com/mimshavandi/almend-desktop">GitHub</a>. المساهمات مرحَّب بها. يرجى الإبلاغ عن المشكلات الأمنية على نحو خاص، كما هو موضح في <a href="https://github.com/mimshavandi/almend-desktop/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">جرّب النسخة التجريبية</h2>
+      <p>لأنظمة macOS وWindows وLinux. غير موقّعة حاليًا: تبيّن صفحة «احصل عليه» كيف تتحقق من كل مثبّت وتفتحه.</p>
+      <div class="actions">
+        <a class="button button-primary button-lg" href="/download/">نزّل النسخة التجريبية</a>
+      </div>
+    </div>
+  </section>

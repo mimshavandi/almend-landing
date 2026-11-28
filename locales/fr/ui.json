@@ -1,0 +1,40 @@
+{
+  "skip": "Aller au contenu",
+  "navLabel": "Principale",
+  "langLabel": "Langue",
+  "footerLangLabel": "Langues",
+  "nav": {
+    "features": "Fonctionnalités",
+    "privacy": "Confidentialité",
+    "contact": "Contact",
+    "source": "Code source",
+    "get": "Obtenir"
+  },
+  "footer": {
+    "privacy": "Confidentialité",
+    "accessibility": "Accessibilité",
+    "legal": "Mentions légales",
+    "contact": "Contact",
+    "source": "Code source"
+  },
+  "legalNote": "Ceci est une traduction. En cas de divergence avec la version anglaise, la version anglaise fait foi.",
+  "impressumNote": "Les versions anglaise et allemande de cette mention font foi.",
+  "counter": {
+    "one": "{n} téléchargement",
+    "other": "{n} téléchargements",
+    "note": "Toutes les versions, d'après les statistiques publiques des versions de GitHub. Mis à jour {cadence} ; dernière mise à jour le {date}.",
+    "cadenceHour": "toutes les heures",
+    "cadence6": "toutes les 6 heures",
+    "sep": " "
+  },
+  "download": {
+    "started": "Téléchargement lancé : {name}. Quand il est terminé, vérifiez son SHA-256 (indiqué sur cette page) et suivez les étapes pour votre système.",
+    "copied": "Lien copié.",
+    "copyFailed": "Copie impossible. Saisissez almend.ai/download sur votre ordinateur.",
+    "looks": "Il semble que vous utilisiez un ordinateur {os}.",
+    "coming": "Les installateurs pour {os} arrivent bientôt.",
+    "pickMac": "Choisissez le fichier correspondant à la puce de votre Mac.",
+    "howOpen": "Comment l'ouvrir sous {os}",
+    "downloadFor": "Télécharger pour {title}{size}"
+  }
+}

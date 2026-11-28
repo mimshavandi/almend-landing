@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop: تحدّث مع نماذج الذكاء الاصطناعي التي تختارها",
+    "description": "Almend Desktop تطبيق مكتبي متاح المصدر للتحدث مع نماذج ذكاء اصطناعي تختارها: نموذج يعمل على حاسوبك، أو مزوّد تصل إليه بمفتاح API الخاص بك. لا حاجة إلى حساب.",
+    "source": "791c9085641e"
+  },
+  "download": {
+    "title": "احصل على Almend Desktop: مثبّتات النسخة التجريبية",
+    "description": "نزّل النسخة التجريبية من Almend Desktop لأنظمة macOS وWindows وLinux. المثبّتات غير موقّعة، وهنا طريقة التحقق منها وفتحها.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "سياسة الخصوصية · Almend Desktop",
+    "description": "كيف يتعامل Almend Desktop وalmend.ai مع بياناتك: لا يصلنا شيء، وتبقى بياناتك على حاسوبك، والخدمات التي تختارها تتلقى ما تحتاجه فقط.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "بيان إمكانية الوصول · Almend Desktop",
+    "description": "ما يفعله Almend Desktop وalmend.ai لإمكانية الوصول اليوم، وما نتحقق منه، والثغرات التي نعرفها.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "إشعار قانوني (Impressum) · Almend",
+    "description": "الإشعار القانوني (Impressum) لموقع almend.ai وتطبيق Almend Desktop: مقدّم الخدمة، وبيانات الاتصال، وتسوية منازعات المستهلكين.",
+    "source": "1101764ebea3"
+  }
+}

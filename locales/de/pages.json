@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop: mit KI-Modellen Ihrer Wahl chatten",
+    "description": "Almend Desktop ist eine Desktop-App mit einsehbarem Quellcode zum Chatten mit KI-Modellen Ihrer Wahl: auf Ihrem eigenen Computer oder bei einem Anbieter mit Ihrem eigenen API-Schlüssel. Kein Konto nötig.",
+    "source": "791c9085641e"
+  },
+  "download": {
+    "title": "Almend Desktop herunterladen: Vorschau-Installer",
+    "description": "Laden Sie die Vorschau von Almend Desktop für macOS, Windows und Linux herunter. Die Installer sind nicht signiert: So prüfen und öffnen Sie sie.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung · Almend Desktop",
+    "description": "Wie Almend Desktop und almend.ai mit Ihren Daten umgehen: Nichts gelangt zu uns, Ihre Daten bleiben auf Ihrem Computer, und gewählte Dienste erhalten nur das Nötige.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "Erklärung zur Barrierefreiheit · Almend Desktop",
+    "description": "Was Almend Desktop und almend.ai heute für Barrierefreiheit tun, was wir prüfen und welche Lücken wir kennen.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "Impressum · Almend",
+    "description": "Impressum für almend.ai und die App Almend Desktop: Anbieter, Kontakt und Verbraucherstreitbeilegung.",
+    "source": "1101764ebea3"
+  }
+}

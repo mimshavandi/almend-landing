@@ -1,0 +1,229 @@
+  <article class="doc wrap wrap-narrow">
+    <h1>Política de privacidad de Almend Desktop</h1>
+
+    <p class="meta">Última actualización: 28 de noviembre de 2026</p>
+    <nav class="jump toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#who-we-are">Quiénes somos</a></li>
+        <li><a href="#short-version">La versión corta</a></li>
+        <li><a href="#what-the-app-collects">Qué recoge la aplicación</a></li>
+        <li><a href="#on-your-device">Qué se queda en tu dispositivo</a></li>
+        <li><a href="#keys">Claves y secretos</a></li>
+        <li><a href="#third-parties">Qué se envía a terceros que eliges</a></li>
+        <li><a href="#children">Menores</a></li>
+        <li><a href="#choices">Tus opciones y cómo eliminar datos</a></li>
+        <li><a href="#data-protection-gdpr">Protección de datos (RGPD)</a></li>
+        <li><a href="#changes">Cambios en esta política</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="who-we-are">Quiénes somos</h2>
+    <p>Almend Desktop («la aplicación») es una aplicación de escritorio de código disponible, distribuida bajo la PolyForm Shield License 1.0.0 (las versiones anteriores, bajo Apache-2.0). La publica <strong>Mahdi Shavandi</strong>, que es responsable de esta política y es el responsable de los tratamientos descritos en <a href="#data-protection-gdpr">Protección de datos (RGPD)</a>. Mahdi Shavandi es también el proveedor de la aplicación en el sentido del Reglamento de IA de la UE. Identificador de la aplicación: <code>io.demios.app</code>.</p>
+    <address>
+      <p>Mahdi Shavandi<br>
+      Niederkasseler Kirchweg 85<br>
+      40547 Düsseldorf<br>
+      Germany</p>
+      <p>Correo electrónico: <a href="mailto:hello@almend.ai">hello@almend.ai</a></p>
+    </address>
+    <p>Contacto en materia de protección de datos: <a href="mailto:hello@almend.ai">hello@almend.ai</a>. No se ha designado un delegado de protección de datos. No es obligatorio: menos de 20 personas tratan datos personales de forma habitual por cuenta nuestra (§ 38(1) BDSG) y nuestras actividades principales no implican una observación a gran escala ni categorías especiales de datos (art. 37.1 RGPD).</p>
+    <p>Esta política abarca la aplicación y el sitio web almend.ai.</p>
+
+    <h2 id="short-version">La versión corta</h2>
+    <ul class="list">
+      <li><strong>No recogemos nada.</strong> La aplicación no tiene cuenta, ni analítica, ni informes de fallos, ni servidor de Almend. Nada de lo que haces en la aplicación se nos envía.</li>
+      <li>Tus chats, ajustes e historial de herramientas se quedan en tu ordenador.</li>
+      <li>Tus claves API y tokens se guardan en el llavero de tu sistema operativo.</li>
+      <li>Cuando eliges un proveedor de IA en línea, una descarga de modelo, un servidor de herramientas o, en las versiones con las actualizaciones activadas, una actualización, la aplicación se conecta <strong>directamente</strong> a ese servicio por ti. Se aplican los términos y la política de privacidad propios de ese servicio.</li>
+    </ul>
+
+    <h2 id="what-the-app-collects">Qué recoge la aplicación</h2>
+    <p>No nos llega nada. La aplicación no tiene ningún código que envíe datos de uso, informes de fallos o identificadores al editor, ni ningún ajuste que active algo así.</p>
+
+    <h2 id="on-your-device">Qué se queda en tu dispositivo</h2>
+    <p>La aplicación guarda sus datos en una base de datos SQLite llamada <code>demios.sqlite3</code>, en la carpeta de datos de aplicaciones de tu sistema operativo:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Sistema</th><th scope="col">Carpeta</th></tr></thead>
+        <tbody>
+          <tr><td>macOS</td><td><code>~/Library/Application Support/io.demios.app/</code></td></tr>
+          <tr><td>Windows</td><td><code>%LOCALAPPDATA%\io.demios.app\</code></td></tr>
+          <tr><td>Linux</td><td><code>$XDG_DATA_HOME/io.demios.app/</code>, normalmente <code>~/.local/share/io.demios.app/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Settings → General → About</strong> en la aplicación muestra la carpeta exacta.</p>
+    <p>La base de datos contiene:</p>
+    <ul class="list">
+      <li><strong>Conversaciones:</strong> título, mensajes, el modelo que respondió y marcas de tiempo.</li>
+      <li><strong>Proyectos:</strong> el nombre de cada proyecto, las instrucciones que escribes para él, la lista de archivos que añadiste y marcas de tiempo.</li>
+      <li><strong>Elecciones de skills:</strong> qué skill usa cada chat.</li>
+      <li><strong>Índice de búsqueda de proyectos:</strong> fragmentos de los archivos de texto que añadiste a los proyectos, dónde está cada fragmento en su archivo y, una vez descargado el modelo de búsqueda, números que describen el significado de cada fragmento (embeddings). El índice se crea en este ordenador y crearlo no envía nada a ninguna parte.</li>
+      <li><strong>Fuentes de las respuestas:</strong> para cada respuesta en los chats de un proyecto, qué archivos y líneas se le proporcionaron, sin su texto.</li>
+      <li><strong>Artefactos:</strong> las páginas, aplicaciones, diagramas y documentos que un modelo crea en un chat, todas sus versiones, qué modelo (o si fuiste tú) hizo cada versión y marcas de tiempo.</li>
+      <li><strong>Ajustes:</strong> qué modelo elegiste para cada tarea, los servidores de herramientas que añadiste y qué comandos de servidor local permitiste iniciar. Solo guarda los <em>nombres</em> de sus credenciales, nunca las credenciales en sí.</li>
+      <li><strong>Historial de herramientas:</strong> por cada llamada a una herramienta que hace la aplicación, el nombre de la herramienta, los argumentos, el resultado o el error y marcas de tiempo. Este historial permite que la aplicación evite repetir una acción por accidente.</li>
+    </ul>
+    <p>Otras cosas que se guardan localmente:</p>
+    <ul class="list">
+      <li><strong>Preferencias de la interfaz</strong>, por ejemplo si la barra lateral está abierta, en el almacenamiento propio de la ventana de la aplicación.</li>
+      <li><strong>Archivos de proyecto:</strong> una copia de cada archivo que añades a un proyecto, en la carpeta <code>project-files</code> dentro de la misma carpeta de datos de la aplicación.</li>
+      <li><strong>Skills que escribes</strong>, si las hay: en la carpeta <code>skills</code> dentro de la misma carpeta de datos de la aplicación.</li>
+      <li><strong>Archivos de modelos</strong> que descargas: <code>demios/models/</code> en tu carpeta de datos de usuario (<code>~/Library/Application Support</code> en macOS, <code>%LOCALAPPDATA%</code> en Windows, <code>~/.local/share</code> en Linux), o la carpeta indicada en <code>DN_MODELS_DIR</code>. <strong>Settings → General → About</strong> la muestra. La herramienta de línea de comandos <code>dn</code> usa la misma carpeta. Los modelos GGUF que la aplicación encuentra en tu propia caché de Hugging Face se usan donde están; la aplicación nunca los modifica ni los elimina.</li>
+    </ul>
+    <p>La aplicación no sube nada de estas carpetas a ninguna parte.</p>
+
+    <h2 id="keys">Claves y secretos</h2>
+    <p>Las claves API de los proveedores de IA, y los secretos e inicios de sesión de los servidores de herramientas, se guardan en el llavero de tu sistema: macOS Keychain, Windows Credential Manager o el Secret Service en Linux (por ejemplo, GNOME Keyring o KWallet). Se guardan con el nombre de servicio <code>io.demios.app</code>.</p>
+    <p>Nunca se escriben en la base de datos ni en los registros, y la aplicación nunca te los muestra de nuevo. Los programas de herramientas locales que inicia la aplicación no los reciben en su entorno, salvo una credencial que hayas asignado explícitamente a ese servidor.</p>
+
+    <h2 id="third-parties">Qué se envía a terceros que eliges</h2>
+    <p>La aplicación solo contacta con estos servicios cuando los configuras o inicias una acción. Cada uno recibe los datos descritos aquí, bajo <strong>sus propios</strong> términos y su propia política de privacidad. No tenemos acceso a ellos y no somos responsables de cómo los tratan.</p>
+
+    <h3 id="providers">Proveedores de IA (con tu propia clave)</h3>
+    <p>Cuando añades una clave de Anthropic, OpenAI o Google Gemini y usas uno de sus modelos, la aplicación envía las solicitudes directamente desde tu ordenador a ese proveedor (<code>api.anthropic.com</code>, <code>api.openai.com</code>, <code>generativelanguage.googleapis.com</code>), bajo tu cuenta con él. Una solicitud contiene:</p>
+    <ul class="list">
+      <li>los mensajes de la conversación, incluidos los resultados de herramientas que contenga,</li>
+      <li>en los chats de un proyecto, las instrucciones del proyecto y los fragmentos de los archivos del proyecto que se encontraron para esa pregunta,</li>
+      <li>las instrucciones de la skill elegida para el chat, si la hay,</li>
+      <li>la lista de herramientas disponibles para el modelo,</li>
+      <li>tu clave API, que el proveedor usa para identificarte.</li>
+    </ul>
+    <p>Políticas de privacidad de los proveedores: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://openai.com/policies/privacy-policy">OpenAI</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
+    <p>Si usas en su lugar un <strong>modelo en este dispositivo</strong>, la conversación se procesa en tu ordenador y no se envía a ninguna parte.</p>
+
+    <h3 id="hugging-face">Hugging Face (descargas de modelos)</h3>
+    <p>Cuando buscas un modelo o descargas uno, la aplicación se conecta directamente a Hugging Face (<code>huggingface.co</code>). Hugging Face ve tu dirección IP, el texto de tu búsqueda, los archivos que pides y las cabeceras de solicitud habituales, incluidos el nombre y la versión de la aplicación. No hace falta cuenta de Almend. Antes de descargar, la aplicación muestra la licencia del modelo y un enlace a su ficha de modelo. Tus chats nunca se envían a Hugging Face. <a href="https://huggingface.co/privacy">Política de privacidad de Hugging Face</a>.</p>
+    <p>Algunos modelos necesitan tu token de Hugging Face. Si guardas uno, se conserva en el llavero de tu sistema y se envía solo a Hugging Face. Si configuras un espejo con <code>HF_ENDPOINT</code>, la aplicación y la herramienta <code>dn</code> lo usan en su lugar, y el token va al espejo solo si lo aceptas expresamente.</p>
+
+    <h3 id="updates">Actualizaciones (copias descargadas de GitHub)</h3>
+    <p>Ninguna versión disponible hoy comprueba si hay actualizaciones. Las versiones preliminares y las compiladas desde el código fuente tienen las actualizaciones desactivadas, y <strong>Settings → General → About</strong> lo indica. Las versiones con las actualizaciones activadas, a partir de la primera versión firmada descargada de GitHub o de almend.ai, funcionan como se describe aquí. Una copia así comprueba si hay una versión nueva cuando seleccionas <strong>Check for updates</strong> en <strong>Settings → General → About</strong>, y también una vez cada vez que se inicia la aplicación si activas ahí <strong>Check for updates when Demios starts</strong> (está desactivado salvo que lo hagas). La aplicación pide entonces a GitHub (<code>github.com</code>, que la redirige a <code>release-assets.githubusercontent.com</code>) un archivo pequeño que indica la versión más reciente. La dirección es la misma para todos y no incluye nada sobre ti ni sobre tu copia. GitHub ve tu dirección IP y las cabeceras de solicitud habituales. Si existe una versión más reciente, la aplicación muestra sus notas de la versión y la descarga de GitHub solo después de que selecciones <strong>Install and restart</strong>. No se envía nada más. Almend aún no se ofrece en ninguna tienda de aplicaciones. Si más adelante se ofrece, las copias de la tienda las actualizará la propia tienda y no contactarán con GitHub para las actualizaciones. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>.</p>
+
+    <h3 id="tool-servers">Servidores de herramientas (MCP)</h3>
+    <p>Los servidores de herramientas permiten que el modelo use herramientas. Los añades en <strong>Settings → Models → Tool servers</strong>. Hay dos tipos:</p>
+    <ul class="list">
+      <li><strong>Los servidores locales</strong> son programas de tu ordenador que la aplicación inicia por ti. Antes de que un programa se inicie por primera vez, y de nuevo cada vez que cambia su comando, la aplicación te lo pregunta en un cuadro de diálogo del sistema que muestra el comando exacto. Un servidor local se ejecuta con tus permisos: puede leer y modificar tus archivos y acceder a internet por sí mismo, según lo que haga el programa. Añade solo servidores de confianza.</li>
+      <li><strong>Los servidores remotos</strong> son servicios en línea. La aplicación se conecta a ellos mediante HTTPS. Si un servidor requiere que inicies sesión, <strong>Sign in</strong> abre su página de inicio de sesión en tu navegador, y el servidor ve la aplicación como el cliente «Demios Desktop». <strong>Sign out</strong> elimina el inicio de sesión guardado.</li>
+    </ul>
+    <p>Cuando el modelo llama a una herramienta, el servidor recibe los <strong>argumentos de esa llamada</strong>. Estos pueden contener partes de tu conversación. La respuesta de la herramienta vuelve a la conversación, por lo que también se envía a tu proveedor de IA si usas uno.</p>
+    <p>Las herramientas que cambian algo piden tu aprobación primero: cada vez o, en el caso de las herramientas que solo modifican datos locales, una vez por chat si así lo eliges. Las herramientas que un servidor marca como de solo lectura se ejecutan <strong>sin preguntar</strong>, por lo que sus argumentos se envían sin aviso. Nunca se confía en que un servidor remoto marque sus propias herramientas como de solo lectura, así que sus herramientas preguntan antes de ejecutarse salvo que elijas otra cosa para una herramienta. Permitir que una herramienta de riesgo se ejecute sin preguntar requiere una confirmación. Se aplica la política propia de cada servidor.</p>
+
+    <h3 id="artifacts">Artefactos</h3>
+    <p>Los artefactos se ejecutan en un marco aislado sin acceso a la red. Si un artefacto intenta usar la red, puedes permitirlo solo para ese artefacto tras una confirmación que explica el riesgo; entonces puede enviar lo que muestra, incluido texto del chat, a los sitios web que elija. El permiso se desactiva de nuevo cuando el modelo escribe una versión nueva.</p>
+
+    <h3 id="links">Enlaces en las respuestas</h3>
+    <p>La aplicación nunca abre un enlace por su cuenta. Cuando seleccionas un enlace de una respuesta, un cuadro de diálogo del sistema muestra la dirección completa, y el enlace se abre en tu navegador web solo si seleccionas <strong>Open in browser</strong>. Se aplica entonces la política de privacidad propia de ese sitio web.</p>
+
+    <h3 id="reporting">Informar de un problema</h3>
+    <p><strong>Report a problem</strong> y <strong>Report this answer</strong> abren un formulario de GitHub en tu navegador. El formulario viene rellenado con la versión de la aplicación, tu sistema operativo y, en el caso de una respuesta, el identificador del modelo. No se incluye ningún contenido del chat; tú decides qué escribir. Lo que envías es público en GitHub y se trata conforme a la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.</p>
+
+    <h2 id="children">Menores</h2>
+    <p>La aplicación no está pensada para menores de 13 años (o de la edad mínima de tu país). No recogemos datos de nadie, tampoco de menores. El modelo de IA que eliges puede producir contenido que no es adecuado para menores: la aplicación no lo filtra.</p>
+
+    <h2 id="choices">Tus opciones y cómo eliminar datos</h2>
+    <p>Como tus datos están en tu propio ordenador, los controlas tú:</p>
+    <ul class="list">
+      <li><strong>Eliminar un chat:</strong> selecciona el botón de eliminar junto a él en la barra lateral. Puedes deshacerlo durante 10 segundos. En el siguiente inicio de la aplicación, sus mensajes, artefactos, historial de herramientas, elección de skill y fuentes de respuestas se eliminan definitivamente. Solo se conservan el identificador interno del chat y la hora en que se eliminó, sin título, modelo ni contenido.</li>
+      <li><strong>Eliminar un proyecto o un archivo de proyecto:</strong> en la página del proyecto, selecciona <strong>Delete project</strong>, o el botón de quitar junto a un archivo. Puedes deshacerlo durante 10 segundos. En el siguiente inicio de la aplicación, el proyecto con sus chats, o el archivo, se elimina definitivamente, incluidas las copias de los archivos y sus fragmentos en el índice de búsqueda.</li>
+      <li><strong>Quitar un servidor de herramientas:</strong> ve a <strong>Settings → Tools</strong> y selecciona <strong>Remove</strong> en el menú <strong>More actions</strong> del servidor. Sus ajustes, los secretos y el inicio de sesión guardados para él en tu llavero, sus opciones de herramientas y las aprobaciones «Allow in this chat» de sus herramientas se eliminan de inmediato y se conservan en memoria unos segundos, para que puedas deshacerlo. Los chats que usaron sus herramientas conservan su historial.</li>
+      <li><strong>Quitar una clave API:</strong> ve a <strong>Settings → Models → Provider keys</strong> y selecciona <strong>Remove key</strong>. La clave se elimina del llavero de inmediato y se conserva en memoria unos segundos, para que puedas deshacerlo.</li>
+      <li><strong>Eliminar todo:</strong> ve a <strong>Settings → General</strong> y selecciona <strong>Delete all local data</strong>. Tras una confirmación que enumera lo que se borrará, elimina la base de datos (todos los chats, incluidos los eliminados recientemente y sus registros de eliminación, todos los artefactos, todos los proyectos con sus instrucciones, la skill elegida para cada chat, el índice de búsqueda de proyectos y las fuentes de respuestas, tus ajustes y el historial de herramientas), las copias de los archivos que añadiste a los proyectos, los modelos descargados, las claves, tokens e inicios de sesión que Almend guardó en tu llavero (incluido tu token de Hugging Face) y el almacenamiento propio de la ventana de la aplicación. Esto no se puede deshacer. Delete all no elimina las skills que escribiste tú mismo en la carpeta de skills; elimina esa carpeta para quitarlas.</li>
+      <li><strong>Desinstalar</strong> quita la aplicación, pero no tu carpeta de datos, tus modelos ni tus entradas del llavero. Usa antes <strong>Delete all local data</strong> o elimínalos tú mismo.</li>
+      <li><strong>Los datos que conservan los proveedores, Hugging Face, los servidores de herramientas o GitHub</strong> los controlan ellos. Usa sus herramientas o contacta con ellos.</li>
+    </ul>
+
+    <h2 id="data-protection-gdpr">Protección de datos (RGPD)</h2>
+    <p>Esta sección ofrece la información exigida por los artículos 13 y 14 del Reglamento General de Protección de Datos de la UE (RGPD).</p>
+
+    <h3 id="controller">Responsable del tratamiento</h3>
+    <p>Mahdi Shavandi, en la dirección indicada en <a href="#who-we-are">Quiénes somos</a>. Correo electrónico: <a href="mailto:hello@almend.ai">hello@almend.ai</a>. No se ha designado un delegado de protección de datos. No es obligatorio: menos de 20 personas tratan datos personales de forma habitual por cuenta nuestra (§ 38(1) BDSG) y nuestras actividades principales no implican una observación a gran escala ni categorías especiales de datos (art. 37.1 RGPD). Para consultas sobre protección de datos, escribe a <a href="mailto:hello@almend.ai">hello@almend.ai</a>.</p>
+
+    <h3 id="legal-basis">Qué tratamos, para qué y con qué base jurídica</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Tratamiento según la situación</caption>
+        <thead><tr><th scope="col">Situación</th><th scope="col">Datos</th><th scope="col">¿Los recibimos?</th><th scope="col">Base jurídica</th></tr></thead>
+        <tbody>
+          <tr><td>Uso de la aplicación: chats, artefactos, ajustes, historial de herramientas, modelos, claves</td><td>Todo lo indicado en <a href="#on-your-device">Qué se queda en tu dispositivo</a></td><td><strong>No.</strong> Se queda en tu ordenador y no tenemos acceso a ello.</td><td>No se necesita ninguna: no lo tratamos.</td></tr>
+          <tr><td>Chatear con el modelo de un proveedor usando tu propia clave</td><td>Mensajes, herramientas, tu clave, tu dirección IP</td><td><strong>No.</strong> Tu ordenador lo envía directamente al proveedor que elegiste.</td><td>No se necesita ninguna: no lo tratamos. El proveedor es responsable de ello.</td></tr>
+          <tr><td>Búsqueda y descarga de modelos</td><td>Texto de búsqueda, archivos solicitados, tu dirección IP</td><td><strong>No.</strong> Tu ordenador lo envía directamente a Hugging Face (o al espejo que configuraste).</td><td>No se necesita ninguna: no lo tratamos.</td></tr>
+          <tr><td>Uso de servidores de herramientas</td><td>Argumentos de las herramientas, que pueden contener texto del chat</td><td><strong>No.</strong> Tu ordenador lo envía directamente al servidor que añadiste.</td><td>No se necesita ninguna: no lo tratamos.</td></tr>
+          <tr><td>Informar de un problema en GitHub</td><td>Lo que escribes, la versión de la aplicación y tu sistema operativo</td><td>Solo como una incidencia pública en GitHub, que leemos como mantenedores del proyecto.</td><td>Nuestro interés legítimo en corregir los problemas de la aplicación (art. 6.1.f) RGPD).</td></tr>
+          <tr><td>Uso del formulario de contacto</td><td>Tu nombre, dirección de correo electrónico y mensaje; un hash de tu dirección IP durante 24 horas, para limitar el spam</td><td><strong>Sí, por correo electrónico.</strong> Nuestro servidor web en Hostinger lo envía, a través del servicio de correo de Hostinger, a nuestro buzón en Apple (iCloud Mail). Véase <a href="#contact-form">Formulario de contacto</a>.</td><td>Cuando tu mensaje se refiere a un contrato o a una solicitud previa a uno: art. 6.1.b). En los demás casos, nuestro interés legítimo en responder a tus preguntas y mantener el formulario libre de spam (art. 6.1.f)).</td></tr>
+          <tr><td>Escribirnos por correo electrónico</td><td>Tu dirección de correo electrónico, lo que escribes</td><td><strong>Sí.</strong></td><td>Cuando tu correo se refiere a un contrato o a una solicitud previa a uno: art. 6.1.b). En los demás casos, nuestro interés legítimo en responder a tus preguntas (art. 6.1.f)).</td></tr>
+          <tr><td>Comprobación e instalación de actualizaciones (solo en las versiones con las actualizaciones activadas, a partir de la primera versión firmada; las versiones preliminares no comprueban)</td><td>Tu dirección IP y las cabeceras de solicitud habituales</td><td><strong>No.</strong> Tu ordenador lo pide directamente a GitHub, solo cuando seleccionas <strong>Check for updates</strong> o <strong>Install and restart</strong>, o una vez al iniciar si activaste <strong>Check for updates when Demios starts</strong>.</td><td>No se necesita ninguna: no lo tratamos.</td></tr>
+          <tr><td>Visita a almend.ai</td><td>Tu dirección IP y las cabeceras de solicitud habituales; en los registros de acceso: tu dirección IP completa, la página que pediste, el tipo de navegador, tu país y el estado, el tamaño y la hora de la respuesta</td><td><strong>Sí, como registros de acceso.</strong> Hostinger aloja el sitio como nuestro encargado del tratamiento y conserva los registros; podemos ver los últimos 7 días en el panel de control de Hostinger. Véase <a href="#this-website">Este sitio web</a>.</td><td>Nuestro interés legítimo en ofrecer el sitio web y mantenerlo seguro (art. 6.1.f)). Esto incluye que consultemos los registros de acceso, que usamos solo para operar y proteger el sitio.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 id="this-website">Este sitio web</h4>
+    <p>almend.ai no instala cookies y no tiene analítica, rastreadores ni contenido incrustado. Todos los archivos que carga (páginas, estilos, iconos, imágenes y dos scripts pequeños) proceden del propio almend.ai; no se carga nada de nadie más. Los enlaces a otros sitios, como GitHub, solo te llevan allí cuando los seleccionas.</p>
+    <p>Los recuentos de descargas de la <a href="/download/">página Obtenerlo</a> proceden de las estadísticas públicas de publicaciones de GitHub. El servidor web los lee una vez por hora, no cuando visitas el sitio, y no contienen datos sobre los visitantes.</p>
+    <p>El sitio está alojado por Hostinger International Ltd. (Chipre), que actúa como nuestro encargado del tratamiento conforme a su <a href="https://www.hostinger.com/legal/dpa">acuerdo de encargo del tratamiento</a>. El servidor del sitio está en Fráncfort, Alemania, y Hostinger conserva copias de seguridad semanales del sitio en Francia. Las páginas se entregan a través de la red de distribución de contenidos de Hostinger, que no instala cookies.</p>
+    <p>Como cualquier servidor web, Hostinger recibe tu dirección IP y las cabeceras de solicitud habituales cuando visitas el sitio. Conserva registros de acceso con tu dirección IP completa, la página que pediste, el tipo de navegador, tu país y el estado, el tamaño y la hora de la respuesta. Podemos ver estos registros en el panel de control de Hostinger durante los últimos 7 días, y los usamos solo para operar y proteger el sitio. Hostinger no publica cuánto tiempo los conserva. Si los datos salen de la UE o del EEE, se aplican las Cláusulas Contractuales Tipo de la UE incluidas en el acuerdo de encargo del tratamiento de Hostinger. Véase la <a href="https://www.hostinger.com/legal/privacy-policy">política de privacidad de Hostinger</a>.</p>
+    <p><strong>Descargas:</strong> los instaladores los sirve GitHub, no almend.ai. Cuando descargas uno, tu navegador se conecta a <code>github.com</code>, que lo redirige a <code>release-assets.githubusercontent.com</code>. GitHub ve tu dirección IP, el archivo que pides y las cabeceras de solicitud habituales, conforme a la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>. No hace falta una cuenta de GitHub.</p>
+    <p>Los únicos scripts están en dos páginas. El de la <a href="/download/">página de descarga</a> lee qué sistema indica tu navegador, para sugerir el instalador adecuado, y no envía nada a ninguna parte. La página enumera todos los instaladores sin él. El de la <a href="/contact/">página de contacto</a> registra cuándo se abrió la página, para poder ignorar los formularios enviados en menos de 3 segundos, algo que solo hacen los bots. No envía ni guarda nada, y el formulario funciona sin él.</p>
+    <h4 id="contact-form">Formulario de contacto</h4>
+    <p>El <a href="/contact/">formulario de contacto</a> nos envía por correo electrónico tu nombre, tu dirección de correo electrónico y tu mensaje. Tu navegador los envía a almend.ai, donde un pequeño programa de nuestro servidor web en Hostinger los envía, a través del servicio de correo de Hostinger, a nuestro buzón en Apple (iCloud Mail, proporcionado por Apple Distribution International Ltd., Irlanda). No conserva nada más y no registra lo que escribes. Usamos tus datos solo para responderte. El formulario no usa CAPTCHA ni ningún servicio de terceros. Para limitar el spam, el servidor cuenta los mensajes enviados desde cada conexión por hora. Para ello conserva únicamente un hash de tu dirección IP, nunca la dirección en sí, y lo elimina a las 24 horas. Apple puede tratar el mensaje fuera de la UE o del EEE, con sus propias garantías, como se describe en la <a href="https://www.apple.com/legal/privacy/en-ww/">política de privacidad de Apple</a>.</p>
+    <p>Confirmas con una casilla que has leído este aviso. Cuando tu mensaje se refiere a un contrato o a una solicitud previa a uno, la base es el art. 6.1.b) RGPD. En los demás casos, es nuestro interés legítimo en responder a tus preguntas y mantener el formulario libre de spam (art. 6.1.f)). Una vez que tu mensaje llega, se trata como cualquier otro correo electrónico (véase <a href="#retention">Cuánto tiempo lo conservamos</a>). No tienes que usar el formulario: puedes escribir a <a href="mailto:hello@almend.ai">hello@almend.ai</a> en su lugar.</p>
+    <p>No vendemos datos personales, no los usamos con fines publicitarios ni tomamos decisiones automatizadas sobre ti, incluida la elaboración de perfiles.</p>
+    <p>No tienes que facilitarnos ningún dato personal. La aplicación funciona sin contactar con nosotros en absoluto.</p>
+
+    <h3 id="retention">Cuánto tiempo lo conservamos</h3>
+    <ul class="list">
+      <li><strong>Correos electrónicos:</strong> se eliminan una vez cerrado el asunto. Podemos conservarlos hasta 3 años después, por si hay preguntas posteriores o reclamaciones (el plazo de prescripción ordinario, § 195 BGB). Los correos que son cartas comerciales se conservan más tiempo solo cuando lo exige la normativa mercantil o fiscal: 6 o 10 años (§ 257 HGB, § 147 AO).</li>
+      <li><strong>Formulario de contacto:</strong> tu mensaje llega como correo electrónico, por lo que se aplica la regla de los correos electrónicos. El hash de tu dirección IP que limita el spam se elimina a las 24 horas.</li>
+      <li><strong>Incidencias de GitHub:</strong> permanecen públicas en el repositorio hasta que tú o nosotros las eliminemos. Puedes editar o eliminar tus propias incidencias y comentarios en GitHub.</li>
+      <li><strong>Registros de acceso del sitio web:</strong> los conserva Hostinger, nuestro encargado del tratamiento. Podemos ver los últimos 7 días. Hostinger no publica cuánto tiempo los conserva.</li>
+      <li><strong>Datos en tu ordenador:</strong> hasta que los elimines. Véase <a href="#choices">Tus opciones y cómo eliminar datos</a>.</li>
+    </ul>
+
+    <h3 id="recipients">Destinatarios y encargados del tratamiento</h3>
+    <ul class="list">
+      <li><strong>Los servicios que eliges en la aplicación</strong> (proveedores de IA, Hugging Face, servidores de herramientas) reciben los datos directamente desde tu ordenador, solo cuando los configuras o inicias una acción. No son nuestros encargados del tratamiento. Actúan bajo su propia responsabilidad, conforme a tu acuerdo con ellos.</li>
+      <li><strong>Hostinger</strong> (Hostinger International Ltd., Chipre) aloja el sitio web almend.ai como nuestro encargado del tratamiento (art. 28 RGPD), conforme a su <a href="https://www.hostinger.com/legal/dpa">acuerdo de encargo del tratamiento</a>. Véase <a href="#this-website">Este sitio web</a>.</li>
+      <li><strong>Apple</strong> (Apple Distribution International Ltd., Irlanda) proporciona el buzón (iCloud Mail) que recibe los mensajes enviados con el formulario de contacto. Véase <a href="#contact-form">Formulario de contacto</a> y la <a href="https://www.apple.com/legal/privacy/en-ww/">política de privacidad de Apple</a>.</li>
+      <li><strong>GitHub</strong> (GitHub, Inc., EE. UU.) aloja el repositorio y las incidencias del proyecto, conforme a la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración general de privacidad de GitHub</a>.</li>
+      <li><strong>GitHub (descargas de versiones):</strong> GitHub, Inc. sirve los instaladores de la aplicación, y las actualizaciones de las versiones que las tienen activadas, desde <code>github.com</code> y <code>release-assets.githubusercontent.com</code>, y trata las direcciones IP y los detalles de las solicitudes de quienes descargan, conforme a la misma declaración de privacidad.</li>
+      <li><strong>Nuestro proveedor de alojamiento de correo electrónico</strong> almacena los correos que nos envías, como nuestro encargado del tratamiento (art. 28 RGPD).</li>
+    </ul>
+
+    <h3 id="transfers">Transferencias fuera de la UE</h3>
+    <ul class="list">
+      <li><strong>Servicios que eliges:</strong> Anthropic, OpenAI, Google y Hugging Face tienen su sede o tratan datos en EE. UU. Tu ordenador les envía datos porque tú los elegiste; nosotros no los transferimos.</li>
+      <li><strong>Hostinger:</strong> el servidor del sitio está en Fráncfort, Alemania, y sus copias de seguridad están en Francia. Si los datos salen de la UE o del EEE, se aplican las Cláusulas Contractuales Tipo de la UE incluidas en el acuerdo de encargo del tratamiento de Hostinger.</li>
+      <li><strong>Apple:</strong> Apple puede tratar los mensajes enviados con el formulario de contacto fuera de la UE o del EEE, con sus propias garantías, como se describe en la <a href="https://www.apple.com/legal/privacy/en-ww/">política de privacidad de Apple</a>.</li>
+      <li><strong>GitHub:</strong> GitHub, Inc. está en EE. UU. Los datos que GitHub trata para el repositorio y las descargas se transfieren conforme a las cláusulas contractuales tipo de la Comisión Europea, como se describe en la declaración de privacidad de GitHub.</li>
+    </ul>
+
+    <h3 id="your-rights">Tus derechos</h3>
+    <p>Tienes derecho:</p>
+    <ul class="list">
+      <li>a saber si tratamos datos sobre ti y a obtener una copia de ellos (art. 15 RGPD),</li>
+      <li>a que se rectifiquen (art. 16),</li>
+      <li>a que se supriman (art. 17),</li>
+      <li>a que se limite su tratamiento (art. 18),</li>
+      <li>a recibirlos en un formato estructurado, de uso común y lectura mecánica (art. 20),</li>
+      <li><strong>a oponerte</strong> en cualquier momento, por motivos relacionados con tu situación particular, al tratamiento basado en nuestro interés legítimo (art. 21). En tal caso dejamos de tratarlos, salvo que tengamos motivos legítimos imperiosos o los necesitemos para reclamaciones legales.</li>
+    </ul>
+    <p>Para ejercer estos derechos, escribe a <a href="mailto:hello@almend.ai">hello@almend.ai</a>. Como los datos de la aplicación nunca nos llegan, no podemos verlos, copiarlos ni eliminarlos por ti; puedes eliminarlos tú mismo en la aplicación. Para los datos que conserva un servicio que elegiste, contacta con ese servicio.</p>
+
+    <h3 id="complain">Tu derecho a presentar una reclamación</h3>
+    <p>Puedes presentar una reclamación ante una autoridad de control de protección de datos, en particular en el país de la UE donde vives o trabajas, o donde consideras que se produjo una infracción (art. 77 RGPD). La autoridad competente para nosotros es:</p>
+    <address>
+      <p>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)<br>
+      Kavalleriestraße 2–4<br>
+      40213 Düsseldorf<br>
+      Germany<br>
+      Sitio web: <a href="https://www.ldi.nrw.de">www.ldi.nrw.de</a></p>
+    </address>
+
+    <h2 id="changes">Cambios en esta política</h2>
+    <p>Si la aplicación empieza a enviarnos algún dato (por ejemplo, informes de fallos opcionales), actualizaremos esta política <strong>antes</strong> de que se publique esa versión y describiremos el cambio en las notas de la versión. Cualquier cosa así solo se activará si tú lo eliges, salvo que esta política diga otra cosa. La última versión está siempre en <a href="/privacy/">https://almend.ai/privacy</a>, y las versiones anteriores están en el repositorio público del proyecto.</p>
+
+    <h2 id="contact">Contacto</h2>
+    <p>Mahdi Shavandi · Niederkasseler Kirchweg 85, 40547 Düsseldorf, Germany · <a href="mailto:hello@almend.ai">hello@almend.ai</a> · <a href="https://github.com/mimshavandi/almend-desktop/issues">Incidencias de GitHub</a></p>
+    <p>Aviso legal (Impressum): <a href="/impressum/">https://almend.ai/impressum</a></p>
+    <p>Para problemas de seguridad, consulta <a href="https://github.com/mimshavandi/almend-desktop/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+  </article>

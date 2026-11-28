@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declaración de accesibilidad · Almend Desktop</title>
+<meta name="description" content="Qué hacen hoy Almend Desktop y almend.ai en materia de accesibilidad, qué comprobamos y qué carencias conocemos.">
+<meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111115" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Almend">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Declaración de accesibilidad · Almend Desktop">
+<meta property="og:description" content="Qué hacen hoy Almend Desktop y almend.ai en materia de accesibilidad, qué comprobamos y qué carencias conocemos.">
+<meta property="og:url" content="https://almend.ai/es/accessibility/">
+<link rel="canonical" href="https://almend.ai/es/accessibility/">
+<link rel="alternate" hreflang="en" href="https://almend.ai/accessibility/">
+<link rel="alternate" hreflang="fr" href="https://almend.ai/fr/accessibility/">
+<link rel="alternate" hreflang="de" href="https://almend.ai/de/accessibility/">
+<link rel="alternate" hreflang="it" href="https://almend.ai/it/accessibility/">
+<link rel="alternate" hreflang="es" href="https://almend.ai/es/accessibility/">
+<link rel="alternate" hreflang="ar" href="https://almend.ai/ar/accessibility/">
+<link rel="alternate" hreflang="fa" href="https://almend.ai/fa/accessibility/">
+<link rel="alternate" hreflang="x-default" href="https://almend.ai/accessibility/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/es/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg" alt="Almend" width="106" height="24"></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li class="nav-opt"><a href="/es/#features">Funciones</a></li>
+        <li class="nav-opt"><a href="/es/privacy/">Privacidad</a></li>
+        <li><a href="/contact/">Contacto</a></li>
+        <li class="nav-opt"><a href="https://github.com/mimshavandi/almend-desktop">Código fuente</a></li>
+        <li><a class="nav-cta" href="/es/download/">Obtenerlo</a></li>
+        <li class="nav-lang"><details class="lang-menu"><summary><span class="sr-only">Idioma: </span>ES</summary><ul><li><a href="/accessibility/" lang="en" hreflang="en">English</a></li><li><a href="/fr/accessibility/" lang="fr" hreflang="fr">Français</a></li><li><a href="/de/accessibility/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/it/accessibility/" lang="it" hreflang="it">Italiano</a></li><li><a href="/es/accessibility/" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="/ar/accessibility/" lang="ar" hreflang="ar">العربية</a></li><li><a href="/fa/accessibility/" lang="fa" hreflang="fa">فارسی</a></li></ul></details></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="doc wrap wrap-narrow">
+    <h1>Declaración de accesibilidad de Almend Desktop</h1>
+    <div class="callout" role="note"><p>Esta es una traducción. Si difiere de la versión en inglés, prevalece la versión en inglés.</p></div>
+
+    <p class="meta">Última revisión: 28 de noviembre de 2026 · Versión de la aplicación: 0.1.0</p>
+    <nav class="jump toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#goal">Nuestro objetivo</a></li>
+        <li><a href="#today">Qué hacemos hoy</a></li>
+        <li><a href="#gaps">Carencias conocidas</a></li>
+        <li><a href="#website">Este sitio web</a></li>
+        <li><a href="#report">Informar de un problema</a></li>
+      </ul>
+    </nav>
+    <p>Almend Desktop está publicado por Mahdi Shavandi.</p>
+
+    <h2 id="goal">Nuestro objetivo</h2>
+    <p>Queremos que Almend Desktop pueda ser utilizado por todas las personas, incluidas las que usan solo el teclado, lectores de pantalla, ampliación o ajustes de alto contraste. Nuestro objetivo es el <strong>nivel AA de las WCAG 2.2</strong>, aplicado a una aplicación de escritorio (véase EN 301 549, capítulo 11). La aplicación <strong>aún no declara conformidad total</strong>. Esta página indica qué comprobamos hoy y qué sabemos que falta.</p>
+
+    <h2 id="today">Qué hacemos hoy</h2>
+    <h3 id="design-rules">Reglas de diseño</h3>
+    <ul class="list">
+      <li>Cada control tiene nombre, rol y estado accesibles.</li>
+      <li>Una respuesta que se escribe en streaming se anuncia una sola vez, de forma educada, cuando ha terminado, no palabra por palabra. La aplicación usa para ello una región de estado oculta con <code>aria-live="polite"</code>.</li>
+      <li>El foco se mueve con intención: un chat nuevo lleva el foco al cuadro de mensaje, al cerrar un cuadro de diálogo el foco vuelve al botón que lo abrió, y una tarjeta de aprobación nueva toma el foco salvo que estés escribiendo.</li>
+      <li>El idioma de la interfaz está declarado (<code>lang="en"</code>).</li>
+      <li>Atajos de teclado (en Windows y Linux, usa <kbd>Ctrl</kbd> en lugar de <kbd>⌘</kbd>):</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>Atajos de teclado</caption>
+        <thead><tr><th scope="col">Atajo</th><th scope="col">Acción</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>Chat nuevo</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>Mostrar u ocultar la barra lateral</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>Ajustes</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>Detener la respuesta que se está escribiendo</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>Copiar la última respuesta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>En una tarjeta de aprobación, <kbd>⌘↵</kbd> permite una vez y <kbd>Esc</kbd> deniega. En Ajustes, las teclas de flecha izquierda y derecha cambian de pestaña.</p>
+
+    <h3 id="automated-checks">Comprobaciones automáticas</h3>
+    <ul class="list">
+      <li>Una prueba de extremo a extremo ejecuta la aplicación real en Linux y Windows, en CI. Envía un mensaje con el teclado (<kbd>Enter</kbd>), detiene la respuesta con <kbd>⌘.</kbd> o <kbd>Ctrl+.</kbd> y ejecuta <strong>axe-core</strong> sobre la pantalla. La prueba falla ante cualquier hallazgo grave o crítico de axe.</li>
+      <li>Las pruebas unitarias de la interfaz localizan los controles por su rol y nombre accesibles. Así se detectan las etiquetas que faltan.</li>
+    </ul>
+
+    <h3 id="before-release">Antes de cada versión</h3>
+    <p>Recorremos el flujo principal (iniciar un chat, enviar, detener, aprobar una llamada a una herramienta, cambiar ajustes) usando solo el teclado.</p>
+
+    <h2 id="gaps">Carencias conocidas</h2>
+    <ul class="list">
+      <li><strong>macOS:</strong> WKWebView no tiene WebDriver, así que todas las comprobaciones en macOS son manuales, a partir de una lista de verificación de la versión.</li>
+      <li><strong>Lectores de pantalla:</strong> todavía no se ha hecho una revisión completa con VoiceOver (macOS), NVDA o Narrator (Windows) ni Orca (Linux). No afirmaremos que la aplicación es accesible hasta que se haga una revisión completa con lectores de pantalla.</li>
+      <li><strong>Contenido generado:</strong> las respuestas y los artefactos (páginas, aplicaciones y diagramas que escribe el modelo) los escribe el modelo de IA que eliges. No podemos garantizar que sean accesibles: un artefacto puede carecer de texto alternativo, encabezados, etiquetas o contraste suficiente. Puedes pedirle al modelo que lo corrija.</li>
+      <li><strong>Los artefactos en Windows</strong> se muestran en una vista aparte sobre el panel. El comportamiento del lector de pantalla y del foco allí aún no se ha comprobado a mano. La tecla Tab vuelve de un artefacto a la aplicación.</li>
+      <li><strong>Aún sin comprobar:</strong> los modos de alto contraste y de colores forzados, el zoom al 200 % y el movimiento reducido.</li>
+    </ul>
+
+    <h2 id="website">Este sitio web</h2>
+    <p>almend.ai también aspira al nivel AA de las WCAG 2.2. Es HTML y CSS sencillos. La página Obtenerlo tiene un pequeño script que te indica el instalador para tu sistema; todos los instaladores aparecen en la lista sin él. La página de Contacto tiene otro que registra cuándo se abrió la página, para detectar bots de spam; el formulario funciona sin él. Cada página tiene un enlace para saltar al contenido, regiones de referencia y encabezados en orden, un contorno de foco visible y alternativas textuales para las imágenes. Sigue el ajuste claro u oscuro de tu sistema con los colores de la aplicación, desactiva la animación cuando pides movimiento reducido y funciona con zoom al 200 % y en pantallas de 320 píxeles de ancho sin desplazamiento lateral. Antes de que cada cambio se publique, una comprobación automática valida el HTML y todos los enlaces entre sus páginas.</p>
+    <p>Aún sin comprobar en el sitio web: una revisión completa con lectores de pantalla.</p>
+
+    <h2 id="report">Informar de un problema</h2>
+    <p>Si algo de la aplicación o de este sitio web resulta difícil o imposible de usar, escríbenos a <a href="mailto:hello@almend.ai">hello@almend.ai</a> o utiliza <strong>Report a problem</strong> en <strong>Settings → General → About</strong>. Indícanos tu sistema operativo, la tecnología de apoyo que uses y qué intentabas hacer. Nuestro objetivo es responder en un plazo de 72 horas.</p>
+    <p>Esta declaración es voluntaria y no constituye una declaración jurídica de conformidad.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="/es/privacy/">Privacidad</a></li>
+      <li><a href="/es/accessibility/" aria-current="page">Accesibilidad</a></li>
+      <li><a href="/es/impressum/">Aviso legal</a></li>
+      <li><a href="/contact/">Contacto</a></li>
+      <li><a href="https://github.com/mimshavandi/almend-desktop">Código fuente</a></li>
+      <li><a href="mailto:hello@almend.ai">hello@almend.ai</a></li>
+    </ul>
+    <ul class="footer-langs" aria-label="Idiomas">
+      <li><a href="/accessibility/" lang="en" hreflang="en">English</a></li>
+      <li><a href="/fr/accessibility/" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="/de/accessibility/" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="/it/accessibility/" lang="it" hreflang="it">Italiano</a></li>
+      <li><a href="/es/accessibility/" lang="es" hreflang="es" aria-current="true">Español</a></li>
+      <li><a href="/ar/accessibility/" lang="ar" hreflang="ar">العربية</a></li>
+      <li><a href="/fa/accessibility/" lang="fa" hreflang="fa">فارسی</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+  <article class="doc wrap wrap-narrow">
+    <h1>Erklärung zur Barrierefreiheit von Almend Desktop</h1>
+
+    <p class="meta">Zuletzt geprüft: 28. November 2026 · App-Version: 0.1.0</p>
+    <nav class="jump toc" aria-label="Auf dieser Seite">
+      <ul>
+        <li><a href="#goal">Unser Ziel</a></li>
+        <li><a href="#today">Was wir heute tun</a></li>
+        <li><a href="#gaps">Bekannte Lücken</a></li>
+        <li><a href="#website">Diese Website</a></li>
+        <li><a href="#report">Ein Problem melden</a></li>
+      </ul>
+    </nav>
+    <p>Almend Desktop wird von Mahdi Shavandi herausgegeben.</p>
+
+    <h2 id="goal">Unser Ziel</h2>
+    <p>Almend Desktop soll für alle nutzbar sein, auch für Menschen, die nur die Tastatur, Screenreader, Vergrößerung oder Hochkontrast-Einstellungen verwenden. Unser Ziel ist <strong>WCAG 2.2 Stufe AA</strong>, angewendet auf eine Desktop-App (siehe EN 301 549, Kapitel 11). Die App <strong>erhebt noch keinen Anspruch auf vollständige Konformität</strong>. Diese Seite nennt, was wir heute prüfen und was uns nach unserer Kenntnis fehlt.</p>
+
+    <h2 id="today">Was wir heute tun</h2>
+    <h3 id="design-rules">Gestaltungsregeln</h3>
+    <ul class="list">
+      <li>Jedes Bedienelement hat einen zugänglichen Namen, eine Rolle und einen Zustand.</li>
+      <li>Eine gestreamte Antwort wird einmal, höflich (ohne Unterbrechung), angesagt, wenn sie fertig ist, nicht Wort für Wort. Die App verwendet dafür einen verborgenen Statusbereich mit <code>aria-live="polite"</code>.</li>
+      <li>Der Fokus bewegt sich gezielt: Ein neuer Chat setzt den Fokus in das Nachrichtenfeld, das Schließen eines Dialogs gibt den Fokus an die Schaltfläche zurück, die ihn geöffnet hat, und eine neue Freigabekarte erhält den Fokus, sofern Sie nicht gerade tippen.</li>
+      <li>Die Sprache der Oberfläche ist deklariert (<code>lang="en"</code>).</li>
+      <li>Tastaturkürzel (unter Windows und Linux verwenden Sie <kbd>Ctrl</kbd> statt <kbd>⌘</kbd>):</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>Tastaturkürzel</caption>
+        <thead><tr><th scope="col">Kürzel</th><th scope="col">Aktion</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>Neuer Chat</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>Seitenleiste ein- oder ausblenden</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>Einstellungen</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>Die gerade geschriebene Antwort beenden</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>Letzte Antwort kopieren</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Auf einer Freigabekarte erlaubt <kbd>⌘↵</kbd> einmalig und <kbd>Esc</kbd> lehnt ab. In den Einstellungen wechseln die Pfeiltasten Links und Rechts zwischen den Tabs.</p>
+
+    <h3 id="automated-checks">Automatisierte Prüfungen</h3>
+    <ul class="list">
+      <li>Ein Ende-zu-Ende-Test führt die echte App unter Linux und Windows in der CI aus. Er sendet eine Nachricht mit der Tastatur (<kbd>Enter</kbd>), beendet die Antwort mit <kbd>⌘.</kbd> oder <kbd>Ctrl+.</kbd> und lässt <strong>axe-core</strong> über den Bildschirm laufen. Der Test schlägt bei jedem schwerwiegenden oder kritischen axe-Befund fehl.</li>
+      <li>UI-Unit-Tests finden Bedienelemente über ihre zugängliche Rolle und ihren Namen. So fallen fehlende Beschriftungen auf.</li>
+    </ul>
+
+    <h3 id="before-release">Vor jedem Release</h3>
+    <p>Wir gehen den Hauptablauf (Chat starten, senden, beenden, einen Werkzeugaufruf freigeben, Einstellungen ändern) nur mit der Tastatur durch.</p>
+
+    <h2 id="gaps">Bekannte Lücken</h2>
+    <ul class="list">
+      <li><strong>macOS:</strong> WKWebView hat keinen WebDriver, daher sind alle Prüfungen unter macOS manuell, anhand einer Release-Checkliste.</li>
+      <li><strong>Screenreader:</strong> Mit VoiceOver (macOS), NVDA oder Narrator (Windows) oder Orca (Linux) wurde noch kein vollständiger Durchlauf gemacht. Wir behaupten nicht, dass die App barrierefrei ist, bevor ein vollständiger Screenreader-Durchlauf erfolgt ist.</li>
+      <li><strong>Erzeugte Inhalte:</strong> Antworten und Artefakte (Seiten, Apps und Diagramme, die das Modell schreibt) werden vom KI-Modell Ihrer Wahl verfasst. Wir können nicht garantieren, dass sie barrierefrei sind: Einem Artefakt können Alternativtexte, Überschriften, Beschriftungen oder ausreichender Kontrast fehlen. Sie können das Modell bitten, das zu beheben.</li>
+      <li><strong>Artefakte unter Windows</strong> werden in einer eigenen Ansicht über dem Bereich angezeigt. Das Verhalten von Screenreader und Fokus dort wurde noch nicht von Hand geprüft. Mit der Tabulatortaste gelangen Sie aus einem Artefakt zurück in die App.</li>
+      <li><strong>Noch nicht geprüft:</strong> Hochkontrast- und Erzwungene-Farben-Modi, Zoom auf 200 % und reduzierte Bewegung.</li>
+    </ul>
+
+    <h2 id="website">Diese Website</h2>
+    <p>almend.ai strebt ebenfalls WCAG 2.2 Stufe AA an. Sie besteht aus reinem HTML und CSS. Die Seite „Herunterladen“ enthält ein kleines Skript, das Sie auf den Installer für Ihr System hinweist; alle Installer sind auch ohne es aufgeführt. Die Seite „Kontakt“ enthält eines, das festhält, wann die Seite geöffnet wurde, um Spam-Bots zu erkennen; das Formular funktioniert auch ohne es. Jede Seite hat einen Sprunglink, Landmarken und Überschriften in der richtigen Reihenfolge, einen sichtbaren Fokusrahmen und Textalternativen für Bilder. Sie folgt mit den Farben der App der hellen oder dunklen Einstellung Ihres Systems, schaltet Animationen ab, wenn Sie reduzierte Bewegung wünschen, und funktioniert bei 200 % Zoom und auf Bildschirmen mit 320 Pixeln Breite ohne seitliches Scrollen. Bevor eine Änderung online geht, prüft eine automatische Kontrolle das HTML und jeden Link zwischen den Seiten.</p>
+    <p>Auf der Website noch nicht geprüft: ein vollständiger Screenreader-Durchlauf.</p>
+
+    <h2 id="report">Ein Problem melden</h2>
+    <p>Wenn etwas in der App oder auf dieser Website schwer oder gar nicht nutzbar ist, teilen Sie es uns bitte unter <a href="mailto:hello@almend.ai">hello@almend.ai</a> mit oder verwenden Sie <strong>Report a problem</strong> unter <strong>Settings → General → About</strong>. Nennen Sie uns Ihr Betriebssystem, die assistive Technik, die Sie verwenden, und was Sie vorhatten. Wir bemühen uns, innerhalb von 72 Stunden zu antworten.</p>
+    <p>Diese Erklärung ist freiwillig und keine rechtliche Konformitätserklärung.</p>
+  </article>

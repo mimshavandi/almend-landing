@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop: chatea con los modelos de IA que elijas",
+    "description": "Almend Desktop es una aplicación de escritorio de código disponible para chatear con modelos de IA que tú eliges: uno que se ejecuta en tu ordenador o un proveedor al que accedes con tu propia clave API. Sin cuenta.",
+    "source": "791c9085641e"
+  },
+  "download": {
+    "title": "Obtener Almend Desktop: instaladores de la versión preliminar",
+    "description": "Descarga la versión preliminar de Almend Desktop para macOS, Windows y Linux. Los instaladores no están firmados: así se comprueban y se abren.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "Política de privacidad · Almend Desktop",
+    "description": "Cómo tratan tus datos Almend Desktop y almend.ai: nada nos llega, tus datos se quedan en tu ordenador y los servicios que eliges reciben solo lo necesario.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "Declaración de accesibilidad · Almend Desktop",
+    "description": "Qué hacen hoy Almend Desktop y almend.ai en materia de accesibilidad, qué comprobamos y qué carencias conocemos.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "Aviso legal (Impressum) · Almend",
+    "description": "Aviso legal (Impressum) de almend.ai y de la aplicación Almend Desktop: proveedor, contacto y resolución de litigios con consumidores.",
+    "source": "1101764ebea3"
+  }
+}

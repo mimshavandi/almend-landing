@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almend Desktop : discutez avec les modèles d'IA de votre choix</title>
+<meta name="description" content="Almend Desktop, application de bureau à code source disponible : discutez avec des modèles d'IA sur votre ordinateur ou via votre clé API. Sans compte.">
+<meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111115" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Almend">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Almend Desktop : discutez avec les modèles d'IA de votre choix">
+<meta property="og:description" content="Almend Desktop, application de bureau à code source disponible : discutez avec des modèles d'IA sur votre ordinateur ou via votre clé API. Sans compte.">
+<meta property="og:url" content="https://almend.ai/fr/">
+<link rel="canonical" href="https://almend.ai/fr/">
+<link rel="alternate" hreflang="en" href="https://almend.ai/">
+<link rel="alternate" hreflang="fr" href="https://almend.ai/fr/">
+<link rel="alternate" hreflang="de" href="https://almend.ai/de/">
+<link rel="alternate" hreflang="it" href="https://almend.ai/it/">
+<link rel="alternate" hreflang="es" href="https://almend.ai/es/">
+<link rel="alternate" hreflang="ar" href="https://almend.ai/ar/">
+<link rel="alternate" hreflang="fa" href="https://almend.ai/fa/">
+<link rel="alternate" hreflang="x-default" href="https://almend.ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/fr/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg" alt="Almend" width="106" height="24"></a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li class="nav-opt"><a href="/fr/#features">Fonctionnalités</a></li>
+        <li class="nav-opt"><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li class="nav-opt"><a href="https://github.com/mimshavandi/almend-desktop">Code source</a></li>
+        <li><a class="nav-cta" href="/fr/download/">Obtenir</a></li>
+        <li class="nav-lang"><details class="lang-menu"><summary><span class="sr-only">Langue: </span>FR</summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="/fa/" lang="fa" hreflang="fa">فارسی</a></li></ul></details></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pill pill-preview">Aperçu · v0.1.0</span> <span class="eyebrow-text">Almend Desktop pour macOS, Windows et Linux</span></p>
+        <h1 id="hero-title">Un espace de travail IA privé qui fonctionne sur votre ordinateur</h1>
+        <p class="hero-text">Discutez avec les modèles d'IA de votre choix : un modèle qui tourne sur votre propre ordinateur, ou un fournisseur que vous utilisez avec votre propre clé API. Aucun compte n'est nécessaire, et rien ne nous est envoyé.</p>
+        <div class="actions">
+          <a class="button button-primary button-lg" href="/fr/download/">Télécharger l'aperçu</a>
+          <a class="button button-secondary button-lg" href="https://github.com/mimshavandi/almend-desktop">Voir le code sur GitHub</a>
+        </div>
+        <p class="status-note">Les installateurs ne sont pas signés, et l'application ne se met pas encore à jour toute seule. Vous pouvez aussi <a href="https://github.com/mimshavandi/almend-desktop#install">la compiler à partir des sources</a>.</p>
+      </div>
+      <figure class="shot shot-hero">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="Almend Desktop avec une conversation et le badge du modèle indiquant que le modèle tourne sur cet appareil."><span>Capture d'écran à venir : une conversation avec un modèle sur cet appareil</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="routes">
+    <div class="wrap">
+      <h2 id="routes">Où vont vos messages</h2>
+      <p class="section-lead">Chaque réponse indique le modèle qui l'a rédigée, et si elle a été produite sur cet appareil. Vous choisissez pour chaque conversation.</p>
+      <div class="compare">
+        <article class="compare-col" aria-labelledby="cmp-device">
+          <p><span class="pill pill-local">On this device</span></p>
+          <h3 id="cmp-device">Un modèle sur votre ordinateur</h3>
+          <dl>
+            <dt>Où il fonctionne</dt><dd>Sur votre ordinateur, avec llama.cpp.</dd>
+            <dt>Ce qui quitte votre ordinateur</dt><dd>Rien.</dd>
+            <dt>Ce qu'il vous faut</dt><dd>Un modèle du catalogue, ou de Hugging Face, adapté à votre machine.</dd>
+          </dl>
+        </article>
+        <article class="compare-col" aria-labelledby="cmp-key">
+          <p><span class="pill pill-accent">Votre fournisseur</span></p>
+          <h3 id="cmp-key">Un fournisseur, avec votre propre clé API</h3>
+          <dl>
+            <dt>Où il fonctionne</dt><dd>Chez le fournisseur pour lequel vous avez ajouté une clé : Anthropic, OpenAI ou Google Gemini.</dd>
+            <dt>Ce qui quitte votre ordinateur</dt><dd>Vos messages dans cette conversation sont envoyés à ce fournisseur, dans le cadre de votre propre compte chez lui.</dd>
+            <dt>Ce qu'il vous faut</dt><dd>Une clé API, conservée dans le trousseau de votre système d'exploitation.</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="compare-note"><span class="pill">Hugging Face</span> Parcourir et télécharger des modèles contacte Hugging Face. Vos conversations n'y sont jamais envoyées.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Ce qu'elle fait aujourd'hui</h2>
+      <ul class="grid">
+        <li class="card">
+          <h3>Des modèles sur votre ordinateur</h3>
+          <p>Exécutez des modèles avec llama.cpp : l'un des 12 modèles ouverts du catalogue intégré, ou des modèles GGUF de Hugging Face. Chacun indique s'il convient à votre machine, ainsi que sa licence.</p>
+        </li>
+        <li class="card">
+          <h3>Vos clés restent les vôtres</h3>
+          <p>Utilisez votre propre clé API pour Anthropic, OpenAI ou Google Gemini. Les clés sont stockées dans le trousseau de votre système d'exploitation, pas dans un fichier.</p>
+        </li>
+        <li class="card">
+          <h3>Artefacts</h3>
+          <p>Les documents, le code et les petites applications créés par le modèle s'ouvrent dans un volet latéral, dans un bac à sable sans réseau, sauf si vous l'autorisez. Chaque modification est une nouvelle version à laquelle vous pouvez revenir.</p>
+        </li>
+        <li class="card">
+          <h3>Les outils demandent d'abord</h3>
+          <p>Ajoutez des serveurs d'outils (MCP). Les outils demandent d'abord, sauf si un serveur les déclare en lecture seule, et une carte dans la conversation affiche les arguments exacts. Vous choisissez, outil par outil, s'il demande.</p>
+        </li>
+        <li class="card">
+          <h3>Vos données, sur votre ordinateur</h3>
+          <p>Les conversations et les réglages restent dans une base de données sur votre ordinateur. Il n'y a ni compte Almend, ni serveur, ni outil d'analyse, ni rapport de plantage. Supprimez tout avec <strong>Delete all local data</strong>.</p>
+        </li>
+        <li class="card">
+          <h3>L'outil en ligne de commande <code>dn</code></h3>
+          <p>Exécutez un modèle, vérifiez s'il convient à votre machine, et parcourez et téléchargez des modèles depuis Hugging Face.</p>
+        </li>
+      </ul>
+      <details class="more">
+        <summary>Tout ce que contient l'aperçu</summary>
+        <ul class="list">
+        <li>Des conversations avec des réponses affichées au fil de l'eau, avec Markdown et blocs de code colorés. Arrêtez une réponse en cours de route (<kbd>⌘.</kbd> ou <kbd>Ctrl+.</kbd>) et relancez-la. Les liens dans les réponses s'ouvrent dans votre navigateur, après qu'une boîte de dialogue du système a affiché l'adresse complète.</li>
+        <li>Conservez vos conversations sur votre ordinateur d'un lancement à l'autre, et supprimez-les avec la possibilité d'annuler.</li>
+        <li>Exécutez des modèles sur votre ordinateur avec llama.cpp : téléchargez l'un des 12 modèles ouverts d'un catalogue intégré. Chacun indique s'il convient à votre machine, ainsi que sa licence. Les téléchargements peuvent être mis en pause, reprennent après une interruption et sont vérifiés par rapport à leur SHA-256.</li>
+        <li>Ajoutez des modèles depuis Hugging Face dans l'application : recherchez des modèles GGUF, et consultez, pour chaque taille, son adéquation à votre machine ainsi que la licence du modèle avant de télécharger. Les téléchargements sont vérifiés par rapport à leur SHA-256 et reprennent après une interruption. Les modèles à accès restreint utilisent votre jeton Hugging Face, conservé dans votre trousseau. Les modèles déjà présents dans votre cache Hugging Face sont utilisés là où ils se trouvent. Un lien <code>demios://models/add</code> ouvre la même vérification dans l'application ; rien n'est téléchargé tant que vous ne le décidez pas.</li>
+        <li>Utilisez votre propre clé API pour Anthropic, OpenAI ou Google Gemini.</li>
+        <li>Artefacts : les documents, le code et les petites applications créés par le modèle s'ouvrent dans un volet latéral. Ils s'exécutent dans un bac à sable sans réseau, sauf si vous l'autorisez pour cette version. Chaque modification est une nouvelle version à laquelle vous pouvez revenir, et chacune porte la mention « AI-generated · Made by » suivie du modèle qui l'a rédigée.</li>
+        <li>Ajoutez des serveurs d'outils (MCP) dans <strong>Settings → Models → Tool servers</strong> : un programme sur votre ordinateur ou un serveur distant via HTTPS, avec connexion pour les serveurs qui l'exigent. Consultez les outils de chaque serveur et leur niveau de risque, et choisissez, outil par outil, s'il demande.</li>
+        <li>Voyez où vont vos données dans <strong>Settings → General</strong>, et supprimez tout avec <strong>Delete all local data</strong>, après une confirmation qui liste ce qui sera supprimé.</li>
+        <li>Un avis au premier lancement, et une ligne sous la zone de message, indiquent que les réponses viennent du modèle que vous avez choisi et peuvent être erronées.</li>
+        <li>Apparence claire ou sombre qui suit votre système, et raccourcis clavier pour les actions principales.</li>
+        <li>Signalez un problème, ou une seule réponse, à l'aide d'un formulaire prérempli sur GitHub. Rien de vos conversations n'est envoyé.</li>
+        <li>Consultez la licence de chaque paquet livré avec l'application dans <strong>Settings → General → About → Open-source licences</strong>.</li>
+        <li>Une réponse d'un fournisseur qui cesse de répondre se termine par une erreur que vous pouvez relancer, au lieu d'attendre indéfiniment.</li>
+        <li>L'outil en ligne de commande <code>dn</code> : exécuter un modèle, vérifier s'il convient à votre machine, parcourir et télécharger des modèles depuis Hugging Face, et ouvrir les liens d'ajout de modèle <code>demios://</code>.</li>
+      </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tools">
+    <div class="wrap feature">
+      <div class="feature-copy">
+        <h2 id="tools">Les outils demandent d'abord</h2>
+        <ul class="list">
+          <li>Les outils qu'un serveur déclare en lecture seule s'exécutent sans demander.</li>
+          <li>Tous les autres outils demandent d'abord. Une carte dans la conversation affiche les arguments exacts.</li>
+          <li>Un serveur d'outils sur votre ordinateur a besoin de votre accord avant de démarrer.</li>
+        </ul>
+        <details class="more">
+          <summary>Comment fonctionne l'approbation des outils</summary>
+          <ul class="list">
+        <li>Les outils qu'un serveur déclare en lecture seule s'exécutent sans demander.</li>
+        <li>Tous les autres outils demandent d'abord. Une carte dans la conversation affiche les arguments exacts, et l'outil ne s'exécute qu'après que vous avez choisi <strong>Allow once</strong>. Les outils qui ne modifient que des données locales peuvent être autorisés pour toute la conversation. Si vous ne répondez pas dans les 10 minutes, l'outil ne s'exécute pas.</li>
+        <li>On ne fait pas confiance à un serveur distant pour déclarer inoffensifs ses propres outils : ses outils demandent donc d'abord, sauf si vous en décidez autrement.</li>
+        <li>Vous pouvez changer, outil par outil, s'il demande ou non. Laisser s'exécuter sans demander un outil qui agit en dehors de l'application, qui peut supprimer ou écraser, ou qui est sensible, exige d'abord une confirmation. Si un serveur ajoute ou modifie un outil, cet outil demande avant chaque utilisation jusqu'à ce que vous le marquiez comme examiné.</li>
+        <li>Un serveur d'outils sur votre ordinateur a besoin de votre accord avant de démarrer. Une boîte de dialogue du système affiche la commande exacte, et redemande si la commande change. Il s'exécute avec vos autorisations : n'ajoutez que des programmes de confiance.</li>
+      </ul>
+        </details>
+        <p>Vous trouverez plus de détails dans la <a href="/fr/privacy/">politique de confidentialité</a>.</p>
+      </div>
+      <figure class="shot">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="Une carte d'approbation dans la conversation affichant les arguments exacts d'un outil, avec Allow once et Deny."><span>Capture d'écran à venir : une carte d'approbation</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="artifacts">
+    <div class="wrap feature feature-flip">
+      <div class="feature-copy">
+        <h2 id="artifacts">Les artefacts, dans un volet latéral</h2>
+        <p>Les documents, le code et les petites applications créés par le modèle s'ouvrent à côté de la conversation. Ils s'exécutent dans un bac à sable sans réseau, sauf si vous l'autorisez pour cette version.</p>
+        <p>Chaque modification est une nouvelle version à laquelle vous pouvez revenir, et chacune porte la mention « AI-generated · Made by » suivie du modèle qui l'a rédigée.</p>
+      </div>
+      <figure class="shot">
+          <div class="shot-frame shot-placeholder" role="img" aria-label="Le volet des artefacts ouvert à côté de la conversation, avec son sélecteur de versions."><span>Capture d'écran à venir : le volet des artefacts</span></div>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next">
+    <div class="wrap split">
+      <div>
+        <h2 id="next">À venir</h2>
+        <p class="section-lead">Pas encore dans l'application :</p>
+        <ul class="list">
+          <li>Connecter l'application à un serveur compatible OpenAI, tel qu'Ollama. L'outil <code>dn</code> sait déjà le faire.</li>
+          <li>Des installateurs signés pour macOS, Windows et Linux.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="source">Code source disponible</h2>
+        <p>Almend Desktop est placé sous la licence PolyForm Shield License 1.0.0 : vous pouvez lire, compiler, modifier et utiliser le code pour tout, sauf pour un produit qui concurrence Almend. Les versions jusqu'à 0.1.0-preview.8cd482c ont été publiées sous Apache-2.0 et le restent. Le code, le <a href="https://github.com/mimshavandi/almend-desktop/blob/main/CHANGELOG.md">journal des modifications</a> et le suivi des tickets sont sur <a href="https://github.com/mimshavandi/almend-desktop">GitHub</a>. Les contributions sont les bienvenues. Merci de signaler les problèmes de sécurité de façon privée, comme décrit dans <a href="https://github.com/mimshavandi/almend-desktop/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">Essayez l'aperçu</h2>
+      <p>Pour macOS, Windows et Linux. Non signé pour le moment : la page Obtenir montre comment vérifier et ouvrir chaque installateur.</p>
+      <div class="actions">
+        <a class="button button-primary button-lg" href="/fr/download/">Télécharger l'aperçu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="/fr/privacy/">Confidentialité</a></li>
+      <li><a href="/fr/accessibility/">Accessibilité</a></li>
+      <li><a href="/fr/impressum/">Mentions légales</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="https://github.com/mimshavandi/almend-desktop">Code source</a></li>
+      <li><a href="mailto:hello@almend.ai">hello@almend.ai</a></li>
+    </ul>
+    <ul class="footer-langs" aria-label="Langues">
+      <li><a href="/" lang="en" hreflang="en">English</a></li>
+      <li><a href="/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+      <li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="/it/" lang="it" hreflang="it">Italiano</a></li>
+      <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
+      <li><a href="/ar/" lang="ar" hreflang="ar">العربية</a></li>
+      <li><a href="/fa/" lang="fa" hreflang="fa">فارسی</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
