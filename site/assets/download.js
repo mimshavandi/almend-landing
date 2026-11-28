@@ -3,13 +3,7 @@
 // It runs in the browser, reads only navigator, and sends nothing anywhere.
 // While the preview isn't out, files have no link yet; the box then says so instead of
 // offering a download.
-(function () {
-  "use strict";
-  var nav = window.navigator;
-  var ua = nav.userAgent || "";
-  var platform = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || "";
-
-  // Everyone: tell the visitor a download has started, and let a phone visitor copy the link.
+// Everyone: tell the visitor a download has started, and let a phone visitor copy the link.
 (function () {
   "use strict";
   var status = document.getElementById("dl-status");
@@ -35,7 +29,13 @@
   }
 })();
 
-// Phones and tablets get no suggestion (iPadOS reports itself as a Mac).
+(function () {
+  "use strict";
+  var nav = window.navigator;
+  var ua = nav.userAgent || "";
+  var platform = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || "";
+
+  // Phones and tablets get no suggestion (iPadOS reports itself as a Mac).
   if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(platform) && nav.maxTouchPoints > 1)) return;
 
   var os = /Mac/i.test(platform) ? "macos"
