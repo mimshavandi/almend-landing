@@ -1,4 +1,4 @@
-/* demios.io styles. Every colour, type size, space, radius, shadow and z-order comes from
+/* almend.ai styles. Every colour, type size, space, radius, shadow and z-order comes from
    tokens.css: the app's generated tokens, copied by scripts/sync-design.mjs (source commit in
    scripts/design-source.json). check-site fails on raw values here (a ratchet, like the app's
    lint-ui). Widths are built from the app's layout tokens. Media queries can't use variables,
@@ -87,7 +87,16 @@ main:focus { outline: none; }
   font-weight: var(--dn-weight-semibold);
   text-decoration: none;
 }
-.brand img { width: var(--site-control-sm); height: var(--site-control-sm); }
+/* Almend horizontal lockup: ink on light grounds, white on dark (brand book, Logo). It follows
+   the same theme rules as tokens.css: the system setting, or data-theme on <html>. */
+.brand-logo { display: block; width: auto; height: var(--dn-space-6); }
+.brand-logo-white { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo-ink { display: none; }
+  :root:not([data-theme="light"]) .brand-logo-white { display: block; }
+}
+:root[data-theme="dark"] .brand-logo-ink { display: none; }
+:root[data-theme="dark"] .brand-logo-white { display: block; }
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
