@@ -29,10 +29,11 @@
     <a class="brand" href="/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg" alt="Almend" width="106" height="24"></a>
     <nav class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/download/" aria-current="page">Get it</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
+        <li class="nav-opt"><a href="/#features">Features</a></li>
+        <li class="nav-opt"><a href="/privacy/">Privacy</a></li>
         <li><a href="/contact/">Contact</a></li>
-        <li><a href="https://github.com/mimshavandi/almend-desktop">Source code</a></li>
+        <li class="nav-opt"><a href="https://github.com/mimshavandi/almend-desktop">Source code</a></li>
+        <li><a class="nav-cta" href="/download/" aria-current="page">Get it</a></li>
       </ul>
     </nav>
   </div>
@@ -42,6 +43,12 @@
   <article class="doc wrap wrap-narrow">
     <h1>Get Almend Desktop</h1>
     <p class="meta">Preview release v0.1.0-preview.8cd482c · macOS, Windows and Linux · <a href="https://github.com/mimshavandi/almend-desktop/releases/tag/v0.1.0-preview.8cd482c">Release notes on GitHub</a></p>
+    <div class="callout callout-local phone-note" role="note">
+      <p><strong>Almend Desktop is for Mac, Windows and Linux.</strong> Open this page on your computer to download it.</p>
+      <p class="phone-actions"><a class="button button-secondary" href="mailto:?subject=Almend%20Desktop&amp;body=https%3A%2F%2Falmend.ai%2Fdownload%2F">Email me the link</a> <button class="button button-secondary" type="button" data-copy="https://almend.ai/download/" hidden>Copy the link</button></p>
+      <p class="help" data-copy-status role="status"></p>
+      <p class="help">Or type <strong>almend.ai/download</strong> on your computer.</p>
+    </div>
     <!-- downloads:start -->
     <section class="downloads" aria-labelledby="downloads-title">
       <h2 id="downloads-title" class="downloads-total"><span class="num">20</span> downloads</h2>
@@ -58,15 +65,29 @@
       <p><strong>This is a preview, and the installers are unsigned.</strong> Your system will warn you that it can't check who made the app. The steps for each system are below. Check the SHA-256 of your download first.</p>
     </div>
 
+    <div class="callout" role="note">
+      <p><strong>The preview is still named Demios Desktop.</strong> Its file names and the installed app keep that name until a release under the new name ships.</p>
+    </div>
+
     <div id="for-you" class="for-you" hidden>
       <h2 id="for-you-title">For your computer</h2>
       <p id="for-you-text"></p>
       <ul id="for-you-files" class="actions" role="list"></ul>
     </div>
 
+    <p id="dl-status" class="callout callout-local dl-status" role="status" hidden></p>
+
+    <nav class="jump" aria-label="On this page">
+      <ul>
+        <li><a href="#macos">macOS</a></li>
+        <li><a href="#windows">Windows</a></li>
+        <li><a href="#linux">Linux</a></li>
+        <li><a href="#check">Check your download</a></li>
+      </ul>
+    </nav>
+
     <h2 id="before">Before you install</h2>
     <ul class="list">
-      <li>The preview installers and the app still use the earlier name, Demios Desktop. The file names and steps below use it too.</li>
       <li>It's an early preview. Expect rough edges, and please <a href="https://github.com/mimshavandi/almend-desktop/issues">report problems</a>.</li>
       <li>It doesn't update itself yet. To get a newer version, download it from this page and install it over the old one.</li>
       <li>Signed builds will come later and replace the preview. Moving to one may need one reinstall.</li>

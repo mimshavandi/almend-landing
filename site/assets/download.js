@@ -9,7 +9,33 @@
   var ua = nav.userAgent || "";
   var platform = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || "";
 
-  // Phones and tablets get no suggestion (iPadOS reports itself as a Mac).
+  // Everyone: tell the visitor a download has started, and let a phone visitor copy the link.
+(function () {
+  "use strict";
+  var status = document.getElementById("dl-status");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href*='/releases/download/']") : null;
+    if (!a || !status) return;
+    var name = decodeURIComponent(a.getAttribute("href").split("/").pop());
+    if (/SHA256SUMS\.txt$/.test(name)) return;
+    status.textContent = "Download started: " + name + ". When it finishes, check its SHA-256 (listed on this page) and follow the steps for your system.";
+    status.hidden = false;
+  });
+  var copy = document.querySelector("[data-copy]");
+  var note = document.querySelector("[data-copy-status]");
+  if (copy && navigator.clipboard && navigator.clipboard.writeText) {
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
+        if (note) note.textContent = "Link copied.";
+      }, function () {
+        if (note) note.textContent = "Couldn't copy. Type almend.ai/download on your computer.";
+      });
+    });
+  }
+})();
+
+// Phones and tablets get no suggestion (iPadOS reports itself as a Mac).
   if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(platform) && nav.maxTouchPoints > 1)) return;
 
   var os = /Mac/i.test(platform) ? "macos"
@@ -19,6 +45,14 @@
   if (!os) return;
 
   var names = { macos: "macOS", windows: "Windows", linux: "Linux" };
+
+  // The detected system comes first in the jump bar.
+  var jump = document.querySelector(".jump ul");
+  var mine = jump && jump.querySelector('a[href="#' + os + '"]');
+  if (mine) {
+    mine.parentNode.className += " jump-first";
+    jump.insertBefore(mine.parentNode, jump.firstChild);
+  }
 
   function show(arch) {
     var files = Array.prototype.slice.call(document.querySelectorAll('.file[data-os="' + os + '"]'));
