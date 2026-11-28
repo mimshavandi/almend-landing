@@ -91,20 +91,46 @@ function localizeLinks(html, code) {
   });
 }
 
-// Right-to-left text: a legal citation such as "6(1)(f)" or "§ 38(1) BDSG" must stay one unit, or its
-// brackets flip at the end of a line. <bdi dir="ltr"> isolates it and always shows it as written,
-// left to right, in Arabic and Persian text alike. Added by the build, so the translated text
-// stays plain.
-const CITATION = /§\s*\d+(?:\(\d+\))?(?:\s+[A-Z]{2,5})?|\d+(?:\(\d+\))+(?:\([A-Za-z\u0600-\u06FF]\))?/g;
-function isolateCitations(html) {
-  let skip = 0;
+// Right-to-left text (ar, fa): Latin-script text inside Arabic or Persian sentences gets reordered by
+// the bidi algorithm (a file type's dot, "19.9 MB", versions, product names joined by "،", quotes, a
+// postal code). The build isolates each unit as its own left-to-right run, so the translated text
+// stays plain:
+//   - legal citations ("6(1)(f)", "§ 38(1) BDSG"), and
+//   - every run of Latin words ("Demios Desktop", "Settings → General → About", ".deb",
+//     "0.1.0-preview.8cd482c", "40547 Düsseldorf"), plus versions and dates.
+// A run without spaces is also kept on one line (class nw). Code, file names, sizes and file types
+// are already isolated by the stylesheet, so they are skipped.
+const CITATION = /§\s*\d+(?:\(\d+\))?(?:\s+[A-Z]{2,5})?|\d+(?:\(\d+\))+(?:\([A-Za-z\u0600-\u06FF]\))?/gu;
+const L = "\\p{Script=Latin}";
+const TOK = `[${L}\\d][${L}\\d._+\\-/'’:…@]*`;
+const LATIN_RUN = new RegExp(`\\.?${TOK}(?:[ \\u00a0]*(?:[→↔]|&amp;)[ \\u00a0]*${TOK}|[ \\u00a0]+${TOK})*|\\d+(?:[.\\-]\\d+)+`, "gu");
+const SKIP_OPEN = /^<(code|kbd|pre|bdi)\b|^<a class="file-name"|^<span class="file-type"|^<dd class="file-size"/i;
+function isolateText(html) {
+  const stack = [];
   return html.split(/(<[^>]+>)/).map((part) => {
     if (part.startsWith("<")) {
-      if (/^<(code|kbd|pre|bdi)\b/i.test(part)) skip++;
-      else if (/^<\/(code|kbd|pre|bdi)>/i.test(part)) skip = Math.max(0, skip - 1);
+      const open = part.match(SKIP_OPEN);
+      if (open) stack.push((part.match(/^<([a-z0-9]+)/i) || [])[1].toLowerCase());
+      else if (stack.length && /^<\//.test(part) && part.slice(2, -1).toLowerCase() === stack[stack.length - 1]) stack.pop();
       return part;
     }
-    return skip ? part : part.replace(CITATION, (m) => `<bdi dir="ltr">${m}</bdi>`);
+    if (stack.length) return part;
+    // Entities other than &amp; (a connector inside a run) are set aside, so they are never split.
+    const held = [];
+    part = part.replace(/&(?!amp;)[a-zA-Z#0-9]+;/g, (e) => `\ue000${held.push(e) - 1}\ue001`);
+    let out = part.replace(CITATION, (m) => `<bdi dir="ltr">${m}</bdi>`);
+    // Skip text already inside the citation isolates just made.
+    out = out.split(/(<bdi dir="ltr">.*?<\/bdi>)/).map((seg) => {
+      if (seg.startsWith("<bdi")) return seg;
+      return seg.replace(LATIN_RUN, (m) => {
+        const tail = (m.match(/[:;,.]+$/) || [""])[0];
+        const run = tail ? m.slice(0, -tail.length) : m;
+        if (!run) return m;
+        const nw = !/[ \u00a0]/.test(run) && run.length <= 24 ? ' class="nw"' : "";
+        return `<bdi dir="ltr"${nw}>${run}</bdi>${tail}`;
+      });
+    }).join("");
+    return out.replace(/\ue000(\d+)\ue001/g, (m, i) => held[Number(i)]);
   }).join("");
 }
 
@@ -243,7 +269,7 @@ for (const page of PAGES) {
     let main = read(`locales/${l.code}/${page.key}.html`).trim();
     parity.push(...parityErrors(enMain, main, `${l.code}/${page.key}`));
     main = localizeLinks(main, l.code);
-    if (l.dir === "rtl") main = isolateCitations(main);
+    if (l.dir === "rtl") main = isolateText(main);
     if (page.note && u[page.note]) {
       main = main.replace(/(<\/h1>\n?)/, `$1    <div class="callout" role="note"><p>${u[page.note]}</p></div>\n`);
     }

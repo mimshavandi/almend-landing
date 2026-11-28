@@ -25,6 +25,10 @@ var STR = {
     for (var k in o) if (Object.prototype.hasOwnProperty.call(STR, k) && typeof o[k] === "string") STR[k] = o[k];
   } catch (e) { /* keep English */ }
 })();
+// A size such as "19.9 MB" stays in one piece inside right-to-left text.
+function isolate(t) {
+  return document.documentElement.dir === "rtl" ? "\u2066" + t + "\u2069" : t;
+}
 function fill(t, v) {
   return t.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(v, k) ? v[k] : m; });
 }
@@ -101,7 +105,7 @@ function fill(t, v) {
       var size = f.querySelector(".file-size");
       a.textContent = fill(STR.downloadFor, {
         title: f.querySelector(".file-title").firstChild.textContent.split(":")[0].trim(),
-        size: size ? " (" + size.textContent + ")" : ""
+        size: size ? " (" + isolate(size.textContent) + ")" : ""
       });
       var li = document.createElement("li");
       li.appendChild(a);
