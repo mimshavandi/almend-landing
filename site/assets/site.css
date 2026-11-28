@@ -324,6 +324,29 @@ ul.actions > li + li { margin-top: 0; }
 .downloads-split .num { color: var(--dn-color-text); font-weight: var(--dn-weight-medium); }
 .downloads-note { flex-basis: 100%; margin: 0; font-size: var(--dn-text-sm); line-height: var(--dn-leading-sm); color: var(--dn-color-text-subtle); }
 
+/* Contact form: the app's TextField (md control, strong border, focus ring) and Checkbox. */
+.form { max-width: var(--site-text-width); margin: var(--dn-space-6) 0 0; }
+.field { margin: 0 0 var(--dn-space-5); }
+.field label { display: block; margin: 0 0 var(--dn-space-1); font-size: var(--dn-text-base); line-height: var(--dn-leading-base); font-weight: var(--dn-weight-medium); }
+.field input[type="text"], .field input[type="email"], .field textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--dn-hit-target-touch);
+  padding: var(--dn-space-2) var(--dn-space-3);
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  border: 1px solid var(--dn-color-border-strong);
+  border-radius: var(--dn-radius-md);
+  font: inherit;
+}
+.field textarea { resize: vertical; }
+.field .help { margin: var(--dn-space-1) 0 0; color: var(--dn-color-text-subtle); font-size: var(--dn-text-sm); line-height: var(--dn-leading-sm); }
+.field-check { display: flex; align-items: flex-start; gap: var(--dn-space-3); }
+.field-check input { flex: none; margin: var(--dn-space-1) 0 0; width: var(--dn-space-5); height: var(--dn-space-5); accent-color: var(--dn-color-accent); }
+.field-check label { margin: 0; font-weight: var(--dn-weight-regular); }
+button.button { cursor: pointer; font-family: inherit; }
+.button-lg { min-height: var(--dn-hit-target-touch); padding: 0 var(--dn-space-4); }
+
 /* Reading pages */
 .doc { padding-top: var(--dn-space-12); padding-bottom: var(--dn-space-12); }
 .doc h2 { margin-top: var(--dn-space-10); }
@@ -346,5 +369,5 @@ ul.actions > li + li { margin-top: 0; }
 }
 
 @media (forced-colors: active) {
-  .button, .card, .callout, .site-nav a, .file, .badge { border: 1px solid CanvasText; }
+  .button, .card, .callout, .site-nav a, .file, .badge, .field input, .field textarea { border: 1px solid CanvasText; }
 }
