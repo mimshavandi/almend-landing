@@ -244,24 +244,18 @@ main { display: block; }
    readable at 375 px; a tap opens the full screenshot. */
 @media (max-width: 639px) {
   .shot-hero .shot-frame { aspect-ratio: 4 / 5; }
-  .shot-hero .shot-frame img { object-position: left top; }
+  /* Zoomed to the chat column (about 63 % of the real size, the whole column), so the text in it is readable. The app's
+     window is left to right in every language, so this offset is physical on purpose. */
+  .shot-hero .shot-frame img { inline-size: 250%; max-inline-size: none; block-size: auto; margin-left: -54.5%; }
 }
-.shot-zoom { display: block; border-radius: var(--dn-radius-xl); cursor: zoom-in; }
 .shot-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-.shot-placeholder {
-  display: grid;
-  place-items: center;
-  padding: var(--dn-space-6);
-  background: var(--dn-color-surface-sunken);
-  border-style: dashed;
-  border-color: var(--dn-color-border-strong);
-  box-shadow: none;
-  color: var(--dn-color-text-subtle);
-  font-size: var(--dn-text-sm);
-  line-height: var(--dn-leading-sm);
-  text-align: center;
-}
-.shot-hero .shot-placeholder { box-shadow: none; }
+a.shot-frame { direction: ltr; text-decoration: none; cursor: zoom-in; }
+/* Select a screenshot to enlarge it: a plain :target overlay, no script. Back, or Close, shuts it. */
+.lightbox { display: none; position: fixed; inset: 0; z-index: var(--dn-z-dialog); overflow: auto; padding: var(--dn-space-4); background: var(--dn-color-overlay); }
+.lightbox:target { display: block; }
+.lightbox img { display: block; max-inline-size: none; block-size: auto; margin-inline: auto; border-radius: var(--dn-radius-lg); box-shadow: var(--dn-shadow-3); }
+.lightbox-close { position: fixed; inset-block-start: var(--dn-space-4); inset-inline-end: var(--dn-space-4); z-index: var(--dn-z-popover); }
+@media (min-width: 640px) { .lightbox img { max-inline-size: 100%; } }
 .shot figcaption { margin-top: var(--dn-space-3); font-size: var(--dn-text-sm); line-height: var(--dn-leading-sm); color: var(--dn-color-text-subtle); }
 
 /* Pills: the app's Badge. Preview status in warning, on-device in mint, providers in indigo. */
