@@ -372,7 +372,7 @@ a.shot-frame { direction: ltr; text-decoration: none; cursor: zoom-in; }
 .bento > li, .routes > li { display: flex; margin: 0; min-width: 0; }
 .bento > li > .tile, .routes > li > .tile { flex: 1; }
 .tile-statement { justify-content: center; }
-.tile-statement .big { margin: 0; font-size: var(--site-text-title); line-height: var(--site-leading-heading); letter-spacing: var(--site-tracking-heading); font-weight: var(--site-weight-display); text-wrap: balance; }
+.tile-statement .big { margin: 0; font-size: var(--site-text-heading); line-height: var(--site-leading-heading); letter-spacing: var(--site-tracking-heading); font-weight: var(--site-weight-display); text-wrap: balance; }
 .tile-statement .big em { font-style: normal; color: var(--dn-color-local); }
 .tile-small p { font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
 .tile-small h3 { font-size: var(--dn-text-xl); line-height: var(--dn-leading-xl); }
