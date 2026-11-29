@@ -317,6 +317,8 @@ if (args.has("--bless")) {
 }
 
 if (parity.length && !args.has("--extract")) { console.error(parity.join("\n")); console.error("A translation must keep the English structure, code and file text."); process.exit(1); }
+// --extract only refreshes locales/en/; it never writes the site (the structure check is skipped there).
+if (args.has("--extract")) writes.splice(0, writes.length, ...writes.filter(([f]) => f.startsWith("locales/en/")));
 let changed = 0;
 for (const [file, content] of writes) {
   const old = existsSync(file) ? read(file) : null;
