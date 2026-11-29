@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the app's design tokens and two app screenshots from a almend-desktop checkout into
+// Copies the app's design tokens from a almend-desktop checkout into
 // site/assets/, and records the source commit and a SHA-256 of each file in
 // scripts/design-source.json. check-site fails if a copied file no longer matches that record,
 // so the site's tokens are never hand-edited.
@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 
 const src = resolve(process.argv[2] ?? "../almend-desktop");
 const git = (...a) => execFileSync("git", ["-C", src, ...a], { encoding: "utf8" }).trim();
-if (git("status", "--porcelain", "--", "ui/design-tokens", "apps/desktop/docs/screenshots")) {
+if (git("status", "--porcelain", "--", "ui/design-tokens")) {
   console.error(`✗ ${src} has local changes in the copied paths; use a clean checkout.`);
   process.exit(1);
 }
@@ -20,8 +20,6 @@ if (git("status", "--porcelain", "--", "ui/design-tokens", "apps/desktop/docs/sc
 // From → to (relative to the almend-desktop checkout and to this repo).
 export const FILES = {
   "ui/design-tokens/tokens.css": "site/assets/tokens.css",
-  "apps/desktop/docs/screenshots/light-artifact-pane.jpg": "site/assets/app-light.jpg",
-  "apps/desktop/docs/screenshots/dark-artifact-pane.jpg": "site/assets/app-dark.jpg",
 };
 
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
