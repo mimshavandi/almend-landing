@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname } from "node:path";
+import { versionHtml } from "./version-assets.mjs";
 
 const LOCALES = [
   { code: "en", name: "English", dir: "ltr", og: "en_GB" },
@@ -58,10 +59,13 @@ const hash = (s) => createHash("sha256").update(s.replace(/<!-- downloads:start 
 const writes = []; // [file, content]
 function out(file, content) { writes.push([file, content]); }
 
+// Asset URLs carry a content hash (?v=…, see version-assets.mjs). It's a build detail, not part of the
+// text, so the structure check, the staleness hash and locales/en/ all ignore it.
+const unversioned = (html) => html.replace(/(\/(?:assets\/[^"?#\s]+|favicon\.(?:svg|png)))\?v=[0-9a-f]+/g, "$1");
 const mainOf = (html) => {
   const m = html.match(/<main id="main" tabindex="-1">\n?([\s\S]*?)\n?<\/main>/);
   if (!m) throw new Error("no <main id=\"main\"> in page");
-  return m[1];
+  return unversioned(m[1]);
 };
 
 // What exists: which languages have which pages.
@@ -320,7 +324,9 @@ if (parity.length && !args.has("--extract")) { console.error(parity.join("\n"));
 // --extract only refreshes locales/en/; it never writes the site (the structure check is skipped there).
 if (args.has("--extract")) writes.splice(0, writes.length, ...writes.filter(([f]) => f.startsWith("locales/en/")));
 let changed = 0;
-for (const [file, content] of writes) {
+for (const [file, raw] of writes) {
+  // Every page gets a content hash on its asset URLs (see version-assets.mjs).
+  const content = file.startsWith("site/") && file.endsWith(".html") ? versionHtml(raw) : raw;
   const old = existsSync(file) ? read(file) : null;
   if (old === content) continue;
   changed++;
