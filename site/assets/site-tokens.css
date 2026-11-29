@@ -27,12 +27,12 @@
   --site-radius-window: 12px;
   --site-radius-button: 10px;
   --site-radius-chip: 999px;
-  --site-measure-hero: 35rem;
+  --site-measure-hero: 33rem;
   --site-measure-lead: 40rem;
   --site-measure-heading: 48rem;
   --site-measure-tile: 46ch;
-  --site-crop-min: 15rem;
   --site-control-lg: 52px;
+  --site-tap: 44px; /* smallest touch target */
   --site-shot-aspect: 0.6029; /* the app screenshots are 1360 x 820 */
   --site-shadow-window: 0 0 0 1px rgba(255,255,255,0.08), 0 20px 50px rgba(0,0,0,0.5), 0 50px 120px rgba(0,0,0,0.6);
   --site-shadow-window-light: 0 0 0 1px rgba(22,22,29,0.08), 0 16px 40px rgba(22,22,29,0.14), 0 40px 90px rgba(22,22,29,0.12);

@@ -161,9 +161,9 @@ function chrome(code, page, uiStrings, hasPage) {
       <ul>
         <li class="nav-opt"><a href="${home}#features">${u.nav.features}</a></li>
         <li class="nav-opt"><a href="${link("/privacy/")}"${cur("privacy")}>${u.nav.privacy}</a></li>
-        <li><a href="${link("/contact/")}"${cur("contact")}>${u.nav.contact}</a></li>
+        <li class="nav-plain"><a href="${link("/contact/")}"${cur("contact")}>${u.nav.contact}</a></li>
         <li class="nav-opt"><a href="${GITHUB}">${u.nav.source}</a></li>
-        <li><a class="nav-cta" href="${link("/download/")}"${cur("get")}>${u.nav.get}</a></li>
+        <li class="nav-cta-item"><a class="nav-cta" href="${link("/download/")}"${cur("get")}>${u.nav.get}</a></li>
         <li class="nav-lang"><details class="lang-menu"><summary><span class="sr-only">${u.langLabel}: </span>${code.toUpperCase()}</summary><ul>${langItems.join("")}</ul></details></li>
       </ul>
     </nav>
