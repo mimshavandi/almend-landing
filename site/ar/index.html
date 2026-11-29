@@ -27,8 +27,8 @@
 <link rel="icon" href="/favicon.png?v=6a88422c59" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=33fae29ac8" sizes="180x180">
 <link rel="stylesheet" href="/assets/tokens.css?v=4d27504da7">
-<link rel="stylesheet" href="/assets/site-tokens.css?v=ef11cea05e">
-<link rel="stylesheet" href="/assets/site.css?v=7e1f608fa5">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=a57414bf9f">
+<link rel="stylesheet" href="/assets/site.css?v=6fdfa9bd8f">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -39,9 +39,9 @@
       <ul>
         <li class="nav-opt"><a href="/ar/#features">الميزات</a></li>
         <li class="nav-opt"><a href="/ar/privacy/">الخصوصية</a></li>
-        <li><a href="/contact/">اتصل بنا</a></li>
+        <li class="nav-plain"><a href="/contact/">اتصل بنا</a></li>
         <li class="nav-opt"><a href="https://github.com/mimshavandi/almend-desktop">الشيفرة المصدرية</a></li>
-        <li><a class="nav-cta" href="/ar/download/">احصل عليه</a></li>
+        <li class="nav-cta-item"><a class="nav-cta" href="/ar/download/">احصل عليه</a></li>
         <li class="nav-lang"><details class="lang-menu"><summary><span class="sr-only">اللغة: </span>AR</summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/ar/" lang="ar" hreflang="ar" aria-current="true">العربية</a></li><li><a href="/fa/" lang="fa" hreflang="fa">فارسی</a></li></ul></details></li>
       </ul>
     </nav>
@@ -113,10 +113,10 @@
             <p class="label">يعمل على جهازك</p>
             <h3>نماذج على حاسوبك</h3>
             <p>شغّل النماذج باستخدام <bdi dir="ltr" class="nw">llama.cpp</bdi>: أحد <bdi dir="ltr" class="nw">12</bdi> نموذجًا مفتوحًا من الفهرس المدمج، أو نماذج <bdi dir="ltr" class="nw">GGUF</bdi> من <bdi dir="ltr">Hugging Face</bdi>. يبيّن كل نموذج هل يناسب جهازك، وترخيصه.</p>
-            <a class="crop crop-welcome" href="#zoom-welcome">
+            <a class="crop" href="#zoom-welcome">
               <picture>
-                <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
-                <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="شاشة البداية في Almend Desktop مع شعار Almend والسؤال «What can I help with?» وشارة تفيد بأن النموذج يعمل على هذا الجهاز." loading="lazy" decoding="async">
+                <source srcset="/assets/screens/tile-models-dark.webp?v=bcd71b6cb7" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/tile-models-light.webp?v=4fd0263b5a" width="596" height="372" alt="شاشة البداية في Almend Desktop مع شعار Almend والسؤال «What can I help with?» وشارة تفيد بأن النموذج يعمل على هذا الجهاز." loading="lazy" decoding="async">
               </picture>
             </a>
           </article>
@@ -133,10 +133,10 @@
             <p class="label">أنت تتحكم</p>
             <h3>الأدوات تسأل أولًا</h3>
             <p>أضف خوادم أدوات (<bdi dir="ltr" class="nw">MCP</bdi>). تسأل الأدوات أولًا ما لم يحدّدها الخادم للقراءة فقط، وتعرض بطاقة في المحادثة المعاملات الدقيقة. وأنت تختار لكل أداة هل تسأل.</p>
-            <a class="crop crop-approval" href="#zoom-approval">
+            <a class="crop" href="#zoom-approval">
               <picture>
-                <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
-                <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop يطلب الإذن قبل أن تكتب أداة ملفًا، ويعرض بالضبط ما ستكتبه، مع زرّي Allow once وDeny." loading="lazy" decoding="async">
+                <source srcset="/assets/screens/tile-tools-dark.webp?v=9291754af1" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/tile-tools-light.webp?v=5fd24387a6" width="732" height="430" alt="Almend Desktop يطلب الإذن قبل أن تكتب أداة ملفًا، ويعرض بالضبط ما ستكتبه، مع زرّي Allow once وDeny." loading="lazy" decoding="async">
               </picture>
             </a>
           </article>
@@ -146,10 +146,10 @@
             <p class="label">يصنعه النموذج وتحتفظ به أنت</p>
             <h3 id="artifacts">العناصر المُنشأة (<bdi dir="ltr" class="nw">Artifacts</bdi>)، في لوحة جانبية</h3>
             <p>المستندات والشيفرة والتطبيقات الصغيرة التي ينتجها النموذج تُفتح بجانب المحادثة. تعمل داخل بيئة معزولة (<bdi dir="ltr" class="nw">sandbox</bdi>) بلا شبكة ما لم تسمح بها لتلك النسخة. كل تغيير هو نسخة جديدة يمكنك العودة إليها.</p>
-            <a class="crop crop-artifact" href="#zoom-artifact">
+            <a class="crop" href="#zoom-artifact">
               <picture>
-                <source srcset="/assets/screens/artifact-dark.webp?v=172014c1e1" media="(prefers-color-scheme: dark)" type="image/webp">
-                <img src="/assets/screens/artifact-light.webp?v=91e60f7ae7" width="1360" height="820" alt="قائمة تعبئة للسفر قابلة للطباعة أنشأها النموذج، مفتوحة في لوحة العناصر المُنشأة (artifact) في Almend Desktop بجانب المحادثة." loading="lazy" decoding="async">
+                <source srcset="/assets/screens/tile-artifacts-dark.webp?v=205c76e961" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/tile-artifacts-light.webp?v=fb5706fab0" width="484" height="372" alt="قائمة تعبئة للسفر قابلة للطباعة أنشأها النموذج، مفتوحة في لوحة العناصر المُنشأة (artifact) في Almend Desktop بجانب المحادثة." loading="lazy" decoding="async">
               </picture>
             </a>
           </article>
