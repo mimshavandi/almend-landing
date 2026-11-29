@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "
 import { createHash } from "node:crypto";
 import { join, relative, dirname, resolve } from "node:path";
 import { assetHash } from "./version-assets.mjs";
+import { spawnSync } from "node:child_process";
 
 const ROOT = resolve(process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "site");
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
@@ -209,6 +210,12 @@ else {
   }
 }
 
+// The site's own tokens file is generated from tokens.css and the list in scripts/site-tokens.mjs.
+{
+  const r = spawnSync(process.execPath, [resolve(dirname(new URL(import.meta.url).pathname), "site-tokens.mjs"), "--check"], { encoding: "utf8" });
+  if (r.status !== 0) errors.push((r.stderr || r.stdout || "site-tokens.css check failed").trim());
+}
+
 // Style ratchet, like the app's lint-ui (T-DES-02): colours, type sizes, spacing, radii, shadows
 // and z-order come from tokens, never raw values. Applies to every stylesheet except the copied
 // tokens.css, and to style="" attributes. scripts/style-baseline.json holds the allowed count per
@@ -234,7 +241,7 @@ const count = (file, text) => {
     if (n) (counts[key] ??= {})[rule] = n;
   }
 };
-for (const f of files.filter((f) => f.endsWith(".css") && !f.endsWith("/tokens.css"))) count(f, readFileSync(f, "utf8"));
+for (const f of files.filter((f) => f.endsWith(".css") && !f.endsWith("/tokens.css") && !f.endsWith("/site-tokens.css"))) count(f, readFileSync(f, "utf8"));
 for (const f of pages) {
   const inline = [...readFileSync(f, "utf8").matchAll(/\sstyle\s*=\s*"([^"]*)"/g)].map((m) => m[1].replace(/;/g, ";\n")).join("\n");
   if (inline) count(f, inline);

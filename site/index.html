@@ -26,11 +26,12 @@
 <link rel="icon" href="/favicon.png?v=6a88422c59" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=33fae29ac8" sizes="180x180">
 <link rel="stylesheet" href="/assets/tokens.css?v=4d27504da7">
-<link rel="stylesheet" href="/assets/site.css?v=3fe1d7059e">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=ef11cea05e">
+<link rel="stylesheet" href="/assets/site.css?v=7e1f608fa5">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header theme-dark">
   <div class="wrap">
     <a class="brand" href="/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg?v=31116046bb" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg?v=3aed6219d8" alt="Almend" width="106" height="24"></a>
     <nav class="site-nav" aria-label="Main">
@@ -47,90 +48,134 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="stage theme-dark hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pill pill-preview">Early preview · v0.1.0</span> <span class="eyebrow-text">Almend Desktop for macOS, Windows and Linux</span></p>
+        <p class="eyebrow"><span class="pill pill-preview">Early preview · v0.1.0</span></p>
         <h1 id="hero-title">A private AI workspace that runs on your computer</h1>
         <p class="hero-text">Chat with AI models you choose: one running on your own computer, or a provider you reach with your own API key. No account needed, and nothing is sent to us.</p>
         <div class="actions">
           <a class="button button-primary button-lg" href="/download/">Download the preview</a>
           <a class="button button-secondary button-lg" href="https://github.com/mimshavandi/almend-desktop">View the code on GitHub</a>
         </div>
-        <p class="status-note">The installers are unsigned, and the app doesn't update itself yet. You can also <a href="https://github.com/mimshavandi/almend-desktop#install">build it from source</a>.</p>
+        <p class="status-note">Almend Desktop for macOS, Windows and Linux. The installers are unsigned, and the app doesn't update itself yet. You can also <a href="https://github.com/mimshavandi/almend-desktop#install">build it from source</a>.</p>
+        <ul class="chips">
+          <li><span class="chip">Runs on your device</span></li>
+          <li><span class="chip">No account needed</span></li>
+          <li><span class="chip">Nothing is sent to us</span></li>
+          <li><span class="chip">Source available</span></li>
+        </ul>
       </div>
-      <figure class="shot shot-hero">
-          <a class="shot-frame" href="#zoom-welcome">
-          <picture>
-            <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="Almend Desktop's start screen with the Almend mark, the question &quot;What can I help with?&quot; and a badge saying the model runs on this device." fetchpriority="high">
-          </picture>
-          </a>
-          <figcaption>Almend Desktop running a model on this device. Select the image to enlarge.</figcaption>
-        </figure>
+      <figure class="shot shot-hero hero-shot">
+        <a class="shot-frame" href="#zoom-hero">
+          <img src="/assets/screens/artifact-dark.webp?v=172014c1e1" width="1360" height="820" alt="A printable packing checklist the model made, open in Almend Desktop's artifact pane next to the chat." fetchpriority="high">
+        </a>
+        <figcaption>A document the model made, open beside the chat. Select the image to enlarge.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="routes">
+  <section class="section" aria-labelledby="routes">
     <div class="wrap">
-      <h2 id="routes">Where your messages go</h2>
-      <p class="section-lead">Each answer shows the model that wrote it, and whether it ran on this device. You choose per chat.</p>
-      <div class="compare">
-        <article class="compare-col" aria-labelledby="cmp-device">
-          <p><span class="pill pill-local">On this device</span></p>
-          <h3 id="cmp-device">A model on your computer</h3>
-          <dl>
-            <dt>Where it runs</dt><dd>On your computer, with llama.cpp.</dd>
-            <dt>What leaves your computer</dt><dd>Nothing.</dd>
-            <dt>What you need</dt><dd>A model from the catalogue, or from Hugging Face, that fits your machine.</dd>
-          </dl>
-        </article>
-        <article class="compare-col" aria-labelledby="cmp-key">
-          <p><span class="pill pill-accent">Your provider</span></p>
-          <h3 id="cmp-key">A provider, with your own API key</h3>
-          <dl>
-            <dt>Where it runs</dt><dd>At the provider you added a key for: Anthropic, OpenAI or Google Gemini.</dd>
-            <dt>What leaves your computer</dt><dd>Your messages in that chat go to that provider, under your own account with them.</dd>
-            <dt>What you need</dt><dd>An API key, kept in your operating system's keychain.</dd>
-          </dl>
-        </article>
+      <div class="section-head">
+        <h2 id="routes">Where your messages go</h2>
+        <p class="section-lead">Each answer shows the model that wrote it, and whether it ran on this device. You choose per chat.</p>
       </div>
-      <p class="compare-note"><span class="pill">Hugging Face</span> Browsing and downloading models contacts Hugging Face. Your chats are never sent there.</p>
+      <ul class="routes">
+        <li>
+          <article class="tile" aria-labelledby="route-device">
+            <span class="pill pill-local">On this device</span>
+            <h3 id="route-device">Nothing leaves your computer.</h3>
+            <p>A model on your computer runs with llama.cpp. You need one from the catalogue, or from Hugging Face, that fits your machine.</p>
+          </article>
+        </li>
+        <li>
+          <article class="tile" aria-labelledby="route-key">
+            <span class="pill pill-accent">Your provider</span>
+            <h3 id="route-key">Your messages go to your provider.</h3>
+            <p>With your own API key, your messages in that chat go to that provider, under your own account with them.</p>
+          </article>
+        </li>
+      </ul>
+      <p class="routes-note"><span class="pill">Hugging Face</span> Browsing and downloading models contacts Hugging Face. Your chats are never sent there.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="features">
     <div class="wrap">
-      <h2 id="features">What it does today</h2>
-      <ul class="grid">
-        <li class="card">
-          <h3>Models on your computer</h3>
-          <p>Run models with llama.cpp: one of 12 open models from the built-in catalogue, or GGUF models from Hugging Face. Each shows whether it fits your machine and its licence.</p>
+      <div class="section-head">
+        <h2 id="features">What it does today</h2>
+      </div>
+      <ul class="bento">
+        <li class="span-4 tall">
+          <article class="tile">
+            <p class="label">Runs on your device</p>
+            <h3>Models on your computer</h3>
+            <p>Run models with llama.cpp: one of 12 open models from the built-in catalogue, or GGUF models from Hugging Face. Each shows whether it fits your machine and its licence.</p>
+            <a class="crop crop-welcome" href="#zoom-welcome">
+              <picture>
+                <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="Almend Desktop's start screen with the Almend mark, the question &quot;What can I help with?&quot; and a badge saying the model runs on this device." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>Your keys stay yours</h3>
-          <p>Use your own API key for Anthropic, OpenAI or Google Gemini. Keys are stored in your operating system's keychain, not in a file.</p>
+        <li class="span-2 tall">
+          <article class="tile tile-statement">
+            <span class="pill pill-local">On this device</span>
+            <p class="big"><em>Nothing</em> is sent to us.</p>
+            <p>There is no Almend account, server, analytics or crash reporting.</p>
+          </article>
         </li>
-        <li class="card">
-          <h3>Artifacts</h3>
-          <p>Documents, code and small apps the model makes open in a side pane, in a sandbox with no network unless you allow it. Every change is a new version you can go back to.</p>
+        <li class="span-3 tall">
+          <article class="tile">
+            <p class="label">You stay in control</p>
+            <h3>Tools ask first</h3>
+            <p>Add tool servers (MCP). Tools ask first unless a server marks them read-only, and a card in the chat shows the exact arguments. You choose per tool whether it asks.</p>
+            <a class="crop crop-approval" href="#zoom-approval">
+              <picture>
+                <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop asking permission before a tool writes a file, showing exactly what it will write, with Allow once and Deny buttons." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>Tools ask first</h3>
-          <p>Add tool servers (MCP). Tools ask first unless a server marks them read-only, and a card in the chat shows the exact arguments. You choose per tool whether it asks.</p>
+        <li class="span-3 tall">
+          <article class="tile">
+            <p class="label">Made by the model, kept by you</p>
+            <h3 id="artifacts">Artifacts, in a side pane</h3>
+            <p>Documents, code and small apps the model makes open next to the chat. They run in a sandbox with no network unless you allow it for that version. Each change is a new version you can go back to.</p>
+            <a class="crop crop-artifact" href="#zoom-artifact">
+              <picture>
+                <source srcset="/assets/screens/artifact-dark.webp?v=172014c1e1" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/artifact-light.webp?v=91e60f7ae7" width="1360" height="820" alt="A printable packing checklist the model made, open in Almend Desktop's artifact pane next to the chat." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>Your data, on your computer</h3>
-          <p>Chats and settings stay in a database on your computer. There is no Almend account, server, analytics or crash reporting. Remove everything with <strong>Delete all local data</strong>.</p>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>Your keys stay yours</h3>
+            <p>Use your own API key for Anthropic, OpenAI or Google Gemini. Keys are stored in your operating system's keychain, not in a file.</p>
+          </article>
         </li>
-        <li class="card">
-          <h3>The <code>dn</code> command-line tool</h3>
-          <p>Run a model, check whether it fits, and browse and download models from Hugging Face.</p>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>Your data, on your computer</h3>
+            <p>Chats and settings stay in a database on your computer.</p>
+          </article>
+        </li>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>The <code>dn</code> tool</h3>
+            <p>Run a model, check whether it fits, and browse and download models from Hugging Face.</p>
+          </article>
         </li>
       </ul>
-      <details class="more">
-        <summary>Everything in the preview</summary>
-        <ul class="list">
+      <div class="more-row">
+        <details class="more">
+          <summary>Everything in the preview</summary>
+          <ul class="list">
         <li>Chat with streamed answers, with Markdown and highlighted code blocks. Stop an answer mid-way (<kbd>⌘.</kbd> or <kbd>Ctrl+.</kbd>) and retry it. Links in answers open in your browser after a system dialog shows the full address.</li>
         <li>Keep conversations on your computer between launches, and delete them with Undo.</li>
         <li>Run models on your computer with llama.cpp: download one of 12 open models from a built-in catalogue. Each shows whether it fits your machine and its licence. Downloads can be paused, resume after an interruption, and are checked against their SHA-256.</li>
@@ -145,20 +190,8 @@
         <li>Read the licence of every package shipped with the app in <strong>Settings → General → About → Open-source licences</strong>.</li>
         <li>An answer from a provider that stops responding ends with an error you can retry, instead of waiting forever.</li>
         <li>The <code>dn</code> command-line tool: run a model, check whether it fits, browse and download models from Hugging Face, and open <code>demios://</code> add-model links.</li>
-      </ul>
-      </details>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="tools">
-    <div class="wrap feature">
-      <div class="feature-copy">
-        <h2 id="tools">Tools ask first</h2>
-        <ul class="list">
-          <li>Tools a server marks as read-only run without asking.</li>
-          <li>Every other tool asks first. A card in the chat shows the exact arguments.</li>
-          <li>A tool server on your computer needs your OK before it starts.</li>
-        </ul>
+          </ul>
+        </details>
         <details class="more">
           <summary>How tool approval works</summary>
           <ul class="list">
@@ -167,42 +200,14 @@
         <li>A remote server isn't trusted to call its own tools harmless, so its tools ask first unless you choose otherwise.</li>
         <li>You can change whether each tool asks. Letting a tool that acts outside the app, can delete or overwrite, or is sensitive run without asking needs a confirmation first. If a server adds or changes a tool, that tool asks before every use until you mark it reviewed.</li>
         <li>A tool server on your computer needs your OK before it starts. A system dialog shows the exact command, and asks again if the command changes. It runs with your permissions, so add only programs you trust.</li>
-      </ul>
+          </ul>
         </details>
-        <p>More detail is in the <a href="/privacy/">privacy policy</a>.</p>
       </div>
-      <figure class="shot">
-          <a class="shot-frame" href="#zoom-approval">
-          <picture>
-            <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop asking permission before a tool writes a file, showing exactly what it will write, with Allow once and Deny buttons." loading="lazy" decoding="async">
-          </picture>
-          </a>
-          <figcaption>A tool asking before it acts. Select the image to enlarge.</figcaption>
-        </figure>
+      <p>More detail is in the <a href="/privacy/">privacy policy</a>.</p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="artifacts">
-    <div class="wrap feature feature-flip">
-      <div class="feature-copy">
-        <h2 id="artifacts">Artifacts, in a side pane</h2>
-        <p>Documents, code and small apps the model makes open next to the chat. They run in a sandbox with no network unless you allow it for that version.</p>
-        <p>Each change is a new version you can go back to, and each is labelled "AI-generated · Made by" the model that wrote it.</p>
-      </div>
-      <figure class="shot">
-          <a class="shot-frame" href="#zoom-artifact">
-          <picture>
-            <source srcset="/assets/screens/artifact-dark.webp?v=172014c1e1" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/artifact-light.webp?v=91e60f7ae7" width="1360" height="820" alt="A printable packing checklist the model made, open in Almend Desktop's artifact pane next to the chat." loading="lazy" decoding="async">
-          </picture>
-          </a>
-          <figcaption>A document the model made, open beside the chat. Select the image to enlarge.</figcaption>
-        </figure>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="next">
+<section class="section section-last" aria-labelledby="next">
     <div class="wrap split">
       <div>
         <h2 id="next">Coming next</h2>
@@ -219,24 +224,33 @@
     </div>
   </section>
 
-  <section class="cta-band" aria-labelledby="cta">
+  <section class="stage theme-dark close" aria-labelledby="cta">
     <div class="wrap">
       <h2 id="cta">Try the preview</h2>
       <p>For macOS, Windows and Linux. Unsigned for now: the Get it page shows how to check and open each installer.</p>
       <div class="actions">
         <a class="button button-primary button-lg" href="/download/">Download the preview</a>
       </div>
+      <ul class="os-list">
+        <li><a href="/download/#macos">macOS</a></li>
+        <li><a href="/download/#windows">Windows</a></li>
+        <li><a href="/download/#linux">Linux</a></li>
+      </ul>
     </div>
   </section>
-  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="Screenshot, enlarged">
+  <div class="lightbox" id="zoom-hero" role="dialog" aria-label="Screenshot, enlarged">
     <a class="button button-primary lightbox-close" href="#hero-title">Close</a>
+    <img src="/assets/screens/artifact-dark.webp?v=172014c1e1" width="1360" height="820" alt="A printable packing checklist the model made, open in Almend Desktop's artifact pane next to the chat." loading="lazy" decoding="async">
+  </div>
+  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="Screenshot, enlarged">
+    <a class="button button-primary lightbox-close" href="#features">Close</a>
     <picture>
     <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
     <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="Almend Desktop's start screen with the Almend mark, the question &quot;What can I help with?&quot; and a badge saying the model runs on this device." loading="lazy" decoding="async">
     </picture>
   </div>
   <div class="lightbox" id="zoom-approval" role="dialog" aria-label="Screenshot, enlarged">
-    <a class="button button-primary lightbox-close" href="#tools">Close</a>
+    <a class="button button-primary lightbox-close" href="#features">Close</a>
     <picture>
     <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
     <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop asking permission before a tool writes a file, showing exactly what it will write, with Allow once and Deny buttons." loading="lazy" decoding="async">
@@ -251,7 +265,7 @@
   </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer theme-dark">
   <div class="wrap">
     <ul>
       <li><a href="/privacy/">Privacy</a></li>
