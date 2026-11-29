@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, relative, dirname, resolve } from "node:path";
+import { assetHash } from "./version-assets.mjs";
 
 const ROOT = resolve(process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "site");
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
@@ -83,7 +84,7 @@ for (const file of pages) {
       ids.add(t.attrs.id);
     }
     if (t.name === "img" && t.attrs.alt === undefined) fail(file, `<img src="${t.attrs.src}"> has no alt`);
-    if (t.name === "script" && !(t.attrs.src?.startsWith("/assets/") && t.attrs.src.endsWith(".js"))) fail(file, "only script files from /assets/ are allowed, no inline scripts");
+    if (t.name === "script" && !(t.attrs.src?.startsWith("/assets/") && t.attrs.src.split("?")[0].endsWith(".js"))) fail(file, "only script files from /assets/ are allowed, no inline scripts");
     if (Object.keys(t.attrs).some((a) => a.startsWith("on"))) fail(file, `inline event handler in ${t.raw}`);
   }
   idsByFile.set(file, ids);
@@ -96,11 +97,31 @@ for (const file of pages) {
 // Links and loaded resources.
 const LOADS = { link: "href", script: "src", img: "src", iframe: "src", source: "src", video: "src", audio: "src", embed: "src", object: "data" };
 let checked = 0;
+// Assets (/assets/… and the favicons) must carry ?v=<hash of the file>, so a browser that cached an
+// old file fetches the new one (scripts/version-assets.mjs writes it; build-locales applies it).
+function checkAssetVersion(file, pathPart, query, target) {
+  if (!(pathPart.startsWith("/assets/") || /^\/favicon\.(svg|png)$/.test(pathPart))) return;
+  const want = `v=${assetHash(target)}`;
+  if (query !== want) fail(file, `asset URL ${pathPart} should end in ?${want}${query ? ` (has ?${query})` : ""}; run node scripts/version-assets.mjs`);
+}
+// A srcset lists images (each URL may be followed by a width or density): check each one.
+function checkSrcset(file, srcset) {
+  for (const part of srcset.split(",")) {
+    const url = part.trim().split(/\s+/)[0];
+    if (!url) continue;
+    if (/^[a-z]+:/i.test(url) || url.startsWith("//")) { fail(file, `loads an image from another origin: ${url}`); continue; }
+    const [pathPart, query] = url.split("?");
+    const target = pathPart.startsWith("/") ? join(ROOT, pathPart) : null;
+    if (!target || !existsSync(target)) { fail(file, `broken srcset image: ${url}`); continue; }
+    checkAssetVersion(file, pathPart, query, target);
+  }
+}
 for (const file of pages) {
   const { tags, src } = parse(file);
   if (/url\(\s*['"]?https?:/i.test(src)) fail(file, "inline style loads a remote url()");
   for (const t of tags) {
     if (t.close) continue;
+    if (t.attrs.srcset !== undefined) checkSrcset(file, t.attrs.srcset);
     const loadAttr = LOADS[t.name];
     const isLoad = loadAttr && t.attrs[loadAttr] !== undefined && !(t.name === "link" && ["canonical", "alternate"].includes(t.attrs.rel));
     const url = t.name === "a" ? t.attrs.href : isLoad ? t.attrs[loadAttr] : undefined;
@@ -110,13 +131,15 @@ for (const file of pages) {
       continue; // external links (https:, mailto:) are only links
     }
     checked++;
-    const [pathPart, frag] = url.split("#");
+    const [withQuery, frag] = url.split("#");
+    const [pathPart, query] = withQuery.split("?");
     let target = file;
     if (pathPart) {
       target = pathPart.startsWith("/") ? join(ROOT, pathPart) : join(dirname(file), pathPart);
       if (pathPart.endsWith("/")) target = join(target, "index.html");
       else if (existsSync(target) && statSync(target).isDirectory()) target = join(target, "index.html");
       if (!existsSync(target)) { fail(file, `broken link: ${url}`); continue; }
+      checkAssetVersion(file, pathPart, query, target);
     }
     if (frag && target.endsWith(".html") && !idsByFile.get(target)?.has(frag)) fail(file, `missing anchor: ${url}`);
   }

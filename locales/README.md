@@ -26,3 +26,7 @@ almend.ai comes in English (the pages in `site/`, the source of truth) and six t
 - **No automatic redirect** on the browser's language, and no tracking. The language menu is a plain `<details>`; the footer lists every language.
 - Right-to-left: the stylesheet uses logical properties only, isolates code, hashes and file names as left-to-right, and uses system fonts that cover Arabic script. No font files, nothing from another origin.
 - A page that doesn't exist in a language yet (today: the contact form and its result pages) links to the English page.
+
+## Asset versions
+
+Every asset URL in every page ends in `?v=<hash of the file>` (stylesheets, scripts, images, icons), so a browser that cached an old file asks for the new one when a page changes. `node scripts/build-locales.mjs` writes the hashes on all pages (English, the six languages and the 404); `node scripts/version-assets.mjs` does the same without rebuilding the languages. After you change anything in `site/assets/` or the favicons, run the build and commit the pages it rewrites. check-site fails on a missing or stale hash, on a broken `srcset` image, and on any asset that doesn't resolve.
