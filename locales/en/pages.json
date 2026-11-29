@@ -1,0 +1,42 @@
+{
+  "home": {
+    "title": "Almend Desktop: chat with AI models you choose",
+    "description": "Almend Desktop is a source-available desktop app for chatting with AI models you choose: one running on your own computer, or a provider you reach with your own API key. No account needed."
+  },
+  "download": {
+    "title": "Get Almend Desktop: preview installers",
+    "description": "Download the preview of Almend Desktop for macOS, Windows and Linux. The installers are unsigned: here is how to check and open them."
+  },
+  "privacy": {
+    "title": "Privacy policy · Almend Desktop",
+    "description": "How Almend Desktop and almend.ai handle your data: nothing reaches us, your data stays on your computer, and the services you choose get only what they need."
+  },
+  "accessibility": {
+    "title": "Accessibility statement · Almend Desktop",
+    "description": "What Almend Desktop and almend.ai do for accessibility today, what we check, and the gaps we know about."
+  },
+  "impressum": {
+    "title": "Legal notice (Impressum) · Almend",
+    "description": "Legal notice (Impressum) for almend.ai and the Almend Desktop app: provider, contact and consumer dispute resolution."
+  },
+  "contact": {
+    "title": "Contact · Almend",
+    "description": "Send a message to Almend by email form. It arrives in our mailbox, and we reply within 72 hours."
+  },
+  "contact-sent": {
+    "title": "Message sent · Almend",
+    "description": "Message sent."
+  },
+  "contact-invalid": {
+    "title": "Check your message · Almend",
+    "description": "Check your message."
+  },
+  "contact-limit": {
+    "title": "Too many messages · Almend",
+    "description": "Too many messages."
+  },
+  "contact-error": {
+    "title": "Message not sent · Almend",
+    "description": "Message not sent."
+  }
+}

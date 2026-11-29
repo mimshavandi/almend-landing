@@ -102,7 +102,7 @@ for (const file of pages) {
   for (const t of tags) {
     if (t.close) continue;
     const loadAttr = LOADS[t.name];
-    const isLoad = loadAttr && t.attrs[loadAttr] !== undefined && !(t.name === "link" && ["canonical"].includes(t.attrs.rel));
+    const isLoad = loadAttr && t.attrs[loadAttr] !== undefined && !(t.name === "link" && ["canonical", "alternate"].includes(t.attrs.rel));
     const url = t.name === "a" ? t.attrs.href : isLoad ? t.attrs[loadAttr] : undefined;
     if (url === undefined) continue;
     if (/^[a-z]+:/i.test(url) || url.startsWith("//")) {
@@ -119,6 +119,40 @@ for (const file of pages) {
       if (!existsSync(target)) { fail(file, `broken link: ${url}`); continue; }
     }
     if (frag && target.endsWith(".html") && !idsByFile.get(target)?.has(frag)) fail(file, `missing anchor: ${url}`);
+  }
+}
+
+// Languages: <html lang> matches the folder, ar and fa are right-to-left, and every hreflang
+// alternate is a page that exists and points back.
+const LANGS = ["en", "fr", "de", "it", "es", "ar", "fa"];
+const RTL = new Set(["ar", "fa"]);
+const alternates = new Map(); // file -> Map(hreflang -> file)
+for (const file of pages) {
+  const { tags } = parse(file);
+  const rel = relative(ROOT, file).replace(/\\/g, "/");
+  const folder = rel.split("/")[0];
+  const code = LANGS.includes(folder) && folder !== "en" ? folder : "en";
+  const html = tags.find((t) => !t.close && t.name === "html");
+  if (html?.attrs.lang !== code) fail(file, `<html lang="${html?.attrs.lang}"> should be "${code}"`);
+  if (RTL.has(code) ? html?.attrs.dir !== "rtl" : html?.attrs.dir !== undefined) fail(file, `dir should be ${RTL.has(code) ? '"rtl"' : "not set"} for ${code}`);
+  const alts = new Map();
+  for (const t of tags) {
+    if (t.close || t.name !== "link" || t.attrs.rel !== "alternate" || !t.attrs.hreflang) continue;
+    const path = t.attrs.href.replace(/^https:\/\/almend\.ai/, "");
+    if (t.attrs.href === path) { fail(file, `hreflang link is not on https://almend.ai: ${t.attrs.href}`); continue; }
+    let target = join(ROOT, path);
+    if (path.endsWith("/")) target = join(target, "index.html");
+    if (!existsSync(target)) { fail(file, `hreflang ${t.attrs.hreflang} points to a missing page: ${path}`); continue; }
+    alts.set(t.attrs.hreflang, target);
+  }
+  alternates.set(file, alts);
+}
+for (const [file, alts] of alternates) {
+  if (alts.size && !alts.has("x-default")) fail(file, "hreflang x-default is missing");
+  for (const [lang, target] of alts) {
+    if (lang === "x-default") continue;
+    const back = [...(alternates.get(target) ?? new Map())].some(([, f]) => f === file);
+    if (!back) fail(file, `hreflang ${lang} (${relative(ROOT, target)}) doesn't link back`);
   }
 }
 

@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Languages are built and up to date
+        run: node scripts/build-locales.mjs --check
       - name: HTML, internal links, no third-party resources
         run: node scripts/check-site.mjs
       - name: Contact form handler (header injection, lengths, honeypot, rate limit)

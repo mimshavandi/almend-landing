@@ -1,0 +1,28 @@
+{
+  "skip": "Zum Inhalt springen",
+  "navLabel": "Hauptnavigation",
+  "langLabel": "Sprache",
+  "footerLangLabel": "Sprachen",
+  "nav": { "features": "Funktionen", "privacy": "Datenschutz", "contact": "Kontakt", "source": "Quellcode", "get": "Herunterladen" },
+  "footer": { "privacy": "Datenschutz", "accessibility": "Barrierefreiheit", "legal": "Impressum", "contact": "Kontakt", "source": "Quellcode" },
+  "legalNote": "Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, ist die englische Fassung maßgeblich.",
+  "impressumNote": "Die deutsche und die englische Fassung dieses Hinweises sind beide verbindlich.",
+  "counter": {
+    "one": "{n} Download",
+    "other": "{n} Downloads",
+    "note": "Alle Releases, aus den öffentlichen Release-Statistiken von GitHub. Aktualisiert {cadence}; zuletzt am {date}.",
+    "cadenceHour": "jede Stunde",
+    "cadence6": "alle 6 Stunden",
+    "sep": "."
+  },
+  "download": {
+    "started": "Download gestartet: {name}. Prüfen Sie nach Abschluss die SHA-256-Prüfsumme (auf dieser Seite aufgeführt) und folgen Sie den Schritten für Ihr System.",
+    "copied": "Link kopiert.",
+    "copyFailed": "Kopieren nicht möglich. Geben Sie auf Ihrem Computer almend.ai/download ein.",
+    "looks": "Das sieht nach einem {os}-Computer aus.",
+    "coming": "Die Installationsdateien für {os} folgen in Kürze.",
+    "pickMac": "Wählen Sie die Datei für den Chip Ihres Macs.",
+    "howOpen": "So öffnen Sie sie unter {os}",
+    "downloadFor": "Herunterladen für {title}{size}"
+  }
+}

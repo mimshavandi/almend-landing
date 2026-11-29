@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop : discutez avec les modèles d'IA de votre choix",
+    "description": "Almend Desktop, application de bureau à code source disponible : discutez avec des modèles d'IA sur votre ordinateur ou via votre clé API. Sans compte.",
+    "source": "7588fed20563"
+  },
+  "download": {
+    "title": "Obtenir Almend Desktop : installateurs de l'aperçu",
+    "description": "Téléchargez l'aperçu d'Almend Desktop pour macOS, Windows et Linux. Les installateurs ne sont pas signés : voici comment les vérifier et les ouvrir.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité · Almend Desktop",
+    "description": "Comment Almend Desktop et almend.ai traitent vos données : rien ne nous parvient, tout reste sur votre ordinateur, les services choisis reçoivent le nécessaire.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "Déclaration d'accessibilité · Almend Desktop",
+    "description": "Ce que font aujourd'hui Almend Desktop et almend.ai pour l'accessibilité, ce que nous vérifions et les lacunes que nous connaissons.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "Mentions légales (Impressum) · Almend",
+    "description": "Mentions légales (Impressum) d'almend.ai et de l'application Almend Desktop : éditeur, contact et règlement extrajudiciaire des litiges de consommation.",
+    "source": "1101764ebea3"
+  }
+}

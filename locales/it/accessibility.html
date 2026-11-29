@@ -1,0 +1,68 @@
+  <article class="doc wrap wrap-narrow">
+    <h1>Dichiarazione di accessibilità di Almend Desktop</h1>
+
+    <p class="meta">Ultima verifica: 28 novembre 2026 · Versione dell'app: 0.1.0</p>
+    <nav class="jump toc" aria-label="In questa pagina">
+      <ul>
+        <li><a href="#goal">Il nostro obiettivo</a></li>
+        <li><a href="#today">Cosa facciamo oggi</a></li>
+        <li><a href="#gaps">Lacune note</a></li>
+        <li><a href="#website">Questo sito web</a></li>
+        <li><a href="#report">Segnala un problema</a></li>
+      </ul>
+    </nav>
+    <p>Almend Desktop è pubblicato da Mahdi Shavandi.</p>
+
+    <h2 id="goal">Il nostro obiettivo</h2>
+    <p>Vogliamo che Almend Desktop sia utilizzabile da tutti, comprese le persone che usano solo la tastiera, lettori di schermo, l'ingrandimento o le impostazioni ad alto contrasto. Il nostro obiettivo è il <strong>livello AA delle WCAG 2.2</strong>, applicato a un'app desktop (si veda EN 301 549, capitolo 11). L'app <strong>non dichiara ancora piena conformità</strong>. Questa pagina indica che cosa verifichiamo oggi e che cosa sappiamo che manca.</p>
+
+    <h2 id="today">Cosa facciamo oggi</h2>
+    <h3 id="design-rules">Regole di progettazione</h3>
+    <ul class="list">
+      <li>Ogni controllo ha un nome, un ruolo e uno stato accessibili.</li>
+      <li>Una risposta in streaming viene annunciata una sola volta, in modo non invasivo, quando è terminata, non parola per parola. L'app usa a questo scopo un'area di stato nascosta con <code>aria-live="polite"</code>.</li>
+      <li>Il focus si sposta con uno scopo preciso: una nuova chat porta il focus nella casella dei messaggi, la chiusura di una finestra di dialogo riporta il focus sul pulsante che l'aveva aperta e una nuova scheda di approvazione prende il focus, a meno che tu stia scrivendo.</li>
+      <li>La lingua dell'interfaccia è dichiarata (<code>lang="en"</code>).</li>
+      <li>Scorciatoie da tastiera (su Windows e Linux usa <kbd>Ctrl</kbd> al posto di <kbd>⌘</kbd>):</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>Scorciatoie da tastiera</caption>
+        <thead><tr><th scope="col">Scorciatoia</th><th scope="col">Azione</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>Nuova chat</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>Mostra o nascondi la barra laterale</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>Impostazioni</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>Interrompi la risposta in corso di scrittura</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>Copia l'ultima risposta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Su una scheda di approvazione, <kbd>⌘↵</kbd> consente una volta e <kbd>Esc</kbd> nega. Nelle impostazioni, i tasti freccia sinistra e destra permettono di passare da una scheda all'altra.</p>
+
+    <h3 id="automated-checks">Verifiche automatiche</h3>
+    <ul class="list">
+      <li>Un test end-to-end esegue l'app reale su Linux e Windows, in CI. Invia un messaggio con la tastiera (<kbd>Enter</kbd>), interrompe la risposta con <kbd>⌘.</kbd> o <kbd>Ctrl+.</kbd> ed esegue <strong>axe-core</strong> sulla schermata. Il test fallisce a fronte di qualsiasi rilievo di axe di livello serio o critico.</li>
+      <li>I test unitari dell'interfaccia individuano i controlli tramite il loro ruolo e nome accessibili. Questo permette di rilevare le etichette mancanti.</li>
+    </ul>
+
+    <h3 id="before-release">Prima di ogni rilascio</h3>
+    <p>Percorriamo il flusso principale (avviare una chat, inviare, interrompere, approvare una chiamata a uno strumento, cambiare le impostazioni) usando solo la tastiera.</p>
+
+    <h2 id="gaps">Lacune note</h2>
+    <ul class="list">
+      <li><strong>macOS:</strong> WKWebView non dispone di WebDriver, quindi tutte le verifiche su macOS sono manuali, da una lista di controllo del rilascio.</li>
+      <li><strong>Lettori di schermo:</strong> non è ancora stata eseguita una verifica completa con VoiceOver (macOS), NVDA o Narrator (Windows) oppure Orca (Linux). Non dichiareremo l'app accessibile finché non sarà stata completata una verifica completa con i lettori di schermo.</li>
+      <li><strong>Contenuti generati:</strong> le risposte e gli artifact (pagine, app e diagrammi scritti dal modello) sono scritti dal modello di IA che scegli. Non possiamo garantire che siano accessibili: un artifact può non avere testo alternativo, titoli, etichette o un contrasto sufficiente. Puoi chiedere al modello di correggerlo.</li>
+      <li><strong>Gli artifact su Windows</strong> sono mostrati in una vista separata sopra il pannello. Il comportamento con i lettori di schermo e del focus in quella vista non è ancora stato verificato manualmente. Il tasto Tab riporta dall'artifact all'app.</li>
+      <li><strong>Non ancora verificati:</strong> le modalità ad alto contrasto e a colori forzati, lo zoom al 200% e la riduzione del movimento.</li>
+    </ul>
+
+    <h2 id="website">Questo sito web</h2>
+    <p>Anche almend.ai punta al livello AA delle WCAG 2.2. È composto da semplice HTML e CSS. La pagina di download ha un piccolo script che ti indica l'installer per il tuo sistema; ogni installer è elencato anche senza di esso. La pagina Contatti ne ha uno che registra quando la pagina è stata aperta, per intercettare i bot di spam; il modulo funziona anche senza. Ogni pagina ha un link per saltare al contenuto, punti di riferimento (landmark) e titoli in ordine, un contorno del focus visibile e alternative testuali per le immagini. Segue l'impostazione chiara o scura del tuo sistema con i colori dell'app, disattiva le animazioni quando richiedi la riduzione del movimento e funziona con zoom al 200% e su schermi larghi 320 pixel senza scorrimento orizzontale. Prima che ogni modifica venga pubblicata, una verifica automatica convalida l'HTML e ogni link tra le sue pagine.</p>
+    <p>Non ancora verificata sul sito web: una verifica completa con i lettori di schermo.</p>
+
+    <h2 id="report">Segnala un problema</h2>
+    <p>Se qualcosa nell'app o su questo sito web è difficile o impossibile da usare, scrivici a <a href="mailto:hello@almend.ai">hello@almend.ai</a> oppure usa <strong>Report a problem</strong> in <strong>Settings → General → About</strong>. Indicaci il tuo sistema operativo, le eventuali tecnologie assistive che usi e che cosa stavi cercando di fare. Puntiamo a rispondere entro 72 ore.</p>
+    <p>Questa dichiarazione è volontaria e non costituisce una dichiarazione giuridica di conformità.</p>
+  </article>

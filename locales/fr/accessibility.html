@@ -1,0 +1,68 @@
+  <article class="doc wrap wrap-narrow">
+    <h1>Déclaration d'accessibilité d'Almend Desktop</h1>
+
+    <p class="meta">Dernière vérification : 28 novembre 2026 · Version de l'application : 0.1.0</p>
+    <nav class="jump toc" aria-label="Sur cette page">
+      <ul>
+        <li><a href="#goal">Notre objectif</a></li>
+        <li><a href="#today">Ce que nous faisons aujourd'hui</a></li>
+        <li><a href="#gaps">Lacunes connues</a></li>
+        <li><a href="#website">Ce site web</a></li>
+        <li><a href="#report">Signaler un problème</a></li>
+      </ul>
+    </nav>
+    <p>Almend Desktop est publié par Mahdi Shavandi.</p>
+
+    <h2 id="goal">Notre objectif</h2>
+    <p>Nous voulons qu'Almend Desktop soit utilisable par tous, y compris par les personnes qui utilisent uniquement le clavier, un lecteur d'écran, l'agrandissement ou des réglages de contraste élevé. Notre cible est le <strong>niveau AA des WCAG 2.2</strong>, appliqué à une application de bureau (voir EN 301 549, chapitre 11). L'application <strong>ne revendique pas encore une conformité complète</strong>. Cette page indique ce que nous vérifions aujourd'hui et ce qui, à notre connaissance, manque.</p>
+
+    <h2 id="today">Ce que nous faisons aujourd'hui</h2>
+    <h3 id="design-rules">Règles de conception</h3>
+    <ul class="list">
+      <li>Chaque contrôle a un nom, un rôle et un état accessibles.</li>
+      <li>Une réponse affichée au fil de l'eau est annoncée une seule fois, poliment, lorsqu'elle est terminée, et non mot par mot. L'application utilise pour cela une région d'état masquée <code>aria-live="polite"</code>.</li>
+      <li>Le focus se déplace à dessein : une nouvelle conversation place le focus dans la zone de message, la fermeture d'une boîte de dialogue ramène le focus sur le bouton qui l'a ouverte, et une nouvelle carte d'approbation prend le focus, sauf si vous êtes en train d'écrire.</li>
+      <li>La langue de l'interface est déclarée (<code>lang="en"</code>).</li>
+      <li>Raccourcis clavier (sous Windows et Linux, utilisez <kbd>Ctrl</kbd> au lieu de <kbd>⌘</kbd>) :</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>Raccourcis clavier</caption>
+        <thead><tr><th scope="col">Raccourci</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>Nouvelle conversation</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>Afficher ou masquer la barre latérale</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>Réglages</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>Arrêter la réponse en cours d'écriture</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>Copier la dernière réponse</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Sur une carte d'approbation, <kbd>⌘↵</kbd> autorise une fois et <kbd>Esc</kbd> refuse. Dans les réglages, les flèches gauche et droite permettent de passer d'un onglet à l'autre.</p>
+
+    <h3 id="automated-checks">Vérifications automatisées</h3>
+    <ul class="list">
+      <li>Un test de bout en bout exécute l'application réelle sous Linux et Windows, en intégration continue (CI). Il envoie un message avec le clavier (<kbd>Enter</kbd>), arrête la réponse avec <kbd>⌘.</kbd> ou <kbd>Ctrl+.</kbd>, et exécute <strong>axe-core</strong> sur l'écran. Le test échoue dès qu'axe signale un problème grave ou critique.</li>
+      <li>Les tests unitaires de l'interface repèrent les contrôles par leur rôle et leur nom accessibles. Cela permet de détecter les étiquettes manquantes.</li>
+    </ul>
+
+    <h3 id="before-release">Avant chaque version</h3>
+    <p>Nous parcourons le flux principal (démarrer une conversation, envoyer, arrêter, approuver un appel d'outil, modifier les réglages) en utilisant uniquement le clavier.</p>
+
+    <h2 id="gaps">Lacunes connues</h2>
+    <ul class="list">
+      <li><strong>macOS :</strong> WKWebView n'a pas de WebDriver ; toutes les vérifications sous macOS sont donc manuelles, à partir d'une liste de contrôle de version.</li>
+      <li><strong>Lecteurs d'écran :</strong> aucun passage complet n'a encore été fait avec VoiceOver (macOS), NVDA ou Narrator (Windows), ou Orca (Linux). Nous ne déclarerons pas l'application accessible tant qu'un passage complet avec un lecteur d'écran n'aura pas été fait.</li>
+      <li><strong>Contenu généré :</strong> les réponses et les artefacts (pages, applications et schémas rédigés par le modèle) sont produits par le modèle d'IA que vous choisissez. Nous ne pouvons pas garantir qu'ils soient accessibles : un artefact peut manquer de textes alternatifs, de titres, d'étiquettes ou d'un contraste suffisant. Vous pouvez demander au modèle de corriger cela.</li>
+      <li><strong>Les artefacts sous Windows</strong> sont affichés dans une vue distincte placée par-dessus le volet. Le comportement du lecteur d'écran et du focus dans cette vue n'a pas encore été vérifié manuellement. La touche Tab ramène d'un artefact vers l'application.</li>
+      <li><strong>Pas encore vérifiés :</strong> les modes de contraste élevé et de couleurs forcées, le zoom à 200 % et la réduction des animations.</li>
+    </ul>
+
+    <h2 id="website">Ce site web</h2>
+    <p>almend.ai vise lui aussi le niveau AA des WCAG 2.2. Il est en HTML et CSS simples. La page Obtenir contient un petit script qui vous oriente vers l'installateur de votre système ; chaque installateur est listé sans lui. La page Contact en contient un qui enregistre le moment où la page a été ouverte, afin de repérer les robots de spam ; le formulaire fonctionne sans lui. Chaque page a un lien d'évitement, des repères de navigation et des titres dans l'ordre, un contour de focus visible et des alternatives textuelles pour les images. Le site suit le réglage clair ou sombre de votre système avec les couleurs de l'application, désactive les animations lorsque vous demandez une réduction des animations, et fonctionne avec un zoom à 200 % et sur des écrans de 320 pixels de large sans défilement horizontal. Avant chaque mise en ligne, une vérification automatique valide le HTML et tous les liens entre les pages.</p>
+    <p>Pas encore vérifié sur le site web : un passage complet avec un lecteur d'écran.</p>
+
+    <h2 id="report">Signaler un problème</h2>
+    <p>Si quelque chose dans l'application ou sur ce site web est difficile ou impossible à utiliser, merci de nous le signaler à <a href="mailto:hello@almend.ai">hello@almend.ai</a>, ou d'utiliser <strong>Report a problem</strong> dans <strong>Settings → General → About</strong>. Indiquez-nous votre système d'exploitation, les technologies d'assistance que vous utilisez et ce que vous essayiez de faire. Nous nous efforçons de répondre sous 72 heures.</p>
+    <p>Cette déclaration est volontaire et ne constitue pas une déclaration juridique de conformité.</p>
+  </article>

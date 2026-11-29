@@ -22,7 +22,16 @@ declare(strict_types=1);
 const REPO = 'mimshavandi/almend-desktop';
 const PAGE = 'download/index.html';
 const OUT = 'data/downloads.json';
-const CADENCE = 'every hour'; // matches the cron schedule
+const CADENCE_KEY = 'cadenceHour'; // matches the cron schedule (the words come from counter-strings.json)
+const STRINGS = 'data/counter-strings.json'; // written by build-locales.mjs; English is built in below
+const EN = [
+    'one' => '{n} download',
+    'other' => '{n} downloads',
+    'note' => "All releases, from GitHub's public release statistics. Updated {cadence}; last on {date}.",
+    'cadenceHour' => 'every hour',
+    'cadence6' => 'every 6 hours',
+    'sep' => ',',
+];
 
 function fail(string $msg): never
 {
@@ -116,28 +125,30 @@ function tally(array $list): array
     return ['total' => $by['macos'] + $by['windows'] + $by['linux'], 'by_os' => $by, 'releases' => $releases];
 }
 
-function fmt(int $n): string
+function fmt(int $n, string $sep): string
 {
-    return number_format($n); // 1,234, as en-GB
+    return preg_replace('/\B(?=(\d{3})+(?!\d))/', $sep, (string) $n);
 }
 
-function block(array $s, DateTimeImmutable $at): string
+// $lang "en" keeps the long English date; other languages use the ISO date (2026-11-28).
+function block(array $s, DateTimeImmutable $at, string $lang, array $S): string
 {
     $iso = $at->format('Y-m-d\TH:i:s.v\Z');
-    $day = $at->format('j F Y');
+    $day = $lang === 'en' ? $at->format('j F Y') : $at->format('Y-m-d');
     $o = $s['by_os'];
-    $noun = $s['total'] === 1 ? 'download' : 'downloads';
-    $cadence = CADENCE;
-    [$total, $mac, $win, $lin] = [fmt($s['total']), fmt($o['macos']), fmt($o['windows']), fmt($o['linux'])];
+    $num = fn(int $n): string => '<span class="num">' . fmt($n, $S['sep']) . '</span>';
+    $total = str_replace('{n}', $num($s['total']), $s['total'] === 1 ? $S['one'] : $S['other']);
+    $note = str_replace(['{cadence}', '{date}'], [$S[CADENCE_KEY], "<time datetime=\"$iso\">$day</time>"], $S['note']);
+    [$mac, $win, $lin] = [$num($o['macos']), $num($o['windows']), $num($o['linux'])];
     return <<<HTML
 <section class="downloads" aria-labelledby="downloads-title">
-      <h2 id="downloads-title" class="downloads-total"><span class="num">$total</span> $noun</h2>
+      <h2 id="downloads-title" class="downloads-total">$total</h2>
       <ul class="downloads-split">
-        <li>macOS <span class="num">$mac</span></li>
-        <li>Windows <span class="num">$win</span></li>
-        <li>Linux <span class="num">$lin</span></li>
+        <li>macOS $mac</li>
+        <li>Windows $win</li>
+        <li>Linux $lin</li>
       </ul>
-      <p class="downloads-note">All releases, from GitHub's public release statistics. Updated $cadence; last on <time datetime="$iso">$day</time>.</p>
+      <p class="downloads-note">$note</p>
     </section>
 HTML;
 }
@@ -163,17 +174,29 @@ $fixture = $fi !== false ? ($args[$fi + 1] ?? fail('--fixture needs a file')) : 
 $at = new DateTimeImmutable('now', new DateTimeZone('UTC'));
 $stats = tally(releases($fixture));
 
-$page = "$root/" . PAGE;
-$html = @file_get_contents($page);
-if ($html === false) fail("cannot read $page");
+$strings = ['en' => EN];
+$sf = "$root/" . STRINGS;
+if (is_readable($sf)) {
+    $j = json_decode((string) file_get_contents($sf), true);
+    if (is_array($j)) $strings = $j;
+}
 $re = '/(<!-- downloads:start -->)[\s\S]*?(<!-- downloads:end -->)/';
-if (!preg_match($re, $html)) fail(PAGE . ' has no downloads markers');
-$new = preg_replace_callback($re, fn($m) => $m[1] . "\n    " . block($stats, $at) . "\n    " . $m[2], $html, 1);
+$targets = []; // [path, new html]
+foreach ($strings as $lang => $S) {
+    if (!is_string($lang) || !preg_match('/^[a-z]{2,3}$/', $lang) || !is_array($S)) continue;
+    $page = "$root/" . ($lang === 'en' ? PAGE : "$lang/" . PAGE);
+    if (!is_file($page)) continue;
+    $html = @file_get_contents($page);
+    if ($html === false) fail("cannot read $page");
+    if (!preg_match($re, $html)) fail("$page has no downloads markers");
+    $targets[] = [$page, preg_replace_callback($re, fn($m) => $m[1] . "\n    " . block($stats, $at, $lang, $S + EN) . "\n    " . $m[2], $html, 1)];
+}
+if (!$targets) fail('no download page found under ' . $root);
 
 $json = json_encode(['updated_at' => $at->format('Y-m-d\TH:i:s.v\Z')] + $stats, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 // Two-space indent, like JSON.stringify(…, null, 2) in the Node script.
 $json = preg_replace_callback('/^ +/m', fn($m) => str_repeat(' ', intdiv(strlen($m[0]), 2)), $json);
 write_atomic("$root/" . OUT, $json . "\n");
-write_atomic($page, $new);
+foreach ($targets as [$path, $new]) write_atomic($path, $new);
 printf("Downloads: %d (macOS %d, Windows %d, Linux %d) across %d releases.\n",
     $stats['total'], $stats['by_os']['macos'], $stats['by_os']['windows'], $stats['by_os']['linux'], $stats['releases']);

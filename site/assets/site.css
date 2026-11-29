@@ -11,6 +11,7 @@
   --site-gutter: var(--dn-space-4);
   --site-control-sm: calc(var(--dn-space-6) + var(--dn-space-1)); /* 28: the app's sm button */
   --site-control-md: var(--dn-space-8); /* 32: the app's md button */
+  --site-rtl-leading: 1.7; /* unitless line height for Arabic script; the app's tokens have none for it */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -131,6 +132,46 @@ main:focus { outline: none; }
 /* "Get it": the one primary action in the header, the app's sm primary button. */
 .site-nav a.nav-cta, .site-nav a.nav-cta[aria-current="page"] { background: var(--dn-color-accent); color: var(--dn-color-text-on-accent); }
 .site-nav a.nav-cta:hover { background: var(--dn-color-accent-hover); color: var(--dn-color-text-on-accent); }
+
+/* Language menu: a plain <details>, no script. Footer lists every language too. */
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.nav-lang { position: relative; }
+.lang-menu summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--site-control-sm);
+  padding: 0 var(--dn-space-3);
+  border: 1px solid var(--dn-color-border);
+  border-radius: var(--dn-radius-md);
+  color: var(--dn-color-text-muted);
+  font-size: var(--dn-text-sm);
+  line-height: var(--dn-leading-sm);
+  font-weight: var(--dn-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover { background: var(--dn-color-surface-sunken); color: var(--dn-color-text); }
+.lang-menu[open] > ul {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--dn-space-1));
+  z-index: var(--dn-z-popover);
+  display: block;
+  min-inline-size: calc(var(--dn-space-16) * 2);
+  margin: 0;
+  padding: var(--dn-space-1);
+  background: var(--dn-color-surface-raised);
+  border: 1px solid var(--dn-color-border);
+  border-radius: var(--dn-radius-lg);
+  box-shadow: var(--dn-shadow-2);
+  list-style: none;
+}
+.lang-menu[open] > ul > li { margin: 0; }
+.lang-menu[open] > ul a { display: flex; }
+.lang-menu a[aria-current="true"] { background: var(--dn-color-accent-soft); color: var(--dn-color-accent-text); }
+.site-footer .footer-langs { margin: var(--dn-space-3) 0 0; padding-top: var(--dn-space-3); border-top: 1px solid var(--dn-color-border); }
+.footer-langs a[aria-current="true"] { color: var(--dn-color-text); font-weight: var(--dn-weight-semibold); text-decoration: none; }
 
 /* Phones: a compact header. Contact and Get it stay; the rest is in the footer and the page. */
 @media (max-width: 639px) {
@@ -403,6 +444,21 @@ caption { text-align: start; color: var(--dn-color-text-muted); padding-bottom: 
 .file dd { margin: 0; min-width: 0; }
 .file-suggested { border-color: var(--dn-color-accent); border-inline-start-width: var(--dn-space-1); padding-inline-start: calc(var(--dn-space-4) - var(--dn-space-1) + 1px); }
 .hash { word-break: break-all; }
+/* Right-to-left pages: file types, file names, hashes, numbers and dates stay one left-to-right unit,
+   so ".exe" keeps its dot on the left and "19.9 MB" doesn't turn into "MB 19.9". */
+.file-type, .file-name, .hash { direction: ltr; unicode-bidi: isolate; }
+.num, time { unicode-bidi: isolate; }
+[dir="rtl"] .file-size { direction: ltr; unicode-bidi: isolate; text-align: end; }
+/* A short Latin run (a version, a file type) stays on one line. */
+.nw { white-space: nowrap; }
+/* Wrapped hashes and file names start at the left edge, like the code they are. Commands in running
+   text scroll instead of breaking in the middle of a flag. */
+[dir="rtl"] .hash { display: block; text-align: left; }
+[dir="rtl"] .file-name { display: inline-block; text-align: left; }
+[dir="rtl"] :is(li, p) > code { display: inline-block; max-inline-size: 100%; overflow-x: auto; vertical-align: bottom; }
+/* Arabic script needs more leading than Latin (the app's tokens have none for it). */
+[dir="rtl"] :is(p, li, dd, dt, td, th, summary, label, h1, h2, h3, h4) { line-height: var(--site-rtl-leading); }
+time { direction: ltr; }
 .badge {
   display: inline-flex;
   align-items: center;
@@ -528,5 +584,5 @@ button.button { cursor: pointer; font-family: inherit; }
 }
 
 @media (forced-colors: active) {
-  .button, .card, .callout, .site-nav a, .file, .badge, .pill, .route, .more, .jump a, .shot-frame, .field input, .field textarea { border: 1px solid CanvasText; }
+  .button, .card, .callout, .site-nav a, .file, .badge, .pill, .route, .more, .jump a, .shot-frame, .field input, .field textarea, .lang-menu summary { border: 1px solid CanvasText; }
 }

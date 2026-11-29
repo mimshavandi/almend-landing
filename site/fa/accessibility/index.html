@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بیانیه دسترس‌پذیری · Almend Desktop</title>
+<meta name="description" content="Almend Desktop و almend.ai امروز برای دسترس‌پذیری چه می‌کنند، چه چیزی را بررسی می‌کنیم و چه کمبودهایی را می‌شناسیم.">
+<meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111115" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Almend">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="بیانیه دسترس‌پذیری · Almend Desktop">
+<meta property="og:description" content="Almend Desktop و almend.ai امروز برای دسترس‌پذیری چه می‌کنند، چه چیزی را بررسی می‌کنیم و چه کمبودهایی را می‌شناسیم.">
+<meta property="og:url" content="https://almend.ai/fa/accessibility/">
+<link rel="canonical" href="https://almend.ai/fa/accessibility/">
+<link rel="alternate" hreflang="en" href="https://almend.ai/accessibility/">
+<link rel="alternate" hreflang="fr" href="https://almend.ai/fr/accessibility/">
+<link rel="alternate" hreflang="de" href="https://almend.ai/de/accessibility/">
+<link rel="alternate" hreflang="it" href="https://almend.ai/it/accessibility/">
+<link rel="alternate" hreflang="es" href="https://almend.ai/es/accessibility/">
+<link rel="alternate" hreflang="ar" href="https://almend.ai/ar/accessibility/">
+<link rel="alternate" hreflang="fa" href="https://almend.ai/fa/accessibility/">
+<link rel="alternate" hreflang="x-default" href="https://almend.ai/accessibility/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوا</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/fa/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg" alt="Almend" width="106" height="24"></a>
+    <nav class="site-nav" aria-label="اصلی">
+      <ul>
+        <li class="nav-opt"><a href="/fa/#features">ویژگی‌ها</a></li>
+        <li class="nav-opt"><a href="/fa/privacy/">حریم خصوصی</a></li>
+        <li><a href="/contact/">تماس</a></li>
+        <li class="nav-opt"><a href="https://github.com/mimshavandi/almend-desktop">کد منبع</a></li>
+        <li><a class="nav-cta" href="/fa/download/">دریافت</a></li>
+        <li class="nav-lang"><details class="lang-menu"><summary><span class="sr-only">زبان: </span>FA</summary><ul><li><a href="/accessibility/" lang="en" hreflang="en">English</a></li><li><a href="/fr/accessibility/" lang="fr" hreflang="fr">Français</a></li><li><a href="/de/accessibility/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/it/accessibility/" lang="it" hreflang="it">Italiano</a></li><li><a href="/es/accessibility/" lang="es" hreflang="es">Español</a></li><li><a href="/ar/accessibility/" lang="ar" hreflang="ar">العربية</a></li><li><a href="/fa/accessibility/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li></ul></details></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="doc wrap wrap-narrow">
+    <h1>بیانیه دسترس‌پذیری <bdi dir="ltr">Almend Desktop</bdi></h1>
+    <div class="callout" role="note"><p>این یک ترجمه است. اگر با نسخه انگلیسی تفاوت داشته باشد، نسخه انگلیسی معتبر است.</p></div>
+
+    <p class="meta">آخرین بازبینی: <bdi dir="ltr" class="nw">28</bdi> نوامبر <bdi dir="ltr" class="nw">2026</bdi> · نسخه برنامه: <bdi dir="ltr" class="nw">0.1.0</bdi></p>
+    <nav class="jump toc" aria-label="در این صفحه">
+      <ul>
+        <li><a href="#goal">هدف ما</a></li>
+        <li><a href="#today">امروز چه می‌کنیم</a></li>
+        <li><a href="#gaps">کمبودهای شناخته‌شده</a></li>
+        <li><a href="#website">این وب‌سایت</a></li>
+        <li><a href="#report">گزارش یک مشکل</a></li>
+      </ul>
+    </nav>
+    <p><bdi dir="ltr">Almend Desktop</bdi> را <bdi dir="ltr">Mahdi Shavandi</bdi> منتشر می‌کند.</p>
+
+    <h2 id="goal">هدف ما</h2>
+    <p>می‌خواهیم <bdi dir="ltr">Almend Desktop</bdi> برای همه قابل استفاده باشد، از جمله کسانی که فقط از صفحه‌کلید، صفحه‌خوان، بزرگ‌نمایی یا تنظیمات کنتراست بالا استفاده می‌کنند. هدف ما <strong><bdi dir="ltr">WCAG 2.2</bdi> سطح <bdi dir="ltr" class="nw">AA</bdi></strong> است، که برای یک برنامه دسکتاپ به کار رفته است (<bdi dir="ltr">EN 301 549</bdi>، فصل <bdi dir="ltr" class="nw">11</bdi> را ببینید). برنامه <strong>هنوز ادعای انطباق کامل ندارد</strong>. این صفحه می‌گوید امروز چه چیزی را بررسی می‌کنیم و می‌دانیم چه چیزی کم است.</p>
+
+    <h2 id="today">امروز چه می‌کنیم</h2>
+    <h3 id="design-rules">قواعد طراحی</h3>
+    <ul class="list">
+      <li>هر کنترل یک نام، نقش و وضعیت دسترس‌پذیر دارد.</li>
+      <li>پاسخی که به‌صورت جریانی می‌آید، به‌جای کلمه‌به‌کلمه، یک بار و با ملایمت اعلام می‌شود، وقتی تمام شده باشد. برنامه برای این کار از یک ناحیه وضعیت پنهان با <code>aria-live="polite"</code> استفاده می‌کند.</li>
+      <li>تمرکز عمداً جابه‌جا می‌شود: یک گفت‌وگوی تازه تمرکز را در کادر پیام می‌گذارد، بستن یک پنجره گفت‌وگو تمرکز را به دکمه‌ای که آن را باز کرده بازمی‌گرداند، و یک کارت تأیید تازه تمرکز را می‌گیرد مگر اینکه در حال تایپ باشید.</li>
+      <li>زبان رابط اعلام شده است (<code>lang="en"</code>).</li>
+      <li>میان‌برهای صفحه‌کلید (در <bdi dir="ltr" class="nw">Windows</bdi> و <bdi dir="ltr" class="nw">Linux</bdi> به‌جای <kbd>⌘</kbd> از <kbd>Ctrl</kbd> استفاده کنید):</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>میان‌برهای صفحه‌کلید</caption>
+        <thead><tr><th scope="col">میان‌بر</th><th scope="col">عمل</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>گفت‌وگوی تازه</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>نمایش یا پنهان کردن نوار کناری</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>تنظیمات</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>توقف پاسخی که نوشته می‌شود</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>کپی آخرین پاسخ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>روی یک کارت تأیید، <kbd>⌘↵</kbd> یک بار اجازه می‌دهد و <kbd>Esc</kbd> رد می‌کند. در تنظیمات، کلیدهای جهت‌نمای چپ و راست میان زبانه‌ها جابه‌جا می‌شوند.</p>
+
+    <h3 id="automated-checks">بررسی‌های خودکار</h3>
+    <ul class="list">
+      <li>یک آزمون سرتاسری (<bdi dir="ltr" class="nw">end-to-end</bdi>) برنامه واقعی را روی <bdi dir="ltr" class="nw">Linux</bdi> و <bdi dir="ltr" class="nw">Windows</bdi>، در <bdi dir="ltr" class="nw">CI</bdi>، اجرا می‌کند. با صفحه‌کلید پیامی می‌فرستد (<kbd>Enter</kbd>)، پاسخ را با <kbd>⌘.</kbd> یا <kbd>Ctrl+.</kbd> متوقف می‌کند و <strong><bdi dir="ltr" class="nw">axe-core</bdi></strong> را روی صفحه اجرا می‌کند. آزمون با هر یافته جدی یا بحرانی <bdi dir="ltr" class="nw">axe</bdi> ناموفق می‌شود.</li>
+      <li>آزمون‌های واحد رابط کاربری کنترل‌ها را با نقش و نام دسترس‌پذیرشان پیدا می‌کنند. این کار برچسب‌های ازقلم‌افتاده را آشکار می‌کند.</li>
+    </ul>
+
+    <h3 id="before-release">پیش از هر انتشار</h3>
+    <p>جریان اصلی (شروع یک گفت‌وگو، فرستادن، توقف، تأیید یک فراخوانی ابزار، تغییر تنظیمات) را فقط با صفحه‌کلید طی می‌کنیم.</p>
+
+    <h2 id="gaps">کمبودهای شناخته‌شده</h2>
+    <ul class="list">
+      <li><strong><bdi dir="ltr" class="nw">macOS</bdi>:</strong> <bdi dir="ltr" class="nw">WKWebView</bdi> هیچ <bdi dir="ltr" class="nw">WebDriver</bdi> ندارد، پس همه بررسی‌های <bdi dir="ltr" class="nw">macOS</bdi> دستی و از روی یک فهرست کنترل انتشار انجام می‌شوند.</li>
+      <li><strong>صفحه‌خوان‌ها:</strong> هنوز هیچ بررسی کاملی با <bdi dir="ltr" class="nw">VoiceOver</bdi> (<bdi dir="ltr" class="nw">macOS</bdi>)، <bdi dir="ltr" class="nw">NVDA</bdi> یا <bdi dir="ltr" class="nw">Narrator</bdi> (<bdi dir="ltr" class="nw">Windows</bdi>) یا <bdi dir="ltr" class="nw">Orca</bdi> (<bdi dir="ltr" class="nw">Linux</bdi>) انجام نشده است. تا زمانی که یک بررسی کامل با صفحه‌خوان انجام نشود، ادعا نمی‌کنیم که برنامه دسترس‌پذیر است.</li>
+      <li><strong>محتوای تولیدشده:</strong> پاسخ‌ها و <bdi dir="ltr" class="nw">artifact</bdi>ها (صفحه‌ها، برنامه‌ها و نمودارهایی که مدل می‌نویسد) را مدل هوش مصنوعی‌ای می‌نویسد که شما برمی‌گزینید. نمی‌توانیم تضمین کنیم که دسترس‌پذیر باشند: یک <bdi dir="ltr" class="nw">artifact</bdi> ممکن است متن جایگزین، سرتیتر، برچسب یا کنتراست کافی نداشته باشد. می‌توانید از مدل بخواهید این را اصلاح کند.</li>
+      <li><strong><bdi dir="ltr" class="nw">Artifact</bdi>ها در <bdi dir="ltr" class="nw">Windows</bdi></strong> در یک نمای جداگانه روی پنل نشان داده می‌شوند. رفتار صفحه‌خوان و تمرکز در آنجا هنوز با دست بررسی نشده است. <bdi dir="ltr" class="nw">Tab</bdi> از یک <bdi dir="ltr" class="nw">artifact</bdi> به برنامه بازمی‌گرداند.</li>
+      <li><strong>هنوز بررسی نشده:</strong> حالت‌های کنتراست بالا و رنگ‌های اجباری (<bdi dir="ltr">forced colours</bdi>)، بزرگ‌نمایی تا <bdi dir="ltr" class="nw">200</bdi>%، و کاهش حرکت.</li>
+    </ul>
+
+    <h2 id="website">این وب‌سایت</h2>
+    <p><bdi dir="ltr" class="nw">almend.ai</bdi> نیز هدفش <bdi dir="ltr">WCAG 2.2</bdi> سطح <bdi dir="ltr" class="nw">AA</bdi> است. از <bdi dir="ltr" class="nw">HTML</bdi> و <bdi dir="ltr" class="nw">CSS</bdi> ساده ساخته شده است. صفحه دریافت یک اسکریپت کوچک دارد که شما را به نصب‌کننده سیستمتان راهنمایی می‌کند؛ همه نصب‌کننده‌ها بدون آن فهرست شده‌اند. صفحه تماس یکی دارد که زمان باز شدن صفحه را ثبت می‌کند تا ربات‌های هرزنامه را بگیرد؛ فرم بدون آن کار می‌کند. هر صفحه یک پیوند پرش، ناحیه‌های نشانه‌گذاری (<bdi dir="ltr" class="nw">landmarks</bdi>) و سرتیترهایی به ترتیب، یک خط دور تمرکز قابل‌دیدن و جایگزین‌های متنی برای تصاویر دارد. با رنگ‌های برنامه از تنظیم روشن یا تیره سیستم شما پیروی می‌کند، وقتی کاهش حرکت را بخواهید پویانمایی را خاموش می‌کند و در بزرگ‌نمایی <bdi dir="ltr" class="nw">200</bdi>% و روی صفحه‌هایی با عرض <bdi dir="ltr" class="nw">320</bdi> پیکسل بدون پیمایش افقی کار می‌کند. پیش از آنکه هر تغییر منتشر شود، یک بررسی خودکار <bdi dir="ltr" class="nw">HTML</bdi> و هر پیوند میان صفحه‌ها را اعتبارسنجی می‌کند.</p>
+    <p>هنوز در وب‌سایت بررسی نشده: یک بررسی کامل با صفحه‌خوان.</p>
+
+    <h2 id="report">گزارش یک مشکل</h2>
+    <p>اگر چیزی در برنامه یا در این وب‌سایت استفاده از آن را دشوار یا ناممکن می‌کند، لطفاً به <a href="mailto:hello@almend.ai"><bdi dir="ltr" class="nw">hello@almend.ai</bdi></a> بگویید، یا از <strong><bdi dir="ltr">Report a problem</bdi></strong> در <strong><bdi dir="ltr">Settings → General → About</bdi></strong> استفاده کنید. سیستم‌عامل خود، هر فناوری کمکی که به کار می‌برید و کاری را که می‌خواستید انجام دهید برای ما بنویسید. هدف ما پاسخ دادن ظرف <bdi dir="ltr" class="nw">72</bdi> ساعت است.</p>
+    <p>این بیانیه داوطلبانه است و اعلامیه حقوقی انطباق نیست.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="/fa/privacy/">حریم خصوصی</a></li>
+      <li><a href="/fa/accessibility/" aria-current="page">دسترس‌پذیری</a></li>
+      <li><a href="/fa/impressum/">اطلاعیه حقوقی</a></li>
+      <li><a href="/contact/">تماس</a></li>
+      <li><a href="https://github.com/mimshavandi/almend-desktop">کد منبع</a></li>
+      <li><a href="mailto:hello@almend.ai">hello@almend.ai</a></li>
+    </ul>
+    <ul class="footer-langs" aria-label="زبان‌ها">
+      <li><a href="/accessibility/" lang="en" hreflang="en">English</a></li>
+      <li><a href="/fr/accessibility/" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="/de/accessibility/" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="/it/accessibility/" lang="it" hreflang="it">Italiano</a></li>
+      <li><a href="/es/accessibility/" lang="es" hreflang="es">Español</a></li>
+      <li><a href="/ar/accessibility/" lang="ar" hreflang="ar">العربية</a></li>
+      <li><a href="/fa/accessibility/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "skip": "Saltar al contenido",
+  "navLabel": "Principal",
+  "langLabel": "Idioma",
+  "footerLangLabel": "Idiomas",
+  "nav": { "features": "Funciones", "privacy": "Privacidad", "contact": "Contacto", "source": "Código fuente", "get": "Obtenerlo" },
+  "footer": { "privacy": "Privacidad", "accessibility": "Accesibilidad", "legal": "Aviso legal", "contact": "Contacto", "source": "Código fuente" },
+  "legalNote": "Esta es una traducción. Si difiere de la versión en inglés, prevalece la versión en inglés.",
+  "impressumNote": "Las versiones en inglés y en alemán de este aviso son las vinculantes.",
+  "counter": {
+    "one": "{n} descarga",
+    "other": "{n} descargas",
+    "note": "Todas las versiones, según las estadísticas públicas de publicaciones de GitHub. Se actualiza {cadence}; la última vez el {date}.",
+    "cadenceHour": "cada hora",
+    "cadence6": "cada 6 horas",
+    "sep": "."
+  },
+  "download": {
+    "started": "Descarga iniciada: {name}. Cuando termine, comprueba su SHA-256 (indicado en esta página) y sigue los pasos para tu sistema.",
+    "copied": "Enlace copiado.",
+    "copyFailed": "No se pudo copiar. Escribe almend.ai/download en tu ordenador.",
+    "looks": "Parece que este es un ordenador con {os}.",
+    "coming": "Los instaladores para {os} estarán disponibles en breve.",
+    "pickMac": "Elige el archivo para el chip de tu Mac.",
+    "howOpen": "Cómo abrirlo en {os}",
+    "downloadFor": "Descargar para {title}{size}"
+  }
+}

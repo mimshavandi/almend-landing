@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "Almend Desktop: گفت‌وگو با مدل‌های هوش مصنوعی به انتخاب شما",
+    "description": "Almend Desktop برنامه‌ای دسکتاپ با کد منبع در دسترس برای گفت‌وگو با مدل‌های هوش مصنوعی به انتخاب شماست: روی رایانه خودتان، یا با کلید API خودتان. بدون حساب کاربری.",
+    "source": "7588fed20563"
+  },
+  "download": {
+    "title": "دریافت Almend Desktop: نصب‌کننده‌های پیش‌نمایش",
+    "description": "پیش‌نمایش Almend Desktop را برای macOS، Windows و Linux بارگیری کنید. نصب‌کننده‌ها امضا نشده‌اند: در اینجا می‌بینید چگونه آن‌ها را بررسی و باز کنید.",
+    "source": "52590d4ce19b"
+  },
+  "privacy": {
+    "title": "سیاست حریم خصوصی · Almend Desktop",
+    "description": "Almend Desktop و almend.ai با داده‌های شما چگونه رفتار می‌کنند: چیزی به ما نمی‌رسد، داده‌هایتان روی رایانه خودتان می‌ماند و سرویس‌های برگزیده فقط آنچه لازم است می‌گیرند.",
+    "source": "8577eeba8f22"
+  },
+  "accessibility": {
+    "title": "بیانیه دسترس‌پذیری · Almend Desktop",
+    "description": "Almend Desktop و almend.ai امروز برای دسترس‌پذیری چه می‌کنند، چه چیزی را بررسی می‌کنیم و چه کمبودهایی را می‌شناسیم.",
+    "source": "58988131964c"
+  },
+  "impressum": {
+    "title": "اطلاعیه حقوقی (Impressum) · Almend",
+    "description": "اطلاعیه حقوقی (Impressum) برای almend.ai و برنامه Almend Desktop: ارائه‌دهنده، تماس و حل‌وفصل اختلافات مصرف‌کننده.",
+    "source": "1101764ebea3"
+  }
+}

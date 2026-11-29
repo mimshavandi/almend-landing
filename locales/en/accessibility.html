@@ -1,0 +1,68 @@
+  <article class="doc wrap wrap-narrow">
+    <h1>Almend Desktop accessibility statement</h1>
+
+    <p class="meta">Last reviewed: 28 November 2026 · App version: 0.1.0</p>
+    <nav class="jump toc" aria-label="On this page">
+      <ul>
+        <li><a href="#goal">Our goal</a></li>
+        <li><a href="#today">What we do today</a></li>
+        <li><a href="#gaps">Known gaps</a></li>
+        <li><a href="#website">This website</a></li>
+        <li><a href="#report">Report a problem</a></li>
+      </ul>
+    </nav>
+    <p>Almend Desktop is published by Mahdi Shavandi.</p>
+
+    <h2 id="goal">Our goal</h2>
+    <p>We want Almend Desktop to be usable by everyone, including people who use a keyboard only, screen readers, magnification or high-contrast settings. Our target is <strong>WCAG 2.2 level AA</strong>, applied to a desktop app (see EN 301 549, chapter 11). The app <strong>does not claim full conformance yet</strong>. This page says what we check today and what we know is missing.</p>
+
+    <h2 id="today">What we do today</h2>
+    <h3 id="design-rules">Design rules</h3>
+    <ul class="list">
+      <li>Every control has an accessible name, role and state.</li>
+      <li>A streaming answer is announced once, politely, when it is finished, not word by word. The app uses a hidden <code>aria-live="polite"</code> status region for this.</li>
+      <li>Focus moves on purpose: a new chat puts focus in the message box, closing a dialog returns focus to the button that opened it, and a new approval card takes focus unless you are typing.</li>
+      <li>The interface language is declared (<code>lang="en"</code>).</li>
+      <li>Keyboard shortcuts (on Windows and Linux, use <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd>):</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <caption>Keyboard shortcuts</caption>
+        <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>⌘N</kbd></td><td>New chat</td></tr>
+          <tr><td><kbd>⌘\</kbd></td><td>Show or hide the sidebar</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>Settings</td></tr>
+          <tr><td><kbd>⌘.</kbd></td><td>Stop the answer being written</td></tr>
+          <tr><td><kbd>⌘⇧C</kbd></td><td>Copy the last answer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On an approval card, <kbd>⌘↵</kbd> allows once and <kbd>Esc</kbd> denies. In Settings, the Left and Right arrow keys move between tabs.</p>
+
+    <h3 id="automated-checks">Automated checks</h3>
+    <ul class="list">
+      <li>An end-to-end test runs the real app on Linux and Windows, in CI. It sends a message with the keyboard (<kbd>Enter</kbd>), stops the answer with <kbd>⌘.</kbd> or <kbd>Ctrl+.</kbd>, and runs <strong>axe-core</strong> on the screen. The test fails on any serious or critical axe finding.</li>
+      <li>UI unit tests find controls by their accessible role and name. This catches missing labels.</li>
+    </ul>
+
+    <h3 id="before-release">Before each release</h3>
+    <p>We walk through the main flow (start a chat, send, stop, approve a tool call, change settings) using only the keyboard.</p>
+
+    <h2 id="gaps">Known gaps</h2>
+    <ul class="list">
+      <li><strong>macOS:</strong> WKWebView has no WebDriver, so all macOS checks are manual, from a release checklist.</li>
+      <li><strong>Screen readers:</strong> no full pass has been done yet with VoiceOver (macOS), NVDA or Narrator (Windows), or Orca (Linux). We won't claim the app is accessible until a full screen-reader pass is done.</li>
+      <li><strong>Generated content:</strong> answers and artifacts (pages, apps and diagrams the model writes) are written by the AI model you choose. We cannot guarantee that they are accessible: an artifact may lack alt text, headings, labels or enough contrast. You can ask the model to fix this.</li>
+      <li><strong>Artifacts on Windows</strong> are shown in a separate view on top of the pane. Screen-reader and focus behaviour there hasn't been checked by hand yet. Tab moves from an artifact back into the app.</li>
+      <li><strong>Not yet checked:</strong> high-contrast and forced-colours modes, zoom to 200%, and reduced motion.</li>
+    </ul>
+
+    <h2 id="website">This website</h2>
+    <p>almend.ai aims for WCAG 2.2 level AA too. It is plain HTML and CSS. The Get it page has one small script that points you to the installer for your system; every installer is listed without it. The Contact page has one that records when the page was opened, to catch spam bots; the form works without it. Each page has a skip link, landmarks and headings in order, a visible focus outline, and text alternatives for images. It follows your system's light or dark setting with the app's colours, turns off animation when you ask for reduced motion, and works at 200% zoom and on screens 320 pixels wide without scrolling sideways. Before each change goes live, an automated check validates the HTML and every link between its pages.</p>
+    <p>Not checked yet on the website: a full screen-reader pass.</p>
+
+    <h2 id="report">Report a problem</h2>
+    <p>If something in the app or on this website is hard or impossible to use, please tell us at <a href="mailto:hello@almend.ai">hello@almend.ai</a>, or use <strong>Report a problem</strong> in <strong>Settings → General → About</strong>. Tell us your operating system, any assistive technology you use, and what you were trying to do. We aim to reply within 72 hours.</p>
+    <p>This statement is voluntary and is not a legal declaration of conformity.</p>
+  </article>
