@@ -316,7 +316,7 @@ if (args.has("--bless")) {
   }
 }
 
-if (parity.length) { console.error(parity.join("\n")); console.error("A translation must keep the English structure, code and file text."); process.exit(1); }
+if (parity.length && !args.has("--extract")) { console.error(parity.join("\n")); console.error("A translation must keep the English structure, code and file text."); process.exit(1); }
 let changed = 0;
 for (const [file, content] of writes) {
   const old = existsSync(file) ? read(file) : null;

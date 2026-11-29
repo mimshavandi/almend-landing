@@ -11,7 +11,13 @@
         <p class="status-note">المثبّتات غير موقّعة، والتطبيق لا يحدّث نفسه بعد. يمكنك أيضًا <a href="https://github.com/mimshavandi/almend-desktop#install">بناءه من المصدر</a>.</p>
       </div>
       <figure class="shot shot-hero">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="Almend Desktop مع محادثة وشارة النموذج التي تبيّن أن النموذج يعمل على هذا الجهاز."><span>لقطة الشاشة قريبًا: محادثة مع نموذج على هذا الجهاز</span></div>
+          <a class="shot-frame" href="#zoom-welcome">
+          <picture>
+            <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="شاشة البداية في Almend Desktop مع شعار Almend والسؤال «What can I help with?» وشارة تفيد بأن النموذج يعمل على هذا الجهاز." fetchpriority="high">
+          </picture>
+          </a>
+          <figcaption>Almend Desktop يشغّل نموذجًا على هذا الجهاز. حدّد الصورة لتكبيرها.</figcaption>
         </figure>
     </div>
   </section>
@@ -117,7 +123,13 @@
         <p>مزيد من التفاصيل في <a href="/privacy/">سياسة الخصوصية</a>.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="بطاقة موافقة في المحادثة تعرض المعاملات الدقيقة لأداة، مع Allow once وDeny."><span>لقطة الشاشة قريبًا: بطاقة موافقة</span></div>
+          <a class="shot-frame" href="#zoom-approval">
+          <picture>
+            <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop يطلب الإذن قبل أن تكتب أداة ملفًا، ويعرض بالضبط ما ستكتبه، مع زرّي Allow once وDeny." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>أداة تسأل قبل أن تتصرف. حدّد الصورة لتكبيرها.</figcaption>
         </figure>
     </div>
   </section>
@@ -130,7 +142,13 @@
         <p>كل تغيير هو نسخة جديدة يمكنك العودة إليها، وتحمل كل نسخة وسم "AI-generated · Made by" متبوعًا باسم النموذج الذي كتبها.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="لوحة العناصر المُنشأة مفتوحة بجوار المحادثة، مع مبدّل النسخ."><span>لقطة الشاشة قريبًا: لوحة العناصر المُنشأة</span></div>
+          <a class="shot-frame" href="#zoom-artifact">
+          <picture>
+            <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="قائمة تعبئة للسفر قابلة للطباعة أنشأها النموذج، مفتوحة في لوحة العناصر المُنشأة (artifact) في Almend Desktop بجانب المحادثة." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>مستند أنشأه النموذج، مفتوح بجانب المحادثة. حدّد الصورة لتكبيرها.</figcaption>
         </figure>
     </div>
   </section>
@@ -161,3 +179,24 @@
       </div>
     </div>
   </section>
+  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="لقطة شاشة مكبّرة">
+    <a class="button button-primary lightbox-close" href="#hero-title">إغلاق</a>
+    <picture>
+    <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="شاشة البداية في Almend Desktop مع شعار Almend والسؤال «What can I help with?» وشارة تفيد بأن النموذج يعمل على هذا الجهاز." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-approval" role="dialog" aria-label="لقطة شاشة مكبّرة">
+    <a class="button button-primary lightbox-close" href="#tools">إغلاق</a>
+    <picture>
+    <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop يطلب الإذن قبل أن تكتب أداة ملفًا، ويعرض بالضبط ما ستكتبه، مع زرّي Allow once وDeny." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-artifact" role="dialog" aria-label="لقطة شاشة مكبّرة">
+    <a class="button button-primary lightbox-close" href="#artifacts">إغلاق</a>
+    <picture>
+    <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="قائمة تعبئة للسفر قابلة للطباعة أنشأها النموذج، مفتوحة في لوحة العناصر المُنشأة (artifact) في Almend Desktop بجانب المحادثة." loading="lazy" decoding="async">
+    </picture>
+  </div>

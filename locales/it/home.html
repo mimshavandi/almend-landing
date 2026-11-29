@@ -11,7 +11,13 @@
         <p class="status-note">Gli installer non sono firmati e l'app non si aggiorna ancora da sola. Puoi anche <a href="https://github.com/mimshavandi/almend-desktop#install">compilarla dal sorgente</a>.</p>
       </div>
       <figure class="shot shot-hero">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="Almend Desktop con una chat e il badge del modello che indica che il modello funziona su questo dispositivo."><span>Screenshot in arrivo: una chat con un modello su questo dispositivo</span></div>
+          <a class="shot-frame" href="#zoom-welcome">
+          <picture>
+            <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="La schermata iniziale di Almend Desktop con il logo Almend, la domanda «What can I help with?» e un badge che indica che il modello gira su questo dispositivo." fetchpriority="high">
+          </picture>
+          </a>
+          <figcaption>Almend Desktop che esegue un modello su questo dispositivo. Seleziona l'immagine per ingrandirla.</figcaption>
         </figure>
     </div>
   </section>
@@ -117,7 +123,13 @@
         <p>Maggiori dettagli sono nell'<a href="/privacy/">informativa sulla privacy</a>.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="Una scheda di approvazione nella chat che mostra gli argomenti esatti di uno strumento, con Allow once e Deny."><span>Screenshot in arrivo: una scheda di approvazione</span></div>
+          <a class="shot-frame" href="#zoom-approval">
+          <picture>
+            <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop che chiede il permesso prima che uno strumento scriva un file, mostrando esattamente cosa scriverà, con i pulsanti Allow once e Deny." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>Uno strumento che chiede prima di agire. Seleziona l'immagine per ingrandirla.</figcaption>
         </figure>
     </div>
   </section>
@@ -130,7 +142,13 @@
         <p>Ogni modifica è una nuova versione a cui puoi tornare, e ognuna è etichettata "AI-generated · Made by" seguito dal modello che l'ha scritta.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="Il pannello degli artifact aperto accanto alla chat, con il selettore delle versioni."><span>Screenshot in arrivo: il pannello degli artifact</span></div>
+          <a class="shot-frame" href="#zoom-artifact">
+          <picture>
+            <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="Un elenco stampabile per la valigia creato dal modello, aperto nel pannello degli artifact di Almend Desktop accanto alla chat." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>Un documento creato dal modello, aperto accanto alla chat. Seleziona l'immagine per ingrandirla.</figcaption>
         </figure>
     </div>
   </section>
@@ -161,3 +179,24 @@
       </div>
     </div>
   </section>
+  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="Schermata ingrandita">
+    <a class="button button-primary lightbox-close" href="#hero-title">Chiudi</a>
+    <picture>
+    <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="La schermata iniziale di Almend Desktop con il logo Almend, la domanda «What can I help with?» e un badge che indica che il modello gira su questo dispositivo." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-approval" role="dialog" aria-label="Schermata ingrandita">
+    <a class="button button-primary lightbox-close" href="#tools">Chiudi</a>
+    <picture>
+    <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop che chiede il permesso prima che uno strumento scriva un file, mostrando esattamente cosa scriverà, con i pulsanti Allow once e Deny." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-artifact" role="dialog" aria-label="Schermata ingrandita">
+    <a class="button button-primary lightbox-close" href="#artifacts">Chiudi</a>
+    <picture>
+    <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="Un elenco stampabile per la valigia creato dal modello, aperto nel pannello degli artifact di Almend Desktop accanto alla chat." loading="lazy" decoding="async">
+    </picture>
+  </div>

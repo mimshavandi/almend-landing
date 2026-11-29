@@ -61,7 +61,13 @@
         <p class="status-note">نصب‌کننده‌ها امضا نشده‌اند و برنامه هنوز خودش را به‌روز نمی‌کند. می‌توانید آن را <a href="https://github.com/mimshavandi/almend-desktop#install">از روی کد منبع بسازید</a> نیز.</p>
       </div>
       <figure class="shot shot-hero">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="Almend Desktop با یک گفت‌وگو و نشان مدل که نشان می‌دهد مدل روی این دستگاه اجرا می‌شود."><span>تصویر صفحه به‌زودی: گفت‌وگو با مدلی روی این دستگاه</span></div>
+          <a class="shot-frame" href="#zoom-welcome">
+          <picture>
+            <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="صفحه شروع Almend Desktop با نشان Almend، پرسش «What can I help with?» و نشانی که می‌گوید مدل روی این دستگاه اجرا می‌شود." fetchpriority="high">
+          </picture>
+          </a>
+          <figcaption><bdi dir="ltr">Almend Desktop</bdi> در حال اجرای یک مدل روی این دستگاه. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
         </figure>
     </div>
   </section>
@@ -167,7 +173,13 @@
         <p>جزئیات بیشتر در <a href="/fa/privacy/">سیاست حریم خصوصی</a> آمده است.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="یک کارت تأیید در گفت‌وگو که آرگومان‌های دقیق یک ابزار را نشان می‌دهد، با Allow once و Deny."><span>تصویر صفحه به‌زودی: یک کارت تأیید</span></div>
+          <a class="shot-frame" href="#zoom-approval">
+          <picture>
+            <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop پیش از نوشتن یک فایل توسط یک ابزار اجازه می‌خواهد و دقیقاً نشان می‌دهد چه چیزی نوشته می‌شود، با دکمه‌های Allow once و Deny." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>ابزاری که پیش از اقدام می‌پرسد. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
         </figure>
     </div>
   </section>
@@ -180,7 +192,13 @@
         <p>هر تغییر یک نسخه تازه است که می‌توانید به آن برگردید، و هر نسخه با «<bdi dir="ltr" class="nw">AI-generated</bdi> · <bdi dir="ltr">Made by</bdi>» و نام مدلی که آن را نوشته برچسب خورده است.</p>
       </div>
       <figure class="shot">
-          <div class="shot-frame shot-placeholder" role="img" aria-label="پنل Artifacts که کنار گفت‌وگو باز است، با جابه‌جاکننده نسخه‌اش."><span>تصویر صفحه به‌زودی: پنل <bdi dir="ltr" class="nw">Artifacts</bdi></span></div>
+          <a class="shot-frame" href="#zoom-artifact">
+          <picture>
+            <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <figcaption>سندی که مدل ساخته و کنار گفت‌وگو باز است. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
         </figure>
     </div>
   </section>
@@ -211,6 +229,27 @@
       </div>
     </div>
   </section>
+  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
+    <a class="button button-primary lightbox-close" href="#hero-title">بستن</a>
+    <picture>
+    <source srcset="/assets/screens/welcome-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/welcome-light.webp" width="1360" height="820" alt="صفحه شروع Almend Desktop با نشان Almend، پرسش «What can I help with?» و نشانی که می‌گوید مدل روی این دستگاه اجرا می‌شود." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-approval" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
+    <a class="button button-primary lightbox-close" href="#tools">بستن</a>
+    <picture>
+    <source srcset="/assets/screens/approval-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/approval-light.webp" width="1360" height="820" alt="Almend Desktop پیش از نوشتن یک فایل توسط یک ابزار اجازه می‌خواهد و دقیقاً نشان می‌دهد چه چیزی نوشته می‌شود، با دکمه‌های Allow once و Deny." loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="lightbox" id="zoom-artifact" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
+    <a class="button button-primary lightbox-close" href="#artifacts">بستن</a>
+    <picture>
+    <source srcset="/assets/screens/artifact-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+    <img src="/assets/screens/artifact-light.webp" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." loading="lazy" decoding="async">
+    </picture>
+  </div>
 </main>
 
 <footer class="site-footer">
