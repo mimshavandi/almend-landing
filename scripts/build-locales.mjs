@@ -154,7 +154,7 @@ function chrome(code, page, uiStrings, hasPage) {
     return `<li><a href="${target}" lang="${l.code}" hreflang="${l.code}"${l.code === code ? ' aria-current="true"' : ""}>${l.name}</a></li>`;
   });
   const head = `<a class="skip-link" href="#main">${u.skip}</a>
-<header class="site-header">
+<header class="site-header theme-dark">
   <div class="wrap">
     <a class="brand" href="${home}"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg" alt="Almend" width="106" height="24"></a>
     <nav class="site-nav" aria-label="${esc(u.navLabel)}">
@@ -169,7 +169,7 @@ function chrome(code, page, uiStrings, hasPage) {
     </nav>
   </div>
 </header>`;
-  const foot = `<footer class="site-footer">
+  const foot = `<footer class="site-footer theme-dark">
   <div class="wrap">
     <ul>
       <li><a href="${link("/privacy/")}"${pageCur("privacy")}>${u.footer.privacy}</a></li>
@@ -258,7 +258,7 @@ for (const page of PAGES) {
     const c = chrome("en", page, en, has.en);
     let html = enHtml;
     html = html.replace(/<body>\n[\s\S]*?<\/header>/, `<body>\n${c.head}`);
-    html = html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, c.foot);
+    html = html.replace(/<footer class="site-footer[^"]*">[\s\S]*?<\/footer>/, c.foot);
     const i = html.indexOf("</head>");
     html = withHreflang(html.slice(0, i), page) + html.slice(i);
     out(page.src, html);
@@ -303,7 +303,7 @@ for (const page of PAGES) {
   const c = chrome("en", null, en, has.en);
   let html = read("site/404.html");
   html = html.replace(/<body>\n[\s\S]*?<\/header>/, `<body>\n${c.head}`);
-  html = html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, c.foot);
+  html = html.replace(/<footer class="site-footer[^"]*">[\s\S]*?<\/footer>/, c.foot);
   out("site/404.html", html);
 }
 

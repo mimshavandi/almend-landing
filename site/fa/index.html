@@ -27,11 +27,12 @@
 <link rel="icon" href="/favicon.png?v=6a88422c59" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=33fae29ac8" sizes="180x180">
 <link rel="stylesheet" href="/assets/tokens.css?v=4d27504da7">
-<link rel="stylesheet" href="/assets/site.css?v=3fe1d7059e">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=ef11cea05e">
+<link rel="stylesheet" href="/assets/site.css?v=7e1f608fa5">
 </head>
 <body>
 <a class="skip-link" href="#main">پرش به محتوا</a>
-<header class="site-header">
+<header class="site-header theme-dark">
   <div class="wrap">
     <a class="brand" href="/fa/"><img class="brand-logo brand-logo-ink" src="/assets/almend-lockup-ink.svg?v=31116046bb" alt="Almend" width="106" height="24"><img class="brand-logo brand-logo-white" src="/assets/almend-lockup-white.svg?v=3aed6219d8" alt="Almend" width="106" height="24"></a>
     <nav class="site-nav" aria-label="اصلی">
@@ -48,90 +49,134 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="hero" aria-labelledby="hero-title">
+<section class="stage theme-dark hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pill pill-preview">پیش‌نمایش اولیه · <bdi dir="ltr" class="nw">v0.1.0</bdi></span> <span class="eyebrow-text"><bdi dir="ltr">Almend Desktop</bdi> برای <bdi dir="ltr" class="nw">macOS</bdi>، <bdi dir="ltr" class="nw">Windows</bdi> و <bdi dir="ltr" class="nw">Linux</bdi></span></p>
+        <p class="eyebrow"><span class="pill pill-preview">پیش‌نمایش اولیه · <bdi dir="ltr" class="nw">v0.1.0</bdi></span></p>
         <h1 id="hero-title">یک فضای کار خصوصی هوش مصنوعی که روی رایانه شما اجرا می‌شود</h1>
         <p class="hero-text">با مدل‌های هوش مصنوعی به انتخاب خودتان گفت‌وگو کنید: مدلی که روی رایانه خودتان اجرا می‌شود، یا ارائه‌دهنده‌ای که با کلید <bdi dir="ltr" class="nw">API</bdi> خودتان به آن دسترسی دارید. بدون نیاز به حساب کاربری، و هیچ چیزی برای ما فرستاده نمی‌شود.</p>
         <div class="actions">
           <a class="button button-primary button-lg" href="/fa/download/">بارگیری پیش‌نمایش</a>
           <a class="button button-secondary button-lg" href="https://github.com/mimshavandi/almend-desktop">دیدن کد در <bdi dir="ltr" class="nw">GitHub</bdi></a>
         </div>
-        <p class="status-note">نصب‌کننده‌ها امضا نشده‌اند و برنامه هنوز خودش را به‌روز نمی‌کند. می‌توانید آن را <a href="https://github.com/mimshavandi/almend-desktop#install">از روی کد منبع بسازید</a> نیز.</p>
+        <p class="status-note"><bdi dir="ltr">Almend Desktop</bdi> برای <bdi dir="ltr" class="nw">macOS</bdi>، <bdi dir="ltr" class="nw">Windows</bdi> و <bdi dir="ltr" class="nw">Linux</bdi>. نصب‌کننده‌ها امضا نشده‌اند و برنامه هنوز خودش را به‌روز نمی‌کند. می‌توانید آن را <a href="https://github.com/mimshavandi/almend-desktop#install">از روی کد منبع بسازید</a> نیز.</p>
+        <ul class="chips">
+          <li><span class="chip">روی دستگاه شما اجرا می‌شود</span></li>
+          <li><span class="chip">بدون نیاز به حساب کاربری</span></li>
+          <li><span class="chip">هیچ چیز برای ما فرستاده نمی‌شود</span></li>
+          <li><span class="chip">کد منبع در دسترس</span></li>
+        </ul>
       </div>
-      <figure class="shot shot-hero">
-          <a class="shot-frame" href="#zoom-welcome">
-          <picture>
-            <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="صفحه شروع Almend Desktop با نشان Almend، پرسش «What can I help with?» و نشانی که می‌گوید مدل روی این دستگاه اجرا می‌شود." fetchpriority="high">
-          </picture>
-          </a>
-          <figcaption><bdi dir="ltr">Almend Desktop</bdi> در حال اجرای یک مدل روی این دستگاه. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
-        </figure>
+      <figure class="shot shot-hero hero-shot">
+        <a class="shot-frame" href="#zoom-hero">
+          <img src="/assets/screens/artifact-dark.webp?v=172014c1e1" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." fetchpriority="high">
+        </a>
+        <figcaption>سندی که مدل ساخته و کنار گفت‌وگو باز است. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="routes">
+  <section class="section" aria-labelledby="routes">
     <div class="wrap">
-      <h2 id="routes">پیام‌های شما به کجا می‌روند</h2>
-      <p class="section-lead">هر پاسخ نشان می‌دهد کدام مدل آن را نوشته و آیا روی این دستگاه اجرا شده است. این را برای هر گفت‌وگو خودتان انتخاب می‌کنید.</p>
-      <div class="compare">
-        <article class="compare-col" aria-labelledby="cmp-device">
-          <p><span class="pill pill-local"><bdi dir="ltr">On this device</bdi></span></p>
-          <h3 id="cmp-device">مدلی روی رایانه شما</h3>
-          <dl>
-            <dt>کجا اجرا می‌شود</dt><dd>روی رایانه شما، با <bdi dir="ltr" class="nw">llama.cpp</bdi>.</dd>
-            <dt>چه چیزی از رایانه شما خارج می‌شود</dt><dd>هیچ چیز.</dd>
-            <dt>به چه چیزی نیاز دارید</dt><dd>مدلی از فهرست برنامه، یا از <bdi dir="ltr">Hugging Face</bdi>، که با دستگاه شما سازگار باشد.</dd>
-          </dl>
-        </article>
-        <article class="compare-col" aria-labelledby="cmp-key">
-          <p><span class="pill pill-accent"><bdi dir="ltr">Your provider</bdi></span></p>
-          <h3 id="cmp-key">ارائه‌دهنده‌ای، با کلید <bdi dir="ltr" class="nw">API</bdi> خودتان</h3>
-          <dl>
-            <dt>کجا اجرا می‌شود</dt><dd>نزد ارائه‌دهنده‌ای که برایش کلید افزوده‌اید: <bdi dir="ltr" class="nw">Anthropic</bdi>، <bdi dir="ltr" class="nw">OpenAI</bdi> یا <bdi dir="ltr">Google Gemini</bdi>.</dd>
-            <dt>چه چیزی از رایانه شما خارج می‌شود</dt><dd>پیام‌های شما در آن گفت‌وگو، با حساب خودتان نزد آن ارائه‌دهنده، برای او فرستاده می‌شود.</dd>
-            <dt>به چه چیزی نیاز دارید</dt><dd>یک کلید <bdi dir="ltr" class="nw">API</bdi> که در کی‌چین (<bdi dir="ltr" class="nw">keychain</bdi>) سیستم‌عامل شما نگهداری می‌شود.</dd>
-          </dl>
-        </article>
+      <div class="section-head">
+        <h2 id="routes">پیام‌های شما به کجا می‌روند</h2>
+        <p class="section-lead">هر پاسخ نشان می‌دهد کدام مدل آن را نوشته و آیا روی این دستگاه اجرا شده است. این را برای هر گفت‌وگو خودتان انتخاب می‌کنید.</p>
       </div>
-      <p class="compare-note"><span class="pill"><bdi dir="ltr">Hugging Face</bdi></span> مرور و بارگیری مدل‌ها با <bdi dir="ltr">Hugging Face</bdi> ارتباط می‌گیرد. گفت‌وگوهای شما هرگز به آنجا فرستاده نمی‌شود.</p>
+      <ul class="routes">
+        <li>
+          <article class="tile" aria-labelledby="route-device">
+            <span class="pill pill-local"><bdi dir="ltr">On this device</bdi></span>
+            <h3 id="route-device">هیچ چیز از رایانه شما خارج نمی‌شود.</h3>
+            <p>مدلی روی رایانه شما با <bdi dir="ltr" class="nw">llama.cpp</bdi> اجرا می‌شود. به مدلی از فهرست برنامه، یا از <bdi dir="ltr">Hugging Face</bdi>، نیاز دارید که با دستگاه شما سازگار باشد.</p>
+          </article>
+        </li>
+        <li>
+          <article class="tile" aria-labelledby="route-key">
+            <span class="pill pill-accent"><bdi dir="ltr">Your provider</bdi></span>
+            <h3 id="route-key">پیام‌های شما برای ارائه‌دهنده‌تان فرستاده می‌شود.</h3>
+            <p>با کلید <bdi dir="ltr" class="nw">API</bdi> خودتان، پیام‌های شما در آن گفت‌وگو، با حساب خودتان نزد آن ارائه‌دهنده، برای او فرستاده می‌شود.</p>
+          </article>
+        </li>
+      </ul>
+      <p class="routes-note"><span class="pill"><bdi dir="ltr">Hugging Face</bdi></span> مرور و بارگیری مدل‌ها با <bdi dir="ltr">Hugging Face</bdi> ارتباط می‌گیرد. گفت‌وگوهای شما هرگز به آنجا فرستاده نمی‌شود.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="features">
     <div class="wrap">
-      <h2 id="features">امروز چه کارهایی می‌کند</h2>
-      <ul class="grid">
-        <li class="card">
-          <h3>مدل‌هایی روی رایانه شما</h3>
-          <p>مدل‌ها را با <bdi dir="ltr" class="nw">llama.cpp</bdi> اجرا کنید: یکی از <bdi dir="ltr" class="nw">12</bdi> مدل باز فهرست داخلی، یا مدل‌های <bdi dir="ltr" class="nw">GGUF</bdi> از <bdi dir="ltr">Hugging Face</bdi>. هر مدل نشان می‌دهد که با دستگاه شما سازگار است یا نه، و مجوز آن چیست.</p>
+      <div class="section-head">
+        <h2 id="features">امروز چه کارهایی می‌کند</h2>
+      </div>
+      <ul class="bento">
+        <li class="span-4 tall">
+          <article class="tile">
+            <p class="label">روی دستگاه شما اجرا می‌شود</p>
+            <h3>مدل‌هایی روی رایانه شما</h3>
+            <p>مدل‌ها را با <bdi dir="ltr" class="nw">llama.cpp</bdi> اجرا کنید: یکی از <bdi dir="ltr" class="nw">12</bdi> مدل باز فهرست داخلی، یا مدل‌های <bdi dir="ltr" class="nw">GGUF</bdi> از <bdi dir="ltr">Hugging Face</bdi>. هر مدل نشان می‌دهد که با دستگاه شما سازگار است یا نه، و مجوز آن چیست.</p>
+            <a class="crop crop-welcome" href="#zoom-welcome">
+              <picture>
+                <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="صفحه شروع Almend Desktop با نشان Almend، پرسش «What can I help with?» و نشانی که می‌گوید مدل روی این دستگاه اجرا می‌شود." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>کلیدهایتان از آنِ خودتان می‌ماند</h3>
-          <p>از کلید <bdi dir="ltr" class="nw">API</bdi> خودتان برای <bdi dir="ltr" class="nw">Anthropic</bdi>، <bdi dir="ltr" class="nw">OpenAI</bdi> یا <bdi dir="ltr">Google Gemini</bdi> استفاده کنید. کلیدها در کی‌چین سیستم‌عامل شما ذخیره می‌شوند، نه در یک فایل.</p>
+        <li class="span-2 tall">
+          <article class="tile tile-statement">
+            <span class="pill pill-local"><bdi dir="ltr">On this device</bdi></span>
+            <p class="big">برای ما <em>هیچ چیز</em> فرستاده نمی‌شود.</p>
+            <p>حساب <bdi dir="ltr" class="nw">Almend</bdi>، سرور، تحلیل‌گر (<bdi dir="ltr" class="nw">analytics</bdi>) یا گزارش خرابی وجود ندارد.</p>
+          </article>
         </li>
-        <li class="card">
-          <h3><bdi dir="ltr" class="nw">Artifacts</bdi></h3>
-          <p>سندها، کدها و برنامه‌های کوچکی که مدل می‌سازد در یک پنل کناری باز می‌شوند، در یک جعبه شنی (<bdi dir="ltr" class="nw">sandbox</bdi>) بدون شبکه، مگر اینکه اجازه دهید. هر تغییر یک نسخه تازه است که می‌توانید به آن برگردید.</p>
+        <li class="span-3 tall">
+          <article class="tile">
+            <p class="label">کنترل در دست شماست</p>
+            <h3>ابزارها اول می‌پرسند</h3>
+            <p>سرورهای ابزار (<bdi dir="ltr" class="nw">MCP</bdi>) را اضافه کنید. ابزارها اول می‌پرسند، مگر اینکه سرور آن‌ها را فقط‌خواندنی علامت بزند، و یک کارت در گفت‌وگو آرگومان‌های دقیق را نشان می‌دهد. شما برای هر ابزار تعیین می‌کنید که بپرسد یا نه.</p>
+            <a class="crop crop-approval" href="#zoom-approval">
+              <picture>
+                <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop پیش از نوشتن یک فایل توسط یک ابزار اجازه می‌خواهد و دقیقاً نشان می‌دهد چه چیزی نوشته می‌شود، با دکمه‌های Allow once و Deny." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>ابزارها اول می‌پرسند</h3>
-          <p>سرورهای ابزار (<bdi dir="ltr" class="nw">MCP</bdi>) را اضافه کنید. ابزارها اول می‌پرسند، مگر اینکه سرور آن‌ها را فقط‌خواندنی علامت بزند، و یک کارت در گفت‌وگو آرگومان‌های دقیق را نشان می‌دهد. شما برای هر ابزار تعیین می‌کنید که بپرسد یا نه.</p>
+        <li class="span-3 tall">
+          <article class="tile">
+            <p class="label">ساخته مدل، نگه‌داشته شما</p>
+            <h3 id="artifacts"><bdi dir="ltr" class="nw">Artifacts</bdi>، در یک پنل کناری</h3>
+            <p>سندها، کدها و برنامه‌های کوچکی که مدل می‌سازد کنار گفت‌وگو باز می‌شوند. آن‌ها در یک جعبه شنی (<bdi dir="ltr" class="nw">sandbox</bdi>) بدون شبکه اجرا می‌شوند، مگر اینکه برای آن نسخه اجازه دهید. هر تغییر یک نسخه تازه است که می‌توانید به آن برگردید.</p>
+            <a class="crop crop-artifact" href="#zoom-artifact">
+              <picture>
+                <source srcset="/assets/screens/artifact-dark.webp?v=172014c1e1" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="/assets/screens/artifact-light.webp?v=91e60f7ae7" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
         </li>
-        <li class="card">
-          <h3>داده‌های شما، روی رایانه شما</h3>
-          <p>گفت‌وگوها و تنظیمات در یک پایگاه داده روی رایانه شما می‌مانند. حساب <bdi dir="ltr" class="nw">Almend</bdi>، سرور، تحلیل‌گر (<bdi dir="ltr" class="nw">analytics</bdi>) یا گزارش خرابی وجود ندارد. همه چیز را با <strong><bdi dir="ltr">Delete all local data</bdi></strong> پاک کنید.</p>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>کلیدهایتان از آنِ خودتان می‌ماند</h3>
+            <p>از کلید <bdi dir="ltr" class="nw">API</bdi> خودتان برای <bdi dir="ltr" class="nw">Anthropic</bdi>، <bdi dir="ltr" class="nw">OpenAI</bdi> یا <bdi dir="ltr">Google Gemini</bdi> استفاده کنید. کلیدها در کی‌چین سیستم‌عامل شما ذخیره می‌شوند، نه در یک فایل.</p>
+          </article>
         </li>
-        <li class="card">
-          <h3>ابزار خط فرمان <code>dn</code></h3>
-          <p>یک مدل را اجرا کنید، بررسی کنید که با دستگاهتان سازگار است یا نه، و مدل‌ها را از <bdi dir="ltr">Hugging Face</bdi> مرور و بارگیری کنید.</p>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>داده‌های شما، روی رایانه شما</h3>
+            <p>گفت‌وگوها و تنظیمات در یک پایگاه داده روی رایانه شما می‌مانند.</p>
+          </article>
+        </li>
+        <li class="span-2">
+          <article class="tile tile-small">
+            <h3>ابزار <code>dn</code></h3>
+            <p>یک مدل را اجرا کنید، بررسی کنید که با دستگاهتان سازگار است یا نه، و مدل‌ها را از <bdi dir="ltr">Hugging Face</bdi> مرور و بارگیری کنید.</p>
+          </article>
         </li>
       </ul>
-      <details class="more">
-        <summary>همه چیز در پیش‌نمایش</summary>
-        <ul class="list">
+      <div class="more-row">
+        <details class="more">
+          <summary>همه چیز در پیش‌نمایش</summary>
+          <ul class="list">
         <li>گفت‌وگو با پاسخ‌هایی که به‌صورت جریانی می‌آیند، با <bdi dir="ltr" class="nw">Markdown</bdi> و بلوک‌های کد برجسته‌شده. یک پاسخ را میانه راه متوقف کنید (<kbd>⌘.</kbd> یا <kbd>Ctrl+.</kbd>) و دوباره امتحان کنید. پیوندها در پاسخ‌ها پس از آنکه یک گفت‌وگوی سیستمی نشانی کامل را نشان داد، در مرورگر شما باز می‌شوند.</li>
         <li>گفت‌وگوها را بین اجراهای برنامه روی رایانه خود نگه دارید، و با امکان <bdi dir="ltr" class="nw">Undo</bdi> حذفشان کنید.</li>
         <li>مدل‌ها را با <bdi dir="ltr" class="nw">llama.cpp</bdi> روی رایانه خود اجرا کنید: یکی از <bdi dir="ltr" class="nw">12</bdi> مدل باز را از فهرست داخلی بارگیری کنید. هر مدل نشان می‌دهد که با دستگاه شما سازگار است یا نه، و مجوز آن چیست. بارگیری‌ها را می‌توان متوقف کرد، پس از قطع شدن ادامه می‌یابند و با <bdi dir="ltr" class="nw">SHA-256</bdi> خود بررسی می‌شوند.</li>
@@ -147,19 +192,7 @@
         <li>پاسخ ارائه‌دهنده‌ای که دیگر پاسخ نمی‌دهد، به‌جای انتظار بی‌پایان، با خطایی پایان می‌یابد که می‌توانید دوباره امتحانش کنید.</li>
         <li>ابزار خط فرمان <code>dn</code>: یک مدل را اجرا کنید، بررسی کنید که با دستگاهتان سازگار است یا نه، مدل‌ها را از <bdi dir="ltr">Hugging Face</bdi> مرور و بارگیری کنید، و پیوندهای افزودن مدل با <code>demios://</code> را باز کنید.</li>
       </ul>
-      </details>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="tools">
-    <div class="wrap feature">
-      <div class="feature-copy">
-        <h2 id="tools">ابزارها اول می‌پرسند</h2>
-        <ul class="list">
-          <li>ابزارهایی که سرور آن‌ها را فقط‌خواندنی علامت می‌زند بدون پرسیدن اجرا می‌شوند.</li>
-          <li>هر ابزار دیگری اول می‌پرسد. یک کارت در گفت‌وگو آرگومان‌های دقیق را نشان می‌دهد.</li>
-          <li>یک سرور ابزار روی رایانه شما پیش از شروع به کار به تأیید شما نیاز دارد.</li>
-        </ul>
+        </details>
         <details class="more">
           <summary>تأیید ابزارها چگونه کار می‌کند</summary>
           <ul class="list">
@@ -170,40 +203,12 @@
         <li>یک سرور ابزار روی رایانه شما پیش از شروع به کار به تأیید شما نیاز دارد. یک گفت‌وگوی سیستمی فرمان دقیق را نشان می‌دهد و اگر فرمان تغییر کند دوباره می‌پرسد. سرور با دسترسی‌های شما اجرا می‌شود، پس فقط برنامه‌هایی را اضافه کنید که به آن‌ها اعتماد دارید.</li>
       </ul>
         </details>
-        <p>جزئیات بیشتر در <a href="/fa/privacy/">سیاست حریم خصوصی</a> آمده است.</p>
       </div>
-      <figure class="shot">
-          <a class="shot-frame" href="#zoom-approval">
-          <picture>
-            <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop پیش از نوشتن یک فایل توسط یک ابزار اجازه می‌خواهد و دقیقاً نشان می‌دهد چه چیزی نوشته می‌شود، با دکمه‌های Allow once و Deny." loading="lazy" decoding="async">
-          </picture>
-          </a>
-          <figcaption>ابزاری که پیش از اقدام می‌پرسد. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
-        </figure>
+      <p>جزئیات بیشتر در <a href="/fa/privacy/">سیاست حریم خصوصی</a> آمده است.</p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="artifacts">
-    <div class="wrap feature feature-flip">
-      <div class="feature-copy">
-        <h2 id="artifacts"><bdi dir="ltr" class="nw">Artifacts</bdi>، در یک پنل کناری</h2>
-        <p>سندها، کدها و برنامه‌های کوچکی که مدل می‌سازد کنار گفت‌وگو باز می‌شوند. آن‌ها در یک جعبه شنی (<bdi dir="ltr" class="nw">sandbox</bdi>) بدون شبکه اجرا می‌شوند، مگر اینکه برای آن نسخه اجازه دهید.</p>
-        <p>هر تغییر یک نسخه تازه است که می‌توانید به آن برگردید، و هر نسخه با «<bdi dir="ltr" class="nw">AI-generated</bdi> · <bdi dir="ltr">Made by</bdi>» و نام مدلی که آن را نوشته برچسب خورده است.</p>
-      </div>
-      <figure class="shot">
-          <a class="shot-frame" href="#zoom-artifact">
-          <picture>
-            <source srcset="/assets/screens/artifact-dark.webp?v=172014c1e1" media="(prefers-color-scheme: dark)" type="image/webp">
-            <img src="/assets/screens/artifact-light.webp?v=91e60f7ae7" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." loading="lazy" decoding="async">
-          </picture>
-          </a>
-          <figcaption>سندی که مدل ساخته و کنار گفت‌وگو باز است. برای بزرگ‌نمایی، تصویر را انتخاب کنید.</figcaption>
-        </figure>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="next">
+<section class="section section-last" aria-labelledby="next">
     <div class="wrap split">
       <div>
         <h2 id="next">در گام بعدی</h2>
@@ -220,24 +225,33 @@
     </div>
   </section>
 
-  <section class="cta-band" aria-labelledby="cta">
+  <section class="stage theme-dark close" aria-labelledby="cta">
     <div class="wrap">
       <h2 id="cta">پیش‌نمایش را امتحان کنید</h2>
       <p>برای <bdi dir="ltr" class="nw">macOS</bdi>، <bdi dir="ltr" class="nw">Windows</bdi> و <bdi dir="ltr" class="nw">Linux</bdi>. فعلاً امضا نشده است: صفحه دریافت نشان می‌دهد هر نصب‌کننده را چگونه بررسی و باز کنید.</p>
       <div class="actions">
         <a class="button button-primary button-lg" href="/fa/download/">بارگیری پیش‌نمایش</a>
       </div>
+      <ul class="os-list">
+        <li><a href="/fa/download/#macos"><bdi dir="ltr" class="nw">macOS</bdi></a></li>
+        <li><a href="/fa/download/#windows"><bdi dir="ltr" class="nw">Windows</bdi></a></li>
+        <li><a href="/fa/download/#linux"><bdi dir="ltr" class="nw">Linux</bdi></a></li>
+      </ul>
     </div>
   </section>
-  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
+  <div class="lightbox" id="zoom-hero" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
     <a class="button button-primary lightbox-close" href="#hero-title">بستن</a>
+    <img src="/assets/screens/artifact-dark.webp?v=172014c1e1" width="1360" height="820" alt="یک فهرست چاپی وسایل سفر که مدل ساخته است، در بخش Artifact برنامه Almend Desktop کنار گفت‌وگو باز شده است." loading="lazy" decoding="async">
+  </div>
+  <div class="lightbox" id="zoom-welcome" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
+    <a class="button button-primary lightbox-close" href="#features">بستن</a>
     <picture>
     <source srcset="/assets/screens/welcome-dark.webp?v=6b0a0ca6d1" media="(prefers-color-scheme: dark)" type="image/webp">
     <img src="/assets/screens/welcome-light.webp?v=3b1180c3f8" width="1360" height="820" alt="صفحه شروع Almend Desktop با نشان Almend، پرسش «What can I help with?» و نشانی که می‌گوید مدل روی این دستگاه اجرا می‌شود." loading="lazy" decoding="async">
     </picture>
   </div>
   <div class="lightbox" id="zoom-approval" role="dialog" aria-label="تصویر صفحه، بزرگ‌شده">
-    <a class="button button-primary lightbox-close" href="#tools">بستن</a>
+    <a class="button button-primary lightbox-close" href="#features">بستن</a>
     <picture>
     <source srcset="/assets/screens/approval-dark.webp?v=a109f90847" media="(prefers-color-scheme: dark)" type="image/webp">
     <img src="/assets/screens/approval-light.webp?v=6b90b6dfdb" width="1360" height="820" alt="Almend Desktop پیش از نوشتن یک فایل توسط یک ابزار اجازه می‌خواهد و دقیقاً نشان می‌دهد چه چیزی نوشته می‌شود، با دکمه‌های Allow once و Deny." loading="lazy" decoding="async">
@@ -252,7 +266,7 @@
   </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer theme-dark">
   <div class="wrap">
     <ul>
       <li><a href="/fa/privacy/">حریم خصوصی</a></li>
