@@ -434,6 +434,7 @@ a.shot-frame { direction: ltr; text-decoration: none; cursor: zoom-in; }
 .tier .amount { font-size: var(--site-text-title); line-height: var(--site-leading-heading); letter-spacing: var(--site-tracking-heading); font-weight: var(--site-weight-display); }
 .tier .per { color: var(--dn-color-text-muted); }
 .tier .tier-for { margin: var(--dn-space-2) 0 0; color: var(--dn-color-text-muted); font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
+.tier .tier-list .pill, .tier .tier-for .pill { display: flex; inline-size: fit-content; margin-top: var(--dn-space-1); }
 .tier .tier-plus { margin: var(--dn-space-6) 0 var(--dn-space-2); color: var(--dn-color-text); font-weight: var(--dn-weight-semibold); font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
 .tier .tier-list { margin: var(--dn-space-4) 0 0; font-size: var(--dn-text-md); line-height: var(--dn-leading-md); color: var(--dn-color-text); }
 .tier .tier-plus + .tier-list { margin-top: 0; }
