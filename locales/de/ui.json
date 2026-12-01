@@ -3,7 +3,7 @@
   "navLabel": "Hauptnavigation",
   "langLabel": "Sprache",
   "footerLangLabel": "Sprachen",
-  "nav": { "features": "Funktionen", "privacy": "Datenschutz", "contact": "Kontakt", "source": "Quellcode", "get": "Herunterladen" },
+  "nav": { "pricing": "Preise", "features": "Funktionen", "privacy": "Datenschutz", "contact": "Kontakt", "source": "Quellcode", "get": "Herunterladen" },
   "footer": { "privacy": "Datenschutz", "accessibility": "Barrierefreiheit", "legal": "Impressum", "contact": "Kontakt", "source": "Quellcode" },
   "legalNote": "Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, ist die englische Fassung maßgeblich.",
   "impressumNote": "Die deutsche und die englische Fassung dieses Hinweises sind beide verbindlich.",

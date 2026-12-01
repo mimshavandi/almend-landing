@@ -3,7 +3,7 @@
   "navLabel": "اصلی",
   "langLabel": "زبان",
   "footerLangLabel": "زبان‌ها",
-  "nav": { "features": "ویژگی‌ها", "privacy": "حریم خصوصی", "contact": "تماس", "source": "کد منبع", "get": "دریافت" },
+  "nav": { "pricing": "قیمت‌ها", "features": "ویژگی‌ها", "privacy": "حریم خصوصی", "contact": "تماس", "source": "کد منبع", "get": "دریافت" },
   "footer": { "privacy": "حریم خصوصی", "accessibility": "دسترس‌پذیری", "legal": "اطلاعیه حقوقی", "contact": "تماس", "source": "کد منبع" },
   "legalNote": "این یک ترجمه است. اگر با نسخه انگلیسی تفاوت داشته باشد، نسخه انگلیسی معتبر است.",
   "impressumNote": "نسخه‌های انگلیسی و آلمانی این اطلاعیه معتبرند.",
