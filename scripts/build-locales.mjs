@@ -41,6 +41,7 @@ const PAGES = [
   { key: "privacy", path: "/privacy/", src: "site/privacy/index.html", nav: "privacy", note: "legalNote" },
   { key: "accessibility", path: "/accessibility/", src: "site/accessibility/index.html", note: "legalNote" },
   { key: "impressum", path: "/impressum/", src: "site/impressum/index.html", note: "impressumNote" },
+  { key: "pricing", path: "/pricing/", src: "site/pricing/index.html", nav: "pricing" },
   { key: "contact", path: "/contact/", src: "site/contact/index.html", nav: "contact" },
   { key: "contact-sent", path: "/contact/sent/", src: "site/contact/sent/index.html", nav: "contact" },
   { key: "contact-invalid", path: "/contact/invalid/", src: "site/contact/invalid/index.html", nav: "contact" },
@@ -160,6 +161,7 @@ function chrome(code, page, uiStrings, hasPage) {
     <nav class="site-nav" aria-label="${esc(u.navLabel)}">
       <ul>
         <li class="nav-opt"><a href="${home}#features">${u.nav.features}</a></li>
+        <li class="nav-opt"><a href="${link("/pricing/")}"${cur("pricing")}>${u.nav.pricing}</a></li>
         <li class="nav-opt"><a href="${link("/privacy/")}"${cur("privacy")}>${u.nav.privacy}</a></li>
         <li class="nav-plain"><a href="${link("/contact/")}"${cur("contact")}>${u.nav.contact}</a></li>
         <li class="nav-opt"><a href="${GITHUB}">${u.nav.source}</a></li>
@@ -172,6 +174,7 @@ function chrome(code, page, uiStrings, hasPage) {
   const foot = `<footer class="site-footer theme-dark">
   <div class="wrap">
     <ul>
+      <li><a href="${link("/pricing/")}"${pageCur("pricing")}>${u.nav.pricing}</a></li>
       <li><a href="${link("/privacy/")}"${pageCur("privacy")}>${u.footer.privacy}</a></li>
       <li><a href="${link("/accessibility/")}"${pageCur("accessibility")}>${u.footer.accessibility}</a></li>
       <li><a href="${link("/impressum/")}"${pageCur("impressum")}>${u.footer.legal}</a></li>

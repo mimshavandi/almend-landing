@@ -421,6 +421,30 @@ a.shot-frame { direction: ltr; text-decoration: none; cursor: zoom-in; }
   line-height: var(--dn-leading-md);
 }
 
+
+/* Pricing: four plans as a list of tiles, one column on phones, two from 640, four from 1200. */
+.section-pricing { padding: var(--site-space-stage) 0 var(--site-space-section); }
+.section-pricing h1 { font-size: var(--site-text-heading); line-height: var(--site-leading-heading); letter-spacing: var(--site-tracking-heading); font-weight: var(--site-weight-display); }
+.tiers { display: grid; gap: var(--dn-space-4); margin: var(--dn-space-8) 0 0; padding: 0; list-style: none; }
+.tiers > li { display: flex; margin: 0; min-width: 0; }
+.tiers > li > .tile { flex: 1; }
+.tier { padding: var(--dn-space-6); }
+.tier h2 { margin: 0; font-size: var(--site-text-subhead); line-height: var(--site-leading-subhead); letter-spacing: var(--site-tracking-subhead); }
+.tier .price { margin: var(--dn-space-4) 0 0; color: var(--dn-color-text); font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
+.tier .amount { font-size: var(--site-text-title); line-height: var(--site-leading-heading); letter-spacing: var(--site-tracking-heading); font-weight: var(--site-weight-display); }
+.tier .per { color: var(--dn-color-text-muted); }
+.tier .tier-for { margin: var(--dn-space-2) 0 0; color: var(--dn-color-text-muted); font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
+.tier .tier-plus { margin: var(--dn-space-6) 0 var(--dn-space-2); color: var(--dn-color-text); font-weight: var(--dn-weight-semibold); font-size: var(--dn-text-md); line-height: var(--dn-leading-md); }
+.tier .tier-list { margin: var(--dn-space-4) 0 0; font-size: var(--dn-text-md); line-height: var(--dn-leading-md); color: var(--dn-color-text); }
+.tier .tier-plus + .tier-list { margin-top: 0; }
+.tier .tier-list li + li { margin-top: var(--dn-space-2); }
+.tier .tier-action { margin: auto 0 0; padding-top: var(--dn-space-6); }
+.tier .tier-action .button { width: 100%; }
+.notes-title { margin-top: var(--site-space-section); font-size: var(--dn-text-2xl); }
+.notes { max-width: var(--site-text-width); }
+@media (min-width: 640px) { .tiers { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1200px) { .tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 /* Details kept one click away: the full list of what's in the preview, and how tool approval works. */
 .more-row { display: grid; gap: var(--dn-space-4); margin: var(--dn-space-8) 0 var(--dn-space-4); }
 .more { border: 1px solid var(--dn-color-border); border-radius: var(--dn-radius-lg); background: var(--dn-color-surface); }

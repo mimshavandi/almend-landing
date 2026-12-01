@@ -3,7 +3,7 @@
   "navLabel": "Principale",
   "langLabel": "Lingua",
   "footerLangLabel": "Lingue",
-  "nav": { "features": "Funzionalità", "privacy": "Privacy", "contact": "Contatti", "source": "Codice sorgente", "get": "Scaricalo" },
+  "nav": { "pricing": "Prezzi", "features": "Funzionalità", "privacy": "Privacy", "contact": "Contatti", "source": "Codice sorgente", "get": "Scaricalo" },
   "footer": { "privacy": "Privacy", "accessibility": "Accessibilità", "legal": "Note legali", "contact": "Contatti", "source": "Codice sorgente" },
   "legalNote": "Questa è una traduzione. In caso di differenze rispetto alla versione inglese, fa fede la versione inglese.",
   "impressumNote": "Fanno fede le versioni inglese e tedesca di questa nota.",

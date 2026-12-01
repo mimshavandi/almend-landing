@@ -3,7 +3,7 @@
   "navLabel": "Main",
   "langLabel": "Language",
   "footerLangLabel": "Languages",
-  "nav": { "features": "Features", "privacy": "Privacy", "contact": "Contact", "source": "Source code", "get": "Get it" },
+  "nav": { "pricing": "Pricing", "features": "Features", "privacy": "Privacy", "contact": "Contact", "source": "Source code", "get": "Get it" },
   "footer": { "privacy": "Privacy", "accessibility": "Accessibility", "legal": "Legal notice", "contact": "Contact", "source": "Source code" },
   "legalNote": "",
   "impressumNote": "",
